@@ -9,22 +9,80 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
+# Estimated total download size: ~1.1 GB
+# Estimated disk usage after extraction: ~1.1 GB
 #
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+# This script downloads to workspace-local paths so a future user with
+# just this repository can recover every external artifact.
 
-set -e
+set -euo pipefail
 
-cd "$(dirname "$0")"
+cd /home/user
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+python3 - <<'PY'
+from __future__ import annotations
+
+import json
+import os
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+
+ROOT = Path("/home/user/data/downloads")
+
+
+def download(url: str, out: Path) -> None:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if out.exists() and out.stat().st_size > 0:
+        print(f"skip {out}")
+        return
+    tmp = out.with_suffix(out.suffix + ".tmp")
+    print(f"download {url} -> {out}")
+    with urllib.request.urlopen(url) as response, tmp.open("wb") as f:
+        while True:
+            chunk = response.read(1024 * 1024)
+            if not chunk:
+                break
+            f.write(chunk)
+    tmp.replace(out)
+
+
+def hf_api(path: str) -> dict:
+    with urllib.request.urlopen(f"https://huggingface.co/api/{path}") as response:
+        return json.load(response)
+
+
+def hf_resolve(repo: str, filename: str, repo_type: str | None = None) -> str:
+    quoted = "/".join(urllib.parse.quote(part) for part in filename.split("/"))
+    if repo_type == "dataset":
+        return f"https://huggingface.co/datasets/{repo}/resolve/main/{quoted}"
+    return f"https://huggingface.co/{repo}/resolve/main/{quoted}"
+
+
+model_repo = "google/siglip-base-patch16-224"
+model_dir = ROOT / "models" / model_repo.replace("/", "_")
+model_files = [
+    "config.json",
+    "model.safetensors",
+    "preprocessor_config.json",
+    "special_tokens_map.json",
+    "spiece.model",
+    "tokenizer.json",
+    "tokenizer_config.json",
+]
+for filename in model_files:
+    download(hf_resolve(model_repo, filename), model_dir / filename)
+
+dataset_repo = "MMVP/MMVP_VLM"
+dataset_dir = ROOT / "datasets" / "mmvp_vlm"
+siblings = hf_api(f"datasets/{dataset_repo}")["siblings"]
+for sibling in siblings:
+    filename = sibling["rfilename"]
+    if filename == ".gitattributes":
+        continue
+    if filename == "README.md" or filename == "Questions.csv" or filename.endswith(".jpg"):
+        download(hf_resolve(dataset_repo, filename, repo_type="dataset"), dataset_dir / filename)
+
+print("downloads ready")
+PY

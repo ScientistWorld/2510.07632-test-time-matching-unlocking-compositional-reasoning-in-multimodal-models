@@ -2,36 +2,25 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Official TTM code is cloned in `method/test-time-matching`.
+- Workspace wrappers are prepared: `scripts/method.sh`, `scripts/evaluate.sh`, `scripts/reproduce.sh`, and `scripts/download.sh`.
+- Evaluation is separated from method code: `eval/score_ttm_outputs.py` reads saved run artifacts and writes `scoring/scores.json`.
+- MMVP-VLM and SigLIP-B16 files are downloaded into `data/downloads/`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No compute job has completed yet. The first submitted job targets MMVP-VLM with SigLIP-B16.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Submit a GPU job to run TTM end-to-end.
+- Inspect `scoring/scores.json` after the job and compare against `scoring/reference.json`.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- Winoground and ColorSwap are gated on Hugging Face and returned HTTP 401 without authentication.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Dataset target: the initial plan was Winoground, but Hugging Face access is gated. The reproduction uses MMVP-VLM instead, which is one of the paper's main 2x2 benchmarks and uses the same TTM algorithm and reported table.
+- Scale: the submitted job uses the paper's MMVP-VLM hyperparameters. Environment variables in `scripts/method.sh` allow smaller smoke tests if infrastructure fails, but `scripts/run.sh` uses full defaults.

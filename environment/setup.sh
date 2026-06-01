@@ -16,4 +16,18 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  torch==2.8.0 \
+  torchvision==0.23.0 \
+  transformers==4.49.0 \
+  numpy==1.26.4 \
+  scipy==1.15.3 \
+  sentencepiece==0.2.1 \
+  datasets==4.0.0 \
+  pandas==2.3.2 \
+  pillow \
+  tqdm \
+  safetensors \
+  gdown \
+  pyyaml \
+  wandb

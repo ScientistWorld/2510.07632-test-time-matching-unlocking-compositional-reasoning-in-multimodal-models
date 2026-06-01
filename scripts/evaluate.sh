@@ -26,5 +26,10 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+if [ "$#" -lt 1 ]; then
+  result_path="$(python3 method/find_latest_result.py)"
+else
+  result_path="$1"
+fi
+
+python3 eval/score_ttm_outputs.py --input "$result_path" --output scoring/scores.json

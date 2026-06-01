@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
+action: submit
 gpus: 1
 test: false
 milestone: none
-notes: ""
+notes: "Run MMVP-VLM SigLIP-B16 test-time matching with paper hyperparameters; evaluate saved method outputs into scoring/scores.json."

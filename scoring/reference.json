@@ -1,0 +1,32 @@
+{
+  "experiments": {
+    "mmvp_vlm_siglip_b16_group": {
+      "description": "MMVP-VLM 2x2 group benchmark with SigLIP-B16. Raw GroupScore is the constraint baseline, GroupMatch/SimpleMatch exposes matching capability, and TTM should improve the standard GroupScore without external labels.",
+      "weight": 1.0,
+      "primary_metric": "group_score",
+      "metrics": {
+        "group_score": {"higher_is_better": true, "coefficient": 1.0},
+        "group_match_score": {"higher_is_better": true, "coefficient": 0.4},
+        "ttm_gain_over_simplematch": {"higher_is_better": true, "coefficient": 0.8},
+        "final_selected_fraction": {"higher_is_better": true, "coefficient": 0.1},
+        "uses_external_labels": {"higher_is_better": false, "coefficient": -1.0}
+      },
+      "results": {
+        "raw_siglip-b16-224": {
+          "type": "baseline",
+          "group_score": 22.96,
+          "group_match_score": 81.48,
+          "uses_external_labels": 0.0
+        },
+        "ttm_siglip-b16-224": {
+          "type": "proposed",
+          "group_score": 89.44,
+          "group_match_score": 89.44,
+          "ttm_gain_over_simplematch": 7.96,
+          "final_selected_fraction": 0.9,
+          "uses_external_labels": 0.0
+        }
+      }
+    }
+  }
+}

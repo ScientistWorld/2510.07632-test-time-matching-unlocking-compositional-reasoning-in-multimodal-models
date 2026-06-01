@@ -70,6 +70,9 @@ trajectory/
 .empty_*/
 outputs/
 logs/
+method_outputs/
+.git-shims/
+data/downloads/
 .venv/
 venv/
 env/
