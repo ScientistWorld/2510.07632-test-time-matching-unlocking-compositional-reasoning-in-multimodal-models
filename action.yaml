@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hash-complement split over saved similarity blocks; 20 train metric values, 20 test metric values; TTM stays ahead on both slices with small train/test gaps (MMVP group 83.58 vs 86.76, SugarCrepe 75.39 vs 74.82); legacy artifacts without similarity blocks are skipped."
+notes: "Made scripts/download.sh use explicit public curl fetches for SigLIP, MMVP-VLM, COCO val2017, and SugarCrepe artifacts."
