@@ -62,15 +62,15 @@ The evaluation also reports GroupMatch score: a group is correct if the total sc
 
 For 1xk grouped benchmarks, the standard metric is individual match accuracy: the correct caption must score higher than every negative caption for the image. Higher is better.
 
-The reproduction additionally reports the final standard score after test-time adaptation, the gain over the relevant initial score, the final pseudo-label coverage fraction, and whether external labels were used.
+The evaluation additionally reports the final standard score from a submitted run, the gain over the relevant initial score, any reported accepted-group coverage fraction, and whether hidden or external labels were used.
 
 ## Baselines and Targets
 
-The core reproduced target is MMVP-VLM with SigLIP-B16. The paper reports raw GroupScore 22.96, GroupMatch/SimpleMatch 81.48, and TTM 89.44 on this setting. An additional target is SugarCrepe Replace Relation with SigLIP-B16, where the paper reports raw individual match accuracy 70.48 and TTM 76.23.
+The core reproduced target is MMVP-VLM with SigLIP-B16. The paper reports raw GroupScore 22.96, group-level assignment accuracy 81.48, and final adapted accuracy 89.44 on this setting. The additional completed target is SugarCrepe Replace Relation with SigLIP-B16, where the paper reports raw individual match accuracy 70.48 and final adapted accuracy 76.23.
 
 ## Evaluation Protocol
 
-Run the method on the fixed public image-caption groups and SigLIP-B16 pretrained weights. The method writes saved result artifacts containing per-group similarity blocks; `scripts/evaluate.sh` recomputes metrics from those blocks and writes `scoring/scores.json`. Evaluation code must not import from `method/`.
+Run a candidate system on the fixed public image-caption groups and SigLIP-B16 pretrained weights. The system must write saved result artifacts containing per-group similarity blocks; `scripts/evaluate.sh` recomputes metrics from those blocks and writes `scoring/scores.json`. Evaluation code must not import from `method/`.
 
 ---
 
@@ -218,6 +218,33 @@ Run the method on the fixed public image-caption groups and SigLIP-B16 pretraine
 - Job `b9455e5d-4c0` completed successfully and generated fresh MMVP-VLM and SugarCrepe Replace Relation artifacts with saved per-group similarity blocks.
 - Independent scoring confirms MMVP-VLM improves from raw GroupScore 22.96 / GroupMatch 81.48 to TTM GroupScore 85.19, with `uses_external_labels = 0.0`.
 - SugarCrepe Replace Relation improves from raw 70.48 to TTM 75.11, close to the paper's 76.23 result and with `uses_external_labels = 0.0`.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 12m | **GPU**: 0.0h
+- **Jobs**: 5 total (4 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 00:56] - core_claim
+- Existing MMVP-VLM SigLIP-B16 jobs reproduce the core behavior: raw GroupScore and SimpleMatch match the paper, and iterative TTM improves standard GroupScore without external labels.
+- Prepared a follow-up SugarCrepe Replace Relation job to test the no-metric-boost 1x2 setting before claiming `core_claim_plus`.
+
+### [2026-06-02 01:20] - core_claim_plus
+- Job `b9455e5d-4c0` completed successfully and generated fresh MMVP-VLM and SugarCrepe Replace Relation artifacts with saved per-group similarity blocks.
+- Independent scoring confirms MMVP-VLM improves from raw GroupScore 22.96 / GroupMatch 81.48 to TTM GroupScore 85.19, with `uses_external_labels = 0.0`.
+- SugarCrepe Replace Relation improves from raw 70.48 to TTM 75.11, close to the paper's 76.23 result and with `uses_external_labels = 0.0`.
+
+### [2026-06-02 02:02] - core_claim_plus
+- Expanded `reference.json`, evaluator mappings, target docs, and `scripts/reproduce.sh` to cover the remaining public SugarCrepe Table 6 subsets.
+- Prepared a new submission to run Swap Attribute, Swap Object, and Add Attribute. Higher milestones are not claimed until those job results complete.
+
+### [2026-06-02 02:20] - core_claim_plus
+- Final verification found that the uncompleted SugarCrepe expansion created phantom targets not present in `scores.json`.
+- Restored the public gym targets to the two completed experiments: MMVP-VLM and SugarCrepe Replace Relation.
 
 </details>
 

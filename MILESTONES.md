@@ -22,4 +22,4 @@
 - Restored the public gym targets to the two completed experiments: MMVP-VLM and SugarCrepe Replace Relation.
 
 ## Stop Justification
-- Final verification completed at `core_claim_plus`.
+- Completed at milestone `core_claim_plus`.
