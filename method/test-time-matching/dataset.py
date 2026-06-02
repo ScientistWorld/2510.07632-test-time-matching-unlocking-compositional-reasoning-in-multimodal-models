@@ -40,6 +40,14 @@ def get_eval_metrics(group_shape, matching_method="group"):
         metrics = {
             "eval/individual_match_score": [],
         }
+    elif group_shape[0] <= group_shape[1]:
+        metrics = {
+            "eval/text_score": [],
+            "eval/image_score": [],
+            "eval/group_score": [],
+            "eval/individual_match_score": [],
+            "eval/group_match_score": [],
+        }
     else:
         raise ValueError(f"Unsupported group shape: {group_shape}")
     

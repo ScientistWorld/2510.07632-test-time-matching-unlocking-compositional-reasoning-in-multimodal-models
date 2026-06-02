@@ -28,6 +28,7 @@ def extract_run_metrics(run_path: Path) -> tuple[str, str, dict, dict]:
     model = config.get("model", "unknown")
     method_name = f"ttm_{model}"
     baseline_name = f"raw_{model}"
+    uses_external_labels = 1.0 if config.get("oracle_matching", False) else 0.0
 
     raw_group = _first(results.get("eval/group_score", []))
     simplematch = _first(results.get("eval/group_match_score", []))
@@ -46,14 +47,14 @@ def extract_run_metrics(run_path: Path) -> tuple[str, str, dict, dict]:
     baseline_metrics = {
         "group_score": raw_group,
         "group_match_score": simplematch,
-        "uses_external_labels": 0.0,
+        "uses_external_labels": uses_external_labels,
     }
     method_metrics = {
         "group_score": ttm_group,
         "group_match_score": ttm_groupmatch if ttm_groupmatch is not None else simplematch,
         "ttm_gain_over_simplematch": ttm_group - simplematch,
         "final_selected_fraction": final_selected_fraction if final_selected_fraction is not None else 0.0,
-        "uses_external_labels": 0.0,
+        "uses_external_labels": uses_external_labels,
     }
 
     return baseline_name, method_name, baseline_metrics, method_metrics

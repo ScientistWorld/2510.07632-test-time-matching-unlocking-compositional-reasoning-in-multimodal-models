@@ -4,9 +4,10 @@
 
 - Official TTM code is cloned in `method/test-time-matching`.
 - Workspace wrappers are prepared: `scripts/method.sh`, `scripts/evaluate.sh`, `scripts/reproduce.sh`, and `scripts/download.sh`.
-- Evaluation is separated from method code: `eval/score_ttm_outputs.py` reads one or more saved run artifacts, averages metrics when multiple seeds are provided, and writes `scoring/scores.json`.
+- Evaluation is separated from method code: `eval/score_ttm_outputs.py` reads one or more saved run artifacts, averages metrics when multiple seeds are provided, and writes `scoring/scores.json`. Default latest-artifact discovery now lives in `eval/find_latest_result.py` rather than `method/`.
 - MMVP-VLM and SigLIP-B16 files are downloaded into `data/downloads/`.
 - `scripts/baseline.sh` regenerates the raw pretrained SigLIP baseline through the same official entry point with zero TTM iterations.
+- Audit fixes completed after continuation: group matching/evaluation now support general injective `M <= N` groups, global matching accepts rectangular assignment matrices, and saved artifacts with `oracle_matching=True` are scored with `uses_external_labels = 1.0`.
 
 ## Results
 
@@ -36,6 +37,8 @@
 
 - Winoground and ColorSwap are gated on Hugging Face and returned HTTP 401 without authentication.
 - The reproduced multi-seed TTM result is below the paper's reported mean, but it is far above raw GroupScore and above the SimpleMatch-to-standard-score threshold needed to support the core claim.
+- The login shell lacks `numpy`, so unpickling saved run artifacts with `scripts/evaluate.sh` fails outside the container. The reproducible container setup installs `numpy`, and previous compute jobs successfully ran the evaluator there.
+- `README.md` appears as a harness-mounted character device and cannot be removed or hashed from the workspace (`Device or resource busy`). It is not used by the reproduction deliverables.
 
 ## Deviations from Paper
 

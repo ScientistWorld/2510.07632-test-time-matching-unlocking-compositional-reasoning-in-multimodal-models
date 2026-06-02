@@ -27,7 +27,7 @@ cd /home/user
 mkdir -p scoring
 
 if [ "$#" -lt 1 ]; then
-  result_paths=("$(python3 method/find_latest_result.py)")
+  result_paths=("$(python3 eval/find_latest_result.py)")
 else
   result_paths=("$@")
 fi

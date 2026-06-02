@@ -6,6 +6,7 @@ import torch
 import numpy as np
 from tqdm import tqdm
 from scipy.optimize import linear_sum_assignment
+from itertools import permutations
 
 from dataset import get_eval_metrics
 
@@ -15,23 +16,32 @@ except NameError:
     def profile(func): return func
 
 def evaluate_model_global(similarity_scores):
-
-    # please modify this function if you want to support non-square group shapes for global matching
-    assert similarity_scores.shape[0] == similarity_scores.shape[1]
-
-    num_data = similarity_scores.shape[0]
+    num_images, num_captions = similarity_scores.shape
 
     labeled_caption_idx = similarity_scores.argmax(dim=-1)
-    correct_labels = torch.arange(num_data) == labeled_caption_idx
+    correct_labels = torch.arange(num_images) == labeled_caption_idx
     num_correct_labels= correct_labels.sum().item()
-    global_pseudo_label_accuracy = num_correct_labels / num_data
+    global_pseudo_label_accuracy = num_correct_labels / num_images
 
     img_indices, caption_indices = linear_sum_assignment(similarity_scores.numpy(), maximize=True)
     correct_match = img_indices == caption_indices
     num_correct_match = sum(correct_match)
-    global_match_accuracy = num_correct_match / num_data
+    global_match_accuracy = num_correct_match / num_images
 
     return global_pseudo_label_accuracy, global_match_accuracy
+
+
+def _group_match_correct(block):
+    M, N = block.shape
+    identity_assignment = tuple(range(M))
+    identity_score = sum(block[i, i].item() for i in range(M))
+    for caption_indices in permutations(range(N), M):
+        if tuple(caption_indices) == identity_assignment:
+            continue
+        score = sum(block[i, caption_indices[i]].item() for i in range(M))
+        if identity_score <= score:
+            return False
+    return True
 
 
 @profile
@@ -76,6 +86,28 @@ def evaluate_model(model, dataloader, group_shape, matching_method="group"):
 
                     results["eval/individual_match_score"].append(float(individual_match_correct))
                     
+                elif M <= N:
+                    text_correct = all(
+                        block[i, i] > max(block[i, j] for j in range(N) if j != i)
+                        for i in range(M)
+                    )
+                    image_correct = all(
+                        block[i, i] > max(block[j, i] for j in range(M) if j != i)
+                        for i in range(M)
+                    )
+                    group_correct = text_correct and image_correct
+                    individual_match_correct = [
+                        float((block[i, i] > max(block[i, j] for j in range(N) if j != i)).item())
+                        for i in range(M)
+                    ]
+                    group_match_correct = _group_match_correct(block)
+
+                    results["eval/text_score"].append(float(text_correct))
+                    results["eval/image_score"].append(float(image_correct))
+                    results["eval/group_score"].append(float(group_correct))
+                    results["eval/individual_match_score"].extend(individual_match_correct)
+                    results["eval/group_match_score"].append(float(group_match_correct))
+
                 else:
                     raise ValueError(f"Unsupported group shape: {group_shape}")
         

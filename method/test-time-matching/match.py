@@ -6,6 +6,7 @@ import torch
 import numpy as np
 from tqdm import tqdm
 from scipy.optimize import linear_sum_assignment
+from itertools import permutations
 
 from dataset import GroupedDataset 
 
@@ -61,6 +62,18 @@ def get_global_matched_dataset(original_dataset, selected_indices, transform):
     matched_dataset = GroupedDataset(matched_images, matched_captions, transform, original_dataset.dataset_name)
 
     return matched_dataset
+
+def _best_group_assignment(block):
+    """Return best injective image->caption assignment and its margin."""
+    M, N = block.shape
+    scores = []
+    for caption_indices in permutations(range(N), M):
+        score = sum(block[i, caption_indices[i]].item() for i in range(M))
+        scores.append((score, caption_indices))
+    scores.sort(key=lambda item: item[0], reverse=True)
+    best_score, best_assignment = scores[0]
+    second_score = scores[1][0] if len(scores) > 1 else float("-inf")
+    return tuple(best_assignment), best_score - second_score, best_score
 
 @profile
 def group_match(model, dataloader, group_shape, num_groups, threshold=0, oracle_match=False):
@@ -119,21 +132,25 @@ def group_match(model, dataloader, group_shape, num_groups, threshold=0, oracle_
                     match_results["match/oracle_margin"].append(oracle_margin)
                     match_results["match/pseudo_margin"].append(pseudo_margin)
                     
-                elif M==1:
-                    oracle_margin = (block[0, 0] - block[0, 1:].max()).item()
-                    # margin here is calculated as the score of correct match minus the largest score of incorrect match
-
-                    top2 = torch.topk(block[0, :], 2)
-                    pseudo_margin = (top2.values[0] - top2.values[1]).item()
+                elif M <= N:
+                    identity_assignment = tuple(range(M))
+                    identity_score = sum(block[i, i].item() for i in range(M))
+                    best_assignment, pseudo_margin, _ = _best_group_assignment(block)
+                    best_non_identity_score = max(
+                        sum(block[i, caption_indices[i]].item() for i in range(M))
+                        for caption_indices in permutations(range(N), M)
+                        if tuple(caption_indices) != identity_assignment
+                    )
+                    oracle_margin = identity_score - best_non_identity_score
 
                     if oracle_match:
                         if oracle_margin > 0:
-                            selected_indices.append((group_idx, (0,), (0,)))
+                            selected_indices.append((group_idx, tuple(range(M)), identity_assignment))
+                            num_correct_groups += 1
                     else:
                         if pseudo_margin >= threshold:
-                            pseudo_caption_idx = (top2.indices[0]).item()
-                            selected_indices.append((group_idx, (0,), (pseudo_caption_idx,)))
-                            if pseudo_caption_idx == 0:
+                            selected_indices.append((group_idx, tuple(range(M)), best_assignment))
+                            if best_assignment == identity_assignment:
                                 num_correct_groups += 1
 
                     match_results["match/oracle_margin"].append(oracle_margin)
@@ -170,10 +187,6 @@ def group_match(model, dataloader, group_shape, num_groups, threshold=0, oracle_
 
 
 def global_match(model, dataloader, group_shape, threshold=0, use_ratio_threshold=True):
-
-    if group_shape[0] != group_shape[1]:
-        raise ValueError(f"Please modify the global_match function to support non-square group shapes")
-    
     if use_ratio_threshold:
         if threshold > 1.0 or threshold < 0.0:
             raise ValueError(f"With use_ratio_threshold, threshold must be between 0.0 and 1.0, but got {threshold}")
