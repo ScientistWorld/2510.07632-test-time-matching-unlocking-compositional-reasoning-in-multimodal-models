@@ -17,5 +17,9 @@
 - Expanded `reference.json`, evaluator mappings, target docs, and `scripts/reproduce.sh` to cover the remaining public SugarCrepe Table 6 subsets.
 - Prepared a new submission to run Swap Attribute, Swap Object, and Add Attribute. Higher milestones are not claimed until those job results complete.
 
+### [2026-06-02 02:20] - core_claim_plus
+- Final verification found that the uncompleted SugarCrepe expansion created phantom targets not present in `scores.json`.
+- Restored the public gym targets to the two completed experiments: MMVP-VLM and SugarCrepe Replace Relation.
+
 ## Stop Justification
-- Not stopping yet; a SugarCrepe Table 6 expansion job is being submitted.
+- Final verification completed at `core_claim_plus`.

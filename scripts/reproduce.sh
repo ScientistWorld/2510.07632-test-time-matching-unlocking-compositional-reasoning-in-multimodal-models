@@ -54,22 +54,5 @@ TTM_SEED="${TTM_SUGARCREPE_SEED:-0}" \
   bash scripts/method.sh
 python3 eval/find_latest_result.py >> "$result_list"
 
-for subset in sugarcrepe_swap_att sugarcrepe_swap_obj sugarcrepe_add_att; do
-  TTM_DATASET="$subset" \
-  TTM_THRESHOLD_START=2.1 \
-  TTM_THRESHOLD_END=0 \
-  TTM_THRESHOLD_SCHEDULE=cosine \
-  TTM_LR=1e-5 \
-  TTM_TRAIN_AUGMENTATION=0 \
-  TTM_BATCH_SIZE=100 \
-  TTM_EVAL_BATCH_SIZE=100 \
-  TTM_EPOCHS="${TTM_EPOCHS:-20}" \
-  TTM_EVAL_INTERVAL="${TTM_EVAL_INTERVAL:-20}" \
-  TTM_TAG=reproduce \
-  TTM_SEED="${TTM_SUGARCREPE_SEED:-0}" \
-    bash scripts/method.sh
-  python3 eval/find_latest_result.py >> "$result_list"
-done
-
 mapfile -t result_paths < "$result_list"
 bash scripts/evaluate.sh "${result_paths[@]}"

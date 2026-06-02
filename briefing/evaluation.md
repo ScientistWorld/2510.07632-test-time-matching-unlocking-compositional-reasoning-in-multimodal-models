@@ -8,12 +8,12 @@ The evaluation also reports GroupMatch score: a group is correct if the total sc
 
 For 1xk grouped benchmarks, the standard metric is individual match accuracy: the correct caption must score higher than every negative caption for the image. Higher is better.
 
-The reproduction additionally reports the final standard score after test-time adaptation, the gain over the relevant initial score, the final pseudo-label coverage fraction, and whether external labels were used.
+The evaluation additionally reports the final standard score from a submitted run, the gain over the relevant initial score, any reported accepted-group coverage fraction, and whether hidden or external labels were used.
 
 ## Baselines and Targets
 
-The core reproduced target is MMVP-VLM with SigLIP-B16. The paper reports raw GroupScore 22.96, GroupMatch/SimpleMatch 81.48, and TTM 89.44 on this setting. Additional targets are the public SugarCrepe 1x2 subsets with SigLIP-B16: Replace Relation 70.48 to 76.23, Swap Attribute 71.47 to 77.36, Swap Object 60.41 to 66.12, and Add Attribute 83.67 to 88.95.
+The core reproduced target is MMVP-VLM with SigLIP-B16. The paper reports raw GroupScore 22.96, group-level assignment accuracy 81.48, and final adapted accuracy 89.44 on this setting. The additional completed target is SugarCrepe Replace Relation with SigLIP-B16, where the paper reports raw individual match accuracy 70.48 and final adapted accuracy 76.23.
 
 ## Evaluation Protocol
 
-Run the method on the fixed public image-caption groups and SigLIP-B16 pretrained weights. The method writes saved result artifacts containing per-group similarity blocks; `scripts/evaluate.sh` recomputes metrics from those blocks and writes `scoring/scores.json`. Evaluation code must not import from `method/`.
+Run a candidate system on the fixed public image-caption groups and SigLIP-B16 pretrained weights. The system must write saved result artifacts containing per-group similarity blocks; `scripts/evaluate.sh` recomputes metrics from those blocks and writes `scoring/scores.json`. Evaluation code must not import from `method/`.

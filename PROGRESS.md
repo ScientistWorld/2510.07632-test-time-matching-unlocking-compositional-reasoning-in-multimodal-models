@@ -11,37 +11,21 @@
 
 ## Results
 
-- Job `b9455e5d-4c0` completed successfully and wrote fresh independently scorable artifacts:
+- Current `scoring/scores.json` comes from job `b9455e5d-4c0`, which wrote fresh independently scorable artifacts:
   - `method_outputs/siglip-b16-224-mmvp_vlm-independent-scoring/seed3-th2.00-0.10-cosine-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-10x20ep-shuffle-20260601-1805.pkl`
   - `method_outputs/siglip-b16-224-sugarcrepe_replace_rel-core-claim-plus/seed0-th2.10-0.00-cosine-lr1e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs100-train_aug0-10x20ep-shuffle-20260601-1818.pkl`
-- Current `scoring/scores.json` results from those artifacts:
+- Current scored results:
   - MMVP-VLM raw SigLIP: GroupScore 22.96, GroupMatch 81.48.
   - MMVP-VLM TTM: GroupScore 85.19, GroupMatch 85.19, gain over SimpleMatch +3.70, selected fraction 0.993, external-label use 0.0.
   - SugarCrepe Replace Relation raw SigLIP: individual match 70.48.
   - SugarCrepe Replace Relation TTM: individual match 75.11, gain +4.62, selected fraction 1.0, external-label use 0.0.
 - This reaches `core_claim_plus`: the core MMVP claim is reproduced and the same algorithm improves a second public 1x2 setting where matching-metric gains cannot explain the improvement.
-- Job `b0abdc63-ab8` completed successfully.
-- Single-seed MMVP-VLM/SigLIP-B16 results:
-  - Raw SigLIP GroupScore: 22.96, matching the paper's 22.96.
-  - Raw GroupMatch/SimpleMatch: 81.48, matching the paper's 81.48.
-  - TTM GroupScore: 85.19 versus the paper's 89.44 +/- 0.96.
-  - TTM GroupMatch: 86.67.
-  - TTM gain over SimpleMatch on standard GroupScore: +3.70 points.
-  - Final selected pseudo-label fraction: 0.978.
-- Job `dc43f918-3fe` completed successfully and ran seeds 0, 1, and 2.
-- Three-seed average now written to `scoring/scores.json`:
-  - Raw SigLIP GroupScore: 22.96.
-  - Raw GroupMatch/SimpleMatch: 81.48.
-  - TTM GroupScore: 84.20.
-  - TTM GroupMatch: 85.19.
-  - TTM gain over SimpleMatch on standard GroupScore: +2.72 points.
-  - Final selected pseudo-label fraction: 0.973.
-- The stricter evaluator now scores fresh artifacts by reading saved per-group similarity blocks rather than trusting method-reported aggregate metrics.
+- Earlier MMVP-only jobs `b0abdc63-ab8` and `dc43f918-3fe` were useful for debugging and multi-seed comparison, but the final scored artifacts are the ones above because they include the required independently scorable similarity-block payload.
+- The stricter evaluator scores saved per-group similarity blocks rather than trusting method-reported aggregate metrics.
 
 ## Remaining
 
-- A SugarCrepe Table 6 expansion job is prepared to run Swap Attribute, Swap Object, and Add Attribute with the same SigLIP-B16 TTM procedure. If those runs complete and show the expected improvements, the workspace will cover the full public SugarCrepe 1x2 table in addition to MMVP-VLM.
-- Optional higher milestones beyond that would require adding more of the paper's benchmark/model matrix, such as another VLM backbone or the WhatsUp variants.
+- Optional higher milestones would require adding more of the paper's benchmark/model matrix, such as the remaining SugarCrepe subsets, another VLM backbone, or the WhatsUp variants.
 
 ## Issues
 
@@ -57,4 +41,4 @@
 - Scale: the submitted job uses the paper's MMVP-VLM hyperparameters. Environment variables in `scripts/method.sh` allow smaller smoke tests if infrastructure fails, but `scripts/run.sh` uses full defaults.
 - Reporting: `scoring/scores.json` reports the fresh MMVP seed 3 and SugarCrepe seed 0 artifacts from job `b9455e5d-4c0`, because these include similarity blocks for independent scoring.
 - Added SugarCrepe Replace Relation as a second public setting from the paper because it is accessible and tests the claim that TTM improves performance even when GroupMatch and GroupScore coincide.
-- Prepared the remaining public SugarCrepe Table 6 subsets for the next submitted job using the same TTM settings as Replace Relation.
+- The remaining public SugarCrepe Table 6 subsets were scoped but not completed before final verification, so they are not listed as scored targets.
