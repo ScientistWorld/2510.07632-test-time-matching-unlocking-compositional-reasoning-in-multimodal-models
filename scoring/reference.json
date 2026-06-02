@@ -2,7 +2,7 @@
   "experiments": {
     "mmvp_vlm_siglip_b16_group": {
       "description": "MMVP-VLM 2x2 group benchmark with SigLIP-B16. Raw GroupScore is the constraint baseline, GroupMatch/SimpleMatch exposes matching capability, and TTM should improve the standard GroupScore without external labels.",
-      "weight": 0.65,
+      "weight": 0.45,
       "primary_metric": "group_score",
       "metrics": {
         "group_score": {
@@ -60,7 +60,7 @@
     },
     "sugarcrepe_replace_rel_siglip_b16_1x2": {
       "description": "SugarCrepe Replace Relation 1x2 benchmark with SigLIP-B16. In 1xk settings GroupScore and GroupMatch coincide, so TTM must improve the standard individual match score without a metric-induced boost.",
-      "weight": 0.35,
+      "weight": 0.15,
       "primary_metric": "individual_match_score",
       "metrics": {
         "individual_match_score": {
@@ -99,6 +99,144 @@
           "type": "proposed",
           "individual_match_score": 76.23,
           "ttm_gain_over_raw": 5.75,
+          "final_selected_fraction": 0.9,
+          "uses_external_labels": 0.0
+        }
+      }
+    },
+    "sugarcrepe_swap_att_siglip_b16_1x2": {
+      "description": "SugarCrepe Swap Attribute 1x2 benchmark with SigLIP-B16. GroupScore and GroupMatch coincide, so improvements measure TTM adaptation rather than a metric-induced boost.",
+      "weight": 0.14,
+      "primary_metric": "individual_match_score",
+      "metrics": {
+        "individual_match_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Accuracy on 1x2 image-caption attribute discrimination."
+        },
+        "individual_margin": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Mean normalized margin between the correct caption and the strongest distractor caption."
+        },
+        "ttm_gain_over_raw": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Absolute individual-match improvement of the adapted method over the raw initial scores."
+        },
+        "final_selected_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Fraction of groups pseudo-labeled by the final test-time matching iteration."
+        },
+        "uses_external_labels": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Indicator for using oracle or external supervised labels during test-time matching."
+        }
+      },
+      "results": {
+        "raw_siglip-b16-224": {
+          "type": "baseline",
+          "individual_match_score": 71.47,
+          "uses_external_labels": 0.0
+        },
+        "ttm_siglip-b16-224": {
+          "type": "proposed",
+          "individual_match_score": 77.36,
+          "ttm_gain_over_raw": 5.89,
+          "final_selected_fraction": 0.9,
+          "uses_external_labels": 0.0
+        }
+      }
+    },
+    "sugarcrepe_swap_obj_siglip_b16_1x2": {
+      "description": "SugarCrepe Swap Object 1x2 benchmark with SigLIP-B16. GroupScore and GroupMatch coincide, so improvements measure TTM adaptation rather than a metric-induced boost.",
+      "weight": 0.13,
+      "primary_metric": "individual_match_score",
+      "metrics": {
+        "individual_match_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Accuracy on 1x2 image-caption object discrimination."
+        },
+        "individual_margin": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Mean normalized margin between the correct caption and the strongest distractor caption."
+        },
+        "ttm_gain_over_raw": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Absolute individual-match improvement of the adapted method over the raw initial scores."
+        },
+        "final_selected_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Fraction of groups pseudo-labeled by the final test-time matching iteration."
+        },
+        "uses_external_labels": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Indicator for using oracle or external supervised labels during test-time matching."
+        }
+      },
+      "results": {
+        "raw_siglip-b16-224": {
+          "type": "baseline",
+          "individual_match_score": 60.41,
+          "uses_external_labels": 0.0
+        },
+        "ttm_siglip-b16-224": {
+          "type": "proposed",
+          "individual_match_score": 66.12,
+          "ttm_gain_over_raw": 5.71,
+          "final_selected_fraction": 0.9,
+          "uses_external_labels": 0.0
+        }
+      }
+    },
+    "sugarcrepe_add_att_siglip_b16_1x2": {
+      "description": "SugarCrepe Add Attribute 1x2 benchmark with SigLIP-B16. GroupScore and GroupMatch coincide, so improvements measure TTM adaptation rather than a metric-induced boost.",
+      "weight": 0.13,
+      "primary_metric": "individual_match_score",
+      "metrics": {
+        "individual_match_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Accuracy on 1x2 image-caption added-attribute discrimination."
+        },
+        "individual_margin": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Mean normalized margin between the correct caption and the strongest distractor caption."
+        },
+        "ttm_gain_over_raw": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Absolute individual-match improvement of the adapted method over the raw initial scores."
+        },
+        "final_selected_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Fraction of groups pseudo-labeled by the final test-time matching iteration."
+        },
+        "uses_external_labels": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Indicator for using oracle or external supervised labels during test-time matching."
+        }
+      },
+      "results": {
+        "raw_siglip-b16-224": {
+          "type": "baseline",
+          "individual_match_score": 83.67,
+          "uses_external_labels": 0.0
+        },
+        "ttm_siglip-b16-224": {
+          "type": "proposed",
+          "individual_match_score": 88.95,
+          "ttm_gain_over_raw": 5.28,
           "final_selected_fraction": 0.9,
           "uses_external_labels": 0.0
         }

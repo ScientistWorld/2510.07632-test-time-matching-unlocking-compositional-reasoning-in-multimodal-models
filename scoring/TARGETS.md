@@ -24,3 +24,11 @@ Tests whether test-time adaptation improves a 1x2 compositional benchmark where 
 - **Metric**: `individual_match_score` (higher is better)
 - **Constraint**: `uses_external_labels` must remain 0.0
 - **Run**: `bash scripts/reproduce.sh`, or provide a compatible result artifact to `bash scripts/evaluate.sh`
+
+## SugarCrepe Table 6 Expansion
+
+Tests the same no-metric-boost claim across the remaining public SugarCrepe subsets reported in the paper.
+- **Experiments**: `sugarcrepe_swap_att_siglip_b16_1x2`, `sugarcrepe_swap_obj_siglip_b16_1x2`, `sugarcrepe_add_att_siglip_b16_1x2`
+- **Metric**: `individual_match_score` (higher is better)
+- **Constraint**: `uses_external_labels` must remain 0.0
+- **Run**: `bash scripts/reproduce.sh`, or provide compatible result artifacts to `bash scripts/evaluate.sh`

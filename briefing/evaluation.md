@@ -12,7 +12,7 @@ The reproduction additionally reports the final standard score after test-time a
 
 ## Baselines and Targets
 
-The core reproduced target is MMVP-VLM with SigLIP-B16. The paper reports raw GroupScore 22.96, GroupMatch/SimpleMatch 81.48, and TTM 89.44 on this setting. An additional target is SugarCrepe Replace Relation with SigLIP-B16, where the paper reports raw individual match accuracy 70.48 and TTM 76.23.
+The core reproduced target is MMVP-VLM with SigLIP-B16. The paper reports raw GroupScore 22.96, GroupMatch/SimpleMatch 81.48, and TTM 89.44 on this setting. Additional targets are the public SugarCrepe 1x2 subsets with SigLIP-B16: Replace Relation 70.48 to 76.23, Swap Attribute 71.47 to 77.36, Swap Object 60.41 to 66.12, and Add Attribute 83.67 to 88.95.
 
 ## Evaluation Protocol
 

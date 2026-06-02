@@ -13,5 +13,9 @@
 - Independent scoring confirms MMVP-VLM improves from raw GroupScore 22.96 / GroupMatch 81.48 to TTM GroupScore 85.19, with `uses_external_labels = 0.0`.
 - SugarCrepe Replace Relation improves from raw 70.48 to TTM 75.11, close to the paper's 76.23 result and with `uses_external_labels = 0.0`.
 
+### [2026-06-02 02:02] - core_claim_plus
+- Expanded `reference.json`, evaluator mappings, target docs, and `scripts/reproduce.sh` to cover the remaining public SugarCrepe Table 6 subsets.
+- Prepared a new submission to run Swap Attribute, Swap Object, and Add Attribute. Higher milestones are not claimed until those job results complete.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Not stopping yet; a SugarCrepe Table 6 expansion job is being submitted.

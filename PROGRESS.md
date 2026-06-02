@@ -40,7 +40,8 @@
 
 ## Remaining
 
-- Optional higher milestones would require adding more of the paper's benchmark/model matrix, such as another public benchmark or another VLM backbone.
+- A SugarCrepe Table 6 expansion job is prepared to run Swap Attribute, Swap Object, and Add Attribute with the same SigLIP-B16 TTM procedure. If those runs complete and show the expected improvements, the workspace will cover the full public SugarCrepe 1x2 table in addition to MMVP-VLM.
+- Optional higher milestones beyond that would require adding more of the paper's benchmark/model matrix, such as another VLM backbone or the WhatsUp variants.
 
 ## Issues
 
@@ -56,3 +57,4 @@
 - Scale: the submitted job uses the paper's MMVP-VLM hyperparameters. Environment variables in `scripts/method.sh` allow smaller smoke tests if infrastructure fails, but `scripts/run.sh` uses full defaults.
 - Reporting: `scoring/scores.json` reports the fresh MMVP seed 3 and SugarCrepe seed 0 artifacts from job `b9455e5d-4c0`, because these include similarity blocks for independent scoring.
 - Added SugarCrepe Replace Relation as a second public setting from the paper because it is accessible and tests the claim that TTM improves performance even when GroupMatch and GroupScore coincide.
+- Prepared the remaining public SugarCrepe Table 6 subsets for the next submitted job using the same TTM settings as Replace Relation.

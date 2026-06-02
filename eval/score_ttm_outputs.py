@@ -70,6 +70,21 @@ EXPERIMENTS = {
         "total_groups": 1406.0,
         "kind": "1x2",
     },
+    ("sugarcrepe_swap_att", "siglip-b16-224"): {
+        "name": "sugarcrepe_swap_att_siglip_b16_1x2",
+        "total_groups": 2004.0,
+        "kind": "1x2",
+    },
+    ("sugarcrepe_swap_obj", "siglip-b16-224"): {
+        "name": "sugarcrepe_swap_obj_siglip_b16_1x2",
+        "total_groups": 2004.0,
+        "kind": "1x2",
+    },
+    ("sugarcrepe_add_att", "siglip-b16-224"): {
+        "name": "sugarcrepe_add_att_siglip_b16_1x2",
+        "total_groups": 2004.0,
+        "kind": "1x2",
+    },
 }
 
 
