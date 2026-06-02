@@ -15,5 +15,10 @@
 - Reproduced the raw baseline exactly at 22.96 GroupScore and 81.48 GroupMatch/SimpleMatch.
 - TTM improved standard GroupScore to 85.19 without external labels, supporting the paper's central claim that test-time matching unlocks compositional group reasoning beyond raw VLM scoring.
 
+### [2026-06-02 00:48] - core_claim
+- Ran an additional three-seed reproduction using seeds 0, 1, and 2 with the same MMVP-VLM/SigLIP-B16 paper hyperparameters.
+- The averaged TTM GroupScore was 84.20, with raw GroupScore still 22.96 and SimpleMatch/GroupMatch 81.48.
+- This strengthens the core-claim reproduction but does not add another benchmark/model setting, so the milestone remains `core_claim`.
+
 ## Stop Justification
-- Not stopped.
+- Stopped at `core_claim`. The environment is packaged, validated, and reusable; reaching higher milestones would require adding more benchmark/model settings from the paper, while the central method and scoring contract are already working.

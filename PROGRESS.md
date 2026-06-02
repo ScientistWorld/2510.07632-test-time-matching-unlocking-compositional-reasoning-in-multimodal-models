@@ -18,18 +18,27 @@
   - TTM GroupMatch: 86.67.
   - TTM gain over SimpleMatch on standard GroupScore: +3.70 points.
   - Final selected pseudo-label fraction: 0.978.
+- Job `dc43f918-3fe` completed successfully and ran seeds 0, 1, and 2.
+- Three-seed average now written to `scoring/scores.json`:
+  - Raw SigLIP GroupScore: 22.96.
+  - Raw GroupMatch/SimpleMatch: 81.48.
+  - TTM GroupScore: 84.20.
+  - TTM GroupMatch: 85.19.
+  - TTM gain over SimpleMatch on standard GroupScore: +2.72 points.
+  - Final selected pseudo-label fraction: 0.973.
 
 ## Remaining
 
-- Run a multi-seed expansion to reduce seed noise and better match the paper's reported mean-over-seeds protocol.
-- Optional higher milestones would require adding more of the paper's benchmark/model matrix.
+- Optional higher milestones would require adding more of the paper's benchmark/model matrix, such as another public benchmark or another VLM backbone.
+- The current environment is sufficient for future agents to improve the TTM procedure or reproduce additional table entries.
 
 ## Issues
 
 - Winoground and ColorSwap are gated on Hugging Face and returned HTTP 401 without authentication.
-- The reproduced single-seed TTM result is below the paper's reported mean, but it is far above both the raw GroupScore and the SimpleMatch-to-standard-score threshold needed to support the core claim.
+- The reproduced multi-seed TTM result is below the paper's reported mean, but it is far above raw GroupScore and above the SimpleMatch-to-standard-score threshold needed to support the core claim.
 
 ## Deviations from Paper
 
 - Dataset target: the initial plan was Winoground, but Hugging Face access is gated. The reproduction uses MMVP-VLM instead, which is one of the paper's main 2x2 benchmarks and uses the same TTM algorithm and reported table.
 - Scale: the submitted job uses the paper's MMVP-VLM hyperparameters. Environment variables in `scripts/method.sh` allow smaller smoke tests if infrastructure fails, but `scripts/run.sh` uses full defaults.
+- Reporting: `scoring/scores.json` reports the mean over seeds 0, 1, and 2 from the completed expansion job.
