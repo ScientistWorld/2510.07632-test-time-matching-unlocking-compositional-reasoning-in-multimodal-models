@@ -60,15 +60,17 @@ For 2x2 grouped benchmarks, the standard metric is GroupScore: a group is correc
 
 The evaluation also reports GroupMatch score: a group is correct if the total score of the ground-truth matching is greater than the total score of the swapped matching. Higher is better. This is included because it measures whether the model identifies the correct group-level assignment.
 
-The reproduction additionally reports the final standard GroupScore after test-time adaptation, the gain over the initial GroupMatch score, the final pseudo-label coverage fraction, and whether external labels were used.
+For 1xk grouped benchmarks, the standard metric is individual match accuracy: the correct caption must score higher than every negative caption for the image. Higher is better.
+
+The reproduction additionally reports the final standard score after test-time adaptation, the gain over the relevant initial score, the final pseudo-label coverage fraction, and whether external labels were used.
 
 ## Baselines and Targets
 
-The core reproduced target is MMVP-VLM with SigLIP-B16. The paper reports raw GroupScore 22.96, GroupMatch/SimpleMatch 81.48, and TTM 89.44 on this setting.
+The core reproduced target is MMVP-VLM with SigLIP-B16. The paper reports raw GroupScore 22.96, GroupMatch/SimpleMatch 81.48, and TTM 89.44 on this setting. An additional target is SugarCrepe Replace Relation with SigLIP-B16, where the paper reports raw individual match accuracy 70.48 and TTM 76.23.
 
 ## Evaluation Protocol
 
-Run the method on the MMVP-VLM benchmark using the fixed public image-caption groups and SigLIP-B16 pretrained weights. The method writes a saved result artifact; `scripts/evaluate.sh` reads that artifact and writes `scoring/scores.json`. Evaluation code must not import from `method/`.
+Run the method on the fixed public image-caption groups and SigLIP-B16 pretrained weights. The method writes saved result artifacts containing per-group similarity blocks; `scripts/evaluate.sh` recomputes metrics from those blocks and writes `scoring/scores.json`. Evaluation code must not import from `method/`.
 
 ---
 
@@ -124,12 +126,31 @@ Run the method on the MMVP-VLM benchmark using the fixed public image-caption gr
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 7m | **GPU**: 0.3h
+- **Jobs**: 3 total (3 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 00:56] - core_claim
+- Existing MMVP-VLM SigLIP-B16 jobs reproduce the core behavior: raw GroupScore and SimpleMatch match the paper, and iterative TTM improves standard GroupScore without external labels.
+- Prepared a follow-up SugarCrepe Replace Relation job to test the no-metric-boost 1x2 setting before claiming `core_claim_plus`.
+
+### [2026-06-02 01:20] - core_claim_plus
+- Job `b9455e5d-4c0` completed successfully and generated fresh MMVP-VLM and SugarCrepe Replace Relation artifacts with saved per-group similarity blocks.
+- Independent scoring confirms MMVP-VLM improves from raw GroupScore 22.96 / GroupMatch 81.48 to TTM GroupScore 85.19, with `uses_external_labels = 0.0`.
+- SugarCrepe Replace Relation improves from raw 70.48 to TTM 75.11, close to the paper's 76.23 result and with `uses_external_labels = 0.0`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim_plus`.

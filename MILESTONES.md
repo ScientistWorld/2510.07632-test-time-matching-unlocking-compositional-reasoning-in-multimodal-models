@@ -14,4 +14,4 @@
 - SugarCrepe Replace Relation improves from raw 70.48 to TTM 75.11, close to the paper's 76.23 result and with `uses_external_labels = 0.0`.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the core claim is reproduced on MMVP-VLM and extended to a second public benchmark setting. Higher milestones would require adding more benchmark/model combinations from the paper.
+- Completed at milestone `core_claim_plus`.
