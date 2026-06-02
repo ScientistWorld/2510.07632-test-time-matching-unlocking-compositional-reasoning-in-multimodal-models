@@ -13,6 +13,7 @@ import hashlib
 import json
 import pickle
 import statistics
+import sys
 from itertools import permutations
 from pathlib import Path
 
@@ -34,11 +35,42 @@ EXPERIMENTS = {
 }
 
 
+def _is_scorable_artifact(path: Path) -> tuple[bool, str]:
+    try:
+        with path.open("rb") as f:
+            payload = pickle.load(f)
+    except Exception as exc:
+        return False, f"could not load pickle: {exc}"
+
+    config = payload.get("config", {})
+    dataset = config.get("dataset", "unknown")
+    model = config.get("model", "unknown")
+    if (dataset, model) not in EXPERIMENTS:
+        return False, f"unsupported dataset/model pair: {dataset}/{model}"
+    if "initial_similarity_blocks" not in payload or "final_similarity_blocks" not in payload:
+        return False, "missing similarity blocks"
+    return True, ""
+
+
 def _discover_inputs(root: Path) -> list[Path]:
     candidates = sorted(root.glob("**/*.pkl"))
     if not candidates:
         raise SystemExit(f"No .pkl result artifacts found under {root}")
-    return candidates
+
+    selected = []
+    skipped = []
+    for candidate in candidates:
+        is_scorable, reason = _is_scorable_artifact(candidate)
+        if is_scorable:
+            selected.append(candidate)
+        else:
+            skipped.append((candidate, reason))
+
+    for candidate, reason in skipped:
+        print(f"[train] skipping {candidate}: {reason}", file=sys.stderr)
+    if not selected:
+        raise SystemExit(f"No scorable .pkl result artifacts found under {root}")
+    return selected
 
 
 def _split_indices(num_items: int, experiment: str) -> list[int]:
