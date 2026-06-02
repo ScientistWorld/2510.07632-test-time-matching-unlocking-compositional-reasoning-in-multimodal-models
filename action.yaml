@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: pending
 gpus: 1
 test: false
-milestone: core_claim
-notes: "Continuation audit restored core_claim. TTM on MMVP-VLM/SigLIP-B16 improves standard GroupScore to a three-seed average of 84.20 without external labels. Fixed eval isolation, oracle-label constraint scoring, and generalized matching support; validation passes."
+milestone: method_runs
+notes: ""
