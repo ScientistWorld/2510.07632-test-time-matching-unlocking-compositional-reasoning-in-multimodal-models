@@ -1,0 +1,141 @@
+{
+  "paper": {
+    "arxiv_id": "2510.07632",
+    "title": "Test-Time Matching: Unlocking Compositional Reasoning in Multimodal Models",
+    "date": "",
+    "topics": [
+      "paper-type-metric-method",
+      "domain-multimodal",
+      "area-vision-language",
+      "category-evaluation",
+      "method-test-time-compute",
+      "secondary-domain-cv",
+      "secondary-area-vision-models",
+      "secondary-category-efficiency",
+      "secondary-method-fine-tuning",
+      "selection-category-evaluation"
+    ]
+  },
+  "reproduction": {
+    "milestone": "core_claim",
+    "status": "done",
+    "error": null,
+    "scaffold": "codex",
+    "model": "gpt-5.5",
+    "profile": "gpt-5.5-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.824,
+    "current_iteration_gpu_budget": 30,
+    "current_iteration_gpu_hours_used": 0.824,
+    "total_gpu_hours_used": 0.824,
+    "current_iteration_cpu_hours_used": 0.824,
+    "total_cpu_hours_used": 0.824,
+    "gpu_budget": 30,
+    "duration_sec": 4157.7,
+    "cost_usd": null,
+    "input_tokens": 4450938,
+    "output_tokens": 32006,
+    "cached_input_tokens": 4141440,
+    "cache_creation_tokens": null,
+    "reasoning_tokens": 0,
+    "total_input_tokens": 4450938,
+    "num_turns": 100,
+    "duration_api_ms": null,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 2,
+    "time_breakdown": {
+      "working": 719.8258676528931,
+      "building": 12.420820951461792,
+      "installing": 315.21086072921753,
+      "waiting": 3011.994594335556
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1780357245.9162064,
+      "finished_at": 1780361403.588442,
+      "duration_sec": 4157.7,
+      "blocked_sec": 0.0,
+      "status": "done",
+      "error": null,
+      "milestone": "core_claim",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.824,
+      "total_gpu_hours_used": 0.824,
+      "cpu_hours_used": 0.824,
+      "time_breakdown": {
+        "working": 719.8258676528931,
+        "building": 12.420820951461792,
+        "installing": 315.21086072921753,
+        "waiting": 3011.994594335556
+      },
+      "cost_usd": null,
+      "input_tokens": 4450938,
+      "output_tokens": 32006,
+      "cached_input_tokens": 4141440,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 4450938,
+      "num_turns": 100,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 82,
+        "file_edit": 18
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "b0abdc63-ab8",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 1,
+          "num_cpus": 1,
+          "resource": "pli-1",
+          "hive_job_id": "000ecf34",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 248.5,
+          "submitted_at": 1780358101.9813714,
+          "started_at": 1780358163.223634,
+          "completed_at": 1780358411.7625813
+        },
+        {
+          "run_id": "dc43f918-3fe",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 1,
+          "num_cpus": 1,
+          "resource": "pli-2",
+          "hive_job_id": "a70a21c5",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 2717.4,
+          "submitted_at": 1780358578.0931618,
+          "started_at": 1780358592.039753,
+          "completed_at": 1780361309.4029117
+        }
+      ],
+      "progress_log": "### [2026-06-01 23:45] - none\n- Read the paper and identified the core algorithm: group matching, SimpleMatch, and iterative TTM pseudo-label finetuning.\n- Cloned the official implementation into `method/test-time-matching`.\n- Prepared the MMVP-VLM/SigLIP-B16 reproduction target because Winoground and ColorSwap are gated without authentication.\n- Added scripts, evaluator, scoring metadata, container dependencies, and downloaded MMVP-VLM plus SigLIP-B16.\n\n### [2026-06-02 00:01] - core_claim\n- Ran the official TTM algorithm end-to-end on MMVP-VLM with SigLIP-B16 and the paper's listed hyperparameters.\n- Reproduced the raw baseline exactly at 22.96 GroupScore and 81.48 GroupMatch/SimpleMatch.\n- TTM improved standard GroupScore to 85.19 without external labels, supporting the paper's central claim that test-time matching unlocks compositional group reasoning beyond raw VLM scoring.\n\n### [2026-06-02 00:48] - core_claim\n- Ran an additional three-seed reproduction using seeds 0, 1, and 2 with the same MMVP-VLM/SigLIP-B16 paper hyperparameters.\n- The averaged TTM GroupScore was 84.20, with raw GroupScore still 22.96 and SimpleMatch/GroupMatch 81.48.\n- This strengthens the core-claim reproduction but does not add another benchmark/model setting, so the milestone remains `core_claim`."
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}

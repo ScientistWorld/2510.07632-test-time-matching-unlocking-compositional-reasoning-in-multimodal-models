@@ -21,4 +21,4 @@
 - This strengthens the core-claim reproduction but does not add another benchmark/model setting, so the milestone remains `core_claim`.
 
 ## Stop Justification
-- Stopped at `core_claim`. The environment is packaged, validated, and reusable; reaching higher milestones would require adding more benchmark/model settings from the paper, while the central method and scoring contract are already working.
+- Completed at milestone `core_claim`.

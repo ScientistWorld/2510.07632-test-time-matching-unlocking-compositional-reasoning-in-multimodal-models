@@ -1,26 +1,111 @@
+# Overview
+
+- **Paper ID:** 2510.07632
+- **Title:** Test-Time Matching: Unlocking Compositional Reasoning in Multimodal Models
+- **Domain:** Multimodal vision-language reasoning
+- **TL;DR:** The paper improves compositional image-caption matching by using group-level matching to create high-confidence pseudo-labels for test-time finetuning.
+
+## Short Summary
+
+The paper studies grouped compositional reasoning benchmarks where images and captions differ in subtle relations, attributes, colors, or order. It argues that standard GroupScore can underestimate model capability and introduces GroupMatch to evaluate the best group-level assignment. Its main algorithm, Test-Time Matching, repeatedly induces matchings on the test set, keeps high-confidence pseudo-labels, and finetunes the model without external labels. The reproduction targets the MMVP-VLM/SigLIP-B16 setting from the paper's main table.
+
+## Key Results
+
+- On MMVP-VLM with SigLIP-B16, the paper reports raw GroupScore 22.96, SimpleMatch 81.48, and TTM 89.44.
+- TTM improves over SimpleMatch by using iterative pseudo-label finetuning while preserving the no-external-label constraint.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a vision-language system correctly align images and captions in compositional reasoning benchmarks where each group contains visually or linguistically similar alternatives? The task is difficult because correct answers depend on binding attributes, relations, object identity, order, or viewpoint rather than recognizing isolated words or objects.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+These benchmarks expose failures that ordinary image-text retrieval or classification scores can hide. A good solution would make multimodal models more reliable when captions differ by subtle but semantically important compositional changes.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system assigns the correct caption to each image within every evaluation group, improves over raw pretrained-model behavior, and does so without using hidden test labels or extra supervised annotations.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper introduces Test-Time Matching (TTM), an unsupervised test-time adaptation procedure for compositional image-text matching. It also introduces GroupMatch as a group-level score that exposes capability hidden by stricter per-row and per-column evaluation.
+
+## Approach
+
+For each group, the model computes all image-caption similarities. SimpleMatch selects the maximum-total matching within the group. TTM repeats this matching process over the test set: at each iteration it selects high-margin model-induced matchings as pseudo-labels, finetunes the same contrastive vision-language model on those pseudo-labels, and decays the confidence threshold to increase coverage.
+
+For the reproduced MMVP-VLM/SigLIP-B16 setting, the paper uses group matching, a cosine threshold schedule from 2.0 to 0.1, 10 iterations, 20 epochs per iteration, AdamW with weight decay 0.05, cosine learning-rate decay with per-iteration restarts, and light resize/crop augmentation.
+
+## Main Claims
+
+Primary: matching-based evaluation and pseudo-labeling reveal and improve compositional reasoning ability in pretrained vision-language models without external supervision.
+
+Secondary: iterative TTM improves standard GroupScore beyond SimpleMatch on 2x2 benchmarks, also works on 1xk benchmarks where GroupMatch does not change the metric, and extends to global matching without predefined groups.
+
+---
+
+# Evaluation
+
+## Metrics
+
+For 2x2 grouped benchmarks, the standard metric is GroupScore: a group is correct only if each correct image-caption pair is greater than the mismatched pair in both image-to-text and text-to-image directions. Higher is better.
+
+The evaluation also reports GroupMatch score: a group is correct if the total score of the ground-truth matching is greater than the total score of the swapped matching. Higher is better. This is included because it measures whether the model identifies the correct group-level assignment.
+
+The reproduction additionally reports the final standard GroupScore after test-time adaptation, the gain over the initial GroupMatch score, the final pseudo-label coverage fraction, and whether external labels were used.
+
+## Baselines and Targets
+
+The core reproduced target is MMVP-VLM with SigLIP-B16. The paper reports raw GroupScore 22.96, GroupMatch/SimpleMatch 81.48, and TTM 89.44 on this setting.
+
+## Evaluation Protocol
+
+Run the method on the MMVP-VLM benchmark using the fixed public image-caption groups and SigLIP-B16 pretrained weights. The method writes a saved result artifact; `scripts/evaluate.sh` reads that artifact and writes `scoring/scores.json`. Evaluation code must not import from `method/`.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 12m | **GPU**: 0.8h
+- **Jobs**: 2 total (2 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-01 23:45] - none
+- Read the paper and identified the core algorithm: group matching, SimpleMatch, and iterative TTM pseudo-label finetuning.
+- Cloned the official implementation into `method/test-time-matching`.
+- Prepared the MMVP-VLM/SigLIP-B16 reproduction target because Winoground and ColorSwap are gated without authentication.
+- Added scripts, evaluator, scoring metadata, container dependencies, and downloaded MMVP-VLM plus SigLIP-B16.
+
+### [2026-06-02 00:01] - core_claim
+- Ran the official TTM algorithm end-to-end on MMVP-VLM with SigLIP-B16 and the paper's listed hyperparameters.
+- Reproduced the raw baseline exactly at 22.96 GroupScore and 81.48 GroupMatch/SimpleMatch.
+- TTM improved standard GroupScore to 85.19 without external labels, supporting the paper's central claim that test-time matching unlocks compositional group reasoning beyond raw VLM scoring.
+
+### [2026-06-02 00:48] - core_claim
+- Ran an additional three-seed reproduction using seeds 0, 1, and 2 with the same MMVP-VLM/SigLIP-B16 paper hyperparameters.
+- The averaged TTM GroupScore was 84.20, with raw GroupScore still 22.96 and SimpleMatch/GroupMatch 81.48.
+- This strengthens the core-claim reproduction but does not add another benchmark/model setting, so the milestone remains `core_claim`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.
