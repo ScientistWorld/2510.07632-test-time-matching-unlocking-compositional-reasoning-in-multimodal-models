@@ -1,9 +1,9 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
+# This iteration submits scoring jobs.
+# Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: added train/test robustness-margin metrics and completed metric schema descriptions. Notes: see DESIGN_NOTES.md for leakage checks and runtime concerns."
+notes: "Run evaluate_train.sh and evaluate_test.sh on existing final method artifacts to populate scores_train/test."
