@@ -19,4 +19,4 @@
 - Generalized method support for injective group matching and rectangular global assignment, preserving the completed MMVP-VLM 2x2 reproduction.
 
 ## Stop Justification
-- Completed at milestone `core_claim`; optional higher milestones would require adding more datasets or model backbones.
+- Completed at milestone `core_claim`.
