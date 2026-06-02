@@ -17,4 +17,9 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+export TOKENIZERS_PARALLELISM=false
+
+# The raw baseline is the pretrained SigLIP model evaluated before any
+# test-time matching updates. The official entry point records that
+# initial evaluation when iterations is zero.
+TTM_ITERATIONS=0 TTM_EPOCHS=0 TTM_SEED="${TTM_SEED:-42}" bash scripts/method.sh

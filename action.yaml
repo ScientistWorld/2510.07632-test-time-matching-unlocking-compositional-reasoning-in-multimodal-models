@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: none
-notes: "Run MMVP-VLM SigLIP-B16 test-time matching with paper hyperparameters; evaluate saved method outputs into scoring/scores.json."
+milestone: core_claim
+notes: "Run a three-seed MMVP-VLM SigLIP-B16 TTM expansion and average the saved artifacts into scoring/scores.json."

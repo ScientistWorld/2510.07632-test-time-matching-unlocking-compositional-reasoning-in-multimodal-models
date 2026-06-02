@@ -8,8 +8,8 @@
 
 ## Scoring
 - [x] `scoring/reference.json` - paper's reported numbers
-- [ ] Workspace validated via `python validate.py`
-- [ ] `scoring/scores.json` - reproduced numbers
+- [x] Workspace validated via `python validate.py`
+- [x] `scoring/scores.json` - reproduced numbers
 - [x] `scoring/EXPERIMENTS.md`
 - [x] `scoring/TARGETS.md`
 - [x] `scoring/CONSTRAINTS.md`
@@ -18,13 +18,13 @@
 ## Code
 - [x] Evaluation code in `eval/`
 - [x] Method implementation in `method/`
-- [ ] Baseline implementation in `baseline/` (if applicable)
+- [x] Baseline implementation in `scripts/baseline.sh` for the raw pretrained model
 
 ## Scripts
 - [x] `scripts/evaluate.sh`
 - [x] `scripts/reproduce.sh`
 - [x] `scripts/download.sh`
-- [ ] `scripts/baseline.sh` (if applicable)
+- [x] `scripts/baseline.sh` (if applicable)
 
 ## Environment
 - [x] `environment/container.def` + `environment/setup.sh`
@@ -34,8 +34,8 @@
 - [x] Pretrained models downloaded
 
 ## Milestones
-- [ ] `method_runs`
-- [ ] `core_claim`
+- [x] `method_runs`
+- [x] `core_claim`
 - [ ] `core_claim_plus`
 - [ ] `secondary_claims`
 - [ ] `majority`

@@ -27,9 +27,9 @@ cd /home/user
 mkdir -p scoring
 
 if [ "$#" -lt 1 ]; then
-  result_path="$(python3 method/find_latest_result.py)"
+  result_paths=("$(python3 method/find_latest_result.py)")
 else
-  result_path="$1"
+  result_paths=("$@")
 fi
 
-python3 eval/score_ttm_outputs.py --input "$result_path" --output scoring/scores.json
+python3 eval/score_ttm_outputs.py --input "${result_paths[@]}" --output scoring/scores.json

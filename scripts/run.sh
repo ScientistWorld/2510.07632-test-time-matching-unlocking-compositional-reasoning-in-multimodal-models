@@ -15,4 +15,15 @@ cd /home/user
 
 export TOKENIZERS_PARALLELISM=false
 
-bash scripts/method.sh
+mkdir -p tmp
+result_list="tmp/current_ttm_results.txt"
+: > "$result_list"
+
+for seed in ${TTM_SEEDS:-0 1 2}; do
+  echo "Running TTM seed ${seed}"
+  TTM_SEED="$seed" bash scripts/method.sh
+  python3 method/find_latest_result.py >> "$result_list"
+done
+
+mapfile -t result_paths < "$result_list"
+bash scripts/evaluate.sh "${result_paths[@]}"
