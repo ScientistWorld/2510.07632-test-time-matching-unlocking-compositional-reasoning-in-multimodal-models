@@ -1,0 +1,20 @@
+{
+  "experiments": {
+    "mmvp_vlm_siglip_b16_group": {
+      "results": {
+        "raw_siglip-b16-224": {
+          "group_score": 22.962962962962962,
+          "group_match_score": 81.48148148148148,
+          "uses_external_labels": 0.0
+        },
+        "ttm_siglip-b16-224": {
+          "group_score": 85.18518518518519,
+          "group_match_score": 86.66666666666667,
+          "ttm_gain_over_simplematch": 3.7037037037037095,
+          "final_selected_fraction": 0.9777777777777777,
+          "uses_external_labels": 0.0
+        }
+      }
+    }
+  }
+}
