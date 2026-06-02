@@ -66,11 +66,11 @@ The evaluation additionally reports the final standard score from a submitted ru
 
 ## Baselines and Targets
 
-The core reproduced target is MMVP-VLM with SigLIP-B16. The paper reports raw GroupScore 22.96, group-level assignment accuracy 81.48, and final adapted accuracy 89.44 on this setting. The additional completed target is SugarCrepe Replace Relation with SigLIP-B16, where the paper reports raw individual match accuracy 70.48 and final adapted accuracy 76.23.
+The core reproduced target is MMVP-VLM with SigLIP-B16. The paper reports raw `group_score` 22.96, `group_match_score` 81.48, and proposed-system `group_score` 89.44 on this setting. The additional completed target is SugarCrepe Replace Relation with SigLIP-B16, where the paper reports raw `individual_match_score` 70.48 and proposed-system `individual_match_score` 76.23.
 
 ## Evaluation Protocol
 
-Run a candidate system on the fixed public image-caption groups and SigLIP-B16 pretrained weights. The system must write saved result artifacts containing per-group similarity blocks; `scripts/evaluate.sh` recomputes metrics from those blocks and writes `scoring/scores.json`. Evaluation code must not import from `method/`.
+Run a candidate system on the fixed public image-caption groups and SigLIP-B16 pretrained weights. The system must write saved result artifacts containing per-group similarity blocks and metadata identifying the dataset, model, and method name; `scripts/evaluate.sh` recomputes metrics from those blocks and writes `scoring/scores.json`. Evaluation code must not import from `method/`.
 
 ---
 
@@ -245,6 +245,42 @@ Run a candidate system on the fixed public image-caption groups and SigLIP-B16 p
 ### [2026-06-02 02:20] - core_claim_plus
 - Final verification found that the uncompleted SugarCrepe expansion created phantom targets not present in `scores.json`.
 - Restored the public gym targets to the two completed experiments: MMVP-VLM and SugarCrepe Replace Relation.
+
+</details>
+
+### Iteration 9: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 14m | **GPU**: 0.0h
+- **Jobs**: 5 total (4 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 00:56] - core_claim
+- Existing MMVP-VLM SigLIP-B16 jobs reproduce the core behavior: raw GroupScore and SimpleMatch match the paper, and iterative TTM improves standard GroupScore without external labels.
+- Prepared a follow-up SugarCrepe Replace Relation job to test the no-metric-boost 1x2 setting before claiming `core_claim_plus`.
+
+### [2026-06-02 01:20] - core_claim_plus
+- Job `b9455e5d-4c0` completed successfully and generated fresh MMVP-VLM and SugarCrepe Replace Relation artifacts with saved per-group similarity blocks.
+- Independent scoring confirms MMVP-VLM improves from raw GroupScore 22.96 / GroupMatch 81.48 to TTM GroupScore 85.19, with `uses_external_labels = 0.0`.
+- SugarCrepe Replace Relation improves from raw 70.48 to TTM 75.11, close to the paper's 76.23 result and with `uses_external_labels = 0.0`.
+
+### [2026-06-02 02:02] - core_claim_plus
+- Expanded `reference.json`, evaluator mappings, target docs, and `scripts/reproduce.sh` to cover the remaining public SugarCrepe Table 6 subsets.
+- Prepared a new submission to run Swap Attribute, Swap Object, and Add Attribute. Higher milestones are not claimed until those job results complete.
+
+### [2026-06-02 02:20] - core_claim_plus
+- Final verification found that the uncompleted SugarCrepe expansion created phantom targets not present in `scores.json`.
+- Restored the public gym targets to the two completed experiments: MMVP-VLM and SugarCrepe Replace Relation.
+
+### [2026-06-02 02:30] - core_claim_plus
+- Re-audited method fidelity and scoring separation with subagents; no method-surrogate issue was found.
+- Removed leftover evaluator mappings for uncompleted SugarCrepe subsets and made evaluation wrappers score exact reproduction artifacts when a result list is present.
+- Re-ran `python validate.py --compare`; all checks passed.
+
+### [2026-06-02 02:45] - core_claim_plus
+- Final verification hardened evaluator artifact validation, pinned download revisions, and cleaned method-agnostic documentation.
+- Re-ran validation and URL checks; the completed MMVP-VLM and SugarCrepe Replace Relation gym remains at `core_claim_plus`.
 
 </details>
 
