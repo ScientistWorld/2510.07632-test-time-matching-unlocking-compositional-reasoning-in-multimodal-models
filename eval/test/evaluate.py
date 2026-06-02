@@ -63,23 +63,33 @@ def _slice_blocks(blocks: list, experiment: str) -> list:
     return sliced
 
 
+def _mean_abs(values: list[float]) -> float:
+    return statistics.fmean(abs(value) for value in values) if values else 0.0
+
+
 def _group_metrics_from_blocks(blocks: list[list[list[float]]]) -> dict[str, float]:
     group_scores = []
     group_match_scores = []
+    group_score_margins = []
+    group_match_margins = []
     for block in blocks:
         matrix = [[float(x) for x in row] for row in block]
         m = len(matrix)
         n = len(matrix[0])
+        scale = _mean_abs([value for row in matrix for value in row]) + 1e-12
 
-        text_correct = all(
-            matrix[i][i] > max(matrix[i][j] for j in range(n) if j != i)
+        row_margins = [
+            matrix[i][i] - max(matrix[i][j] for j in range(n) if j != i)
             for i in range(m)
-        )
-        image_correct = all(
-            matrix[i][i] > max(matrix[j][i] for j in range(m) if j != i)
+        ]
+        column_margins = [
+            matrix[i][i] - max(matrix[j][i] for j in range(m) if j != i)
             for i in range(m)
-        )
+        ]
+        text_correct = all(margin > 0.0 for margin in row_margins)
+        image_correct = all(margin > 0.0 for margin in column_margins)
         group_scores.append(float(text_correct and image_correct))
+        group_score_margins.append(min(row_margins + column_margins) / scale)
 
         identity_score = sum(matrix[i][i] for i in range(m))
         best_other = max(
@@ -88,19 +98,29 @@ def _group_metrics_from_blocks(blocks: list[list[list[float]]]) -> dict[str, flo
             if tuple(caption_indices) != tuple(range(m))
         )
         group_match_scores.append(float(identity_score > best_other))
+        group_match_margins.append((identity_score - best_other) / (scale * m))
 
     return {
         "group_score": statistics.fmean(group_scores) * 100.0,
         "group_match_score": statistics.fmean(group_match_scores) * 100.0,
+        "group_score_margin": statistics.fmean(group_score_margins) * 100.0,
+        "group_match_margin": statistics.fmean(group_match_margins) * 100.0,
     }
 
 
 def _individual_metrics_from_blocks(blocks: list[list[list[float]]]) -> dict[str, float]:
     correct = []
+    margins = []
     for block in blocks:
         row = [float(x) for x in block[0]]
-        correct.append(float(row[0] > max(row[1:])))
-    return {"individual_match_score": statistics.fmean(correct) * 100.0}
+        scale = _mean_abs(row) + 1e-12
+        margin = row[0] - max(row[1:])
+        correct.append(float(margin > 0.0))
+        margins.append(margin / scale)
+    return {
+        "individual_match_score": statistics.fmean(correct) * 100.0,
+        "individual_margin": statistics.fmean(margins) * 100.0,
+    }
 
 
 def _artifact_method_names(payload: dict, model: str) -> tuple[str, str]:
@@ -152,11 +172,15 @@ def extract_run_metrics(run_path: Path) -> tuple[str, str, str, dict, dict]:
         baseline_metrics = {
             "group_score": initial["group_score"],
             "group_match_score": simplematch,
+            "group_score_margin": initial["group_score_margin"],
+            "group_match_margin": initial["group_match_margin"],
             "uses_external_labels": uses_external_labels,
         }
         method_metrics = {
             "group_score": final["group_score"],
             "group_match_score": final["group_match_score"],
+            "group_score_margin": final["group_score_margin"],
+            "group_match_margin": final["group_match_margin"],
             "ttm_gain_over_simplematch": final["group_score"] - simplematch,
             "final_selected_fraction": final_selected_fraction,
             "uses_external_labels": uses_external_labels,
@@ -167,10 +191,12 @@ def extract_run_metrics(run_path: Path) -> tuple[str, str, str, dict, dict]:
 
         baseline_metrics = {
             "individual_match_score": initial["individual_match_score"],
+            "individual_margin": initial["individual_margin"],
             "uses_external_labels": uses_external_labels,
         }
         method_metrics = {
             "individual_match_score": final["individual_match_score"],
+            "individual_margin": final["individual_margin"],
             "ttm_gain_over_raw": final["individual_match_score"] - initial["individual_match_score"],
             "final_selected_fraction": final_selected_fraction,
             "uses_external_labels": uses_external_labels,

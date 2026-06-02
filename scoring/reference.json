@@ -5,11 +5,41 @@
       "weight": 0.65,
       "primary_metric": "group_score",
       "metrics": {
-        "group_score": {"higher_is_better": true, "coefficient": 1.0},
-        "group_match_score": {"higher_is_better": true, "coefficient": 0.4},
-        "ttm_gain_over_simplematch": {"higher_is_better": true, "coefficient": 0.8},
-        "final_selected_fraction": {"higher_is_better": true, "coefficient": 0.1},
-        "uses_external_labels": {"higher_is_better": false, "coefficient": -1.0}
+        "group_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Strict 2x2 compositional alignment accuracy under the standard GroupScore condition."
+        },
+        "group_match_score": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Group-level assignment accuracy under the GroupMatch criterion."
+        },
+        "group_score_margin": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Mean normalized margin by which correct pairs satisfy the row and column GroupScore inequalities."
+        },
+        "group_match_margin": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Mean normalized identity-matching margin over the best alternative group assignment."
+        },
+        "ttm_gain_over_simplematch": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Absolute GroupScore improvement of the adapted method over the initial GroupMatch/SimpleMatch signal."
+        },
+        "final_selected_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Fraction of groups pseudo-labeled by the final test-time matching iteration."
+        },
+        "uses_external_labels": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Indicator for using oracle or external supervised labels during test-time matching."
+        }
       },
       "results": {
         "raw_siglip-b16-224": {
@@ -33,10 +63,31 @@
       "weight": 0.35,
       "primary_metric": "individual_match_score",
       "metrics": {
-        "individual_match_score": {"higher_is_better": true, "coefficient": 1.0},
-        "ttm_gain_over_raw": {"higher_is_better": true, "coefficient": 0.8},
-        "final_selected_fraction": {"higher_is_better": true, "coefficient": 0.1},
-        "uses_external_labels": {"higher_is_better": false, "coefficient": -1.0}
+        "individual_match_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Accuracy on 1x2 image-caption relation discrimination, where GroupScore and GroupMatch coincide."
+        },
+        "individual_margin": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Mean normalized margin between the correct caption and the strongest distractor caption."
+        },
+        "ttm_gain_over_raw": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Absolute individual-match improvement of the adapted method over the raw initial scores."
+        },
+        "final_selected_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Fraction of groups pseudo-labeled by the final test-time matching iteration."
+        },
+        "uses_external_labels": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Indicator for using oracle or external supervised labels during test-time matching."
+        }
       },
       "results": {
         "raw_siglip-b16-224": {
