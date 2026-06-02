@@ -26,5 +26,9 @@
 - Removed leftover evaluator mappings for uncompleted SugarCrepe subsets and made evaluation wrappers score exact reproduction artifacts when a result list is present.
 - Re-ran `python validate.py --compare`; all checks passed.
 
+### [2026-06-02 02:45] - core_claim_plus
+- Final verification hardened evaluator artifact validation, pinned download revisions, and cleaned method-agnostic documentation.
+- Re-ran validation and URL checks; the completed MMVP-VLM and SugarCrepe Replace Relation gym remains at `core_claim_plus`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

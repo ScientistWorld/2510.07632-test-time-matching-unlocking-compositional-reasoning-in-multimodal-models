@@ -1,3 +1,3 @@
 action: done
 milestone: core_claim_plus
-notes: "Final verification passed. Method fidelity was re-audited, stale artifact discovery was tightened, uncompleted phantom targets were removed, and eval/scoring separation remains valid."
+notes: "Final verification passed; evaluator artifacts are hardened, downloads pinned, docs/scoring checked, and the workspace is ready as a core_claim_plus gym."

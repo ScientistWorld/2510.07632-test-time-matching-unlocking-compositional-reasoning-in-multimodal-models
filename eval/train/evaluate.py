@@ -25,12 +25,14 @@ EXPERIMENTS = {
     ("mmvp_vlm", "siglip-b16-224"): {
         "name": "mmvp_vlm_siglip_b16_group",
         "kind": "2x2",
-        "total_groups": 135.0,
+        "total_groups": 135,
+        "shape": (2, 2),
     },
     ("sugarcrepe_replace_rel", "siglip-b16-224"): {
         "name": "sugarcrepe_replace_rel_siglip_b16_1x2",
         "kind": "1x2",
-        "total_groups": 1406.0,
+        "total_groups": 1406,
+        "shape": (1, 2),
     },
 }
 
@@ -93,6 +95,42 @@ def _slice_blocks(blocks: list, experiment: str) -> list:
     if not sliced:
         raise ValueError(f"{experiment} has no {SLICE} groups to score")
     return sliced
+
+
+def _validate_similarity_blocks(run_path: Path, blocks: object, expected_groups: int, expected_shape: tuple[int, int], label: str) -> None:
+    if not isinstance(blocks, list):
+        raise ValueError(f"{run_path} {label} similarity blocks must be a list")
+    if len(blocks) != expected_groups:
+        raise ValueError(
+            f"{run_path} {label} similarity blocks contain {len(blocks)} groups; expected {expected_groups}"
+        )
+
+    expected_rows, expected_cols = expected_shape
+    for group_index, block in enumerate(blocks):
+        if len(block) != expected_rows:
+            raise ValueError(
+                f"{run_path} {label} group {group_index} has {len(block)} rows; expected {expected_rows}"
+            )
+        for row_index, row in enumerate(block):
+            if len(row) != expected_cols:
+                raise ValueError(
+                    f"{run_path} {label} group {group_index} row {row_index} has {len(row)} columns; expected {expected_cols}"
+                )
+
+
+def _uses_external_labels(payload: dict) -> float:
+    config = payload.get("config", {})
+    if payload.get("uses_external_labels") or config.get("uses_external_labels") or config.get("oracle_matching"):
+        return 1.0
+
+    suspicious_keys = ("external_label", "hidden_label", "oracle_label", "answer_key", "ground_truth")
+    for container in (payload, config):
+        if isinstance(container, dict):
+            for key in container:
+                lowered = str(key).lower()
+                if any(token in lowered for token in suspicious_keys):
+                    return 1.0
+    return 0.0
 
 
 def _mean_abs(values: list[float]) -> float:
@@ -183,13 +221,17 @@ def extract_run_metrics(run_path: Path) -> tuple[str, str, str, dict, dict]:
 
     experiment = experiment_info["name"]
     baseline_name, method_name = _artifact_method_names(payload, model)
-    uses_external_labels = 1.0 if config.get("oracle_matching", False) else 0.0
+    uses_external_labels = _uses_external_labels(payload)
 
     if "initial_similarity_blocks" not in payload or "final_similarity_blocks" not in payload:
         raise ValueError(f"{run_path} lacks similarity blocks required for independent scoring")
 
-    initial_blocks = _slice_blocks(payload["initial_similarity_blocks"], experiment)
-    final_blocks = _slice_blocks(payload["final_similarity_blocks"], experiment)
+    raw_initial_blocks = payload["initial_similarity_blocks"]
+    raw_final_blocks = payload["final_similarity_blocks"]
+    _validate_similarity_blocks(run_path, raw_initial_blocks, experiment_info["total_groups"], experiment_info["shape"], "initial")
+    _validate_similarity_blocks(run_path, raw_final_blocks, experiment_info["total_groups"], experiment_info["shape"], "final")
+    initial_blocks = _slice_blocks(raw_initial_blocks, experiment)
+    final_blocks = _slice_blocks(raw_final_blocks, experiment)
 
     selected = payload.get("results", {}).get("match/num_selected_groups", [])
     final_selected_fraction = 0.0

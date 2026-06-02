@@ -4,6 +4,9 @@
 # Run on a node with internet access BEFORE building the container
 # or submitting compute jobs.
 #
+# Estimated downloads: about 1.6 GB compressed; about 2.5 GB on disk after
+# extracting COCO val2017 and storing the SigLIP-B16 weights.
+#
 # This script is idempotent and downloads to workspace-local paths so a
 # fresh clone can recover every external artifact.
 
@@ -15,6 +18,9 @@ ROOT="/home/user/data/downloads"
 MODEL_DIR="$ROOT/models/google_siglip-base-patch16-224"
 MMVP_DIR="$ROOT/datasets/mmvp_vlm"
 SUGARCREPE_DIR="$ROOT/datasets/sugarcrepe"
+SIGLIP_REVISION="7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed"
+MMVP_REVISION="211372d5357398f914d806d07dc305aea1f257d2"
+SUGARCREPE_REVISION="0047054b243992f0fad63d6f64f7544862daf846"
 
 download_file() {
   local url="$1"
@@ -33,26 +39,28 @@ download_file() {
 hf_resolve_url() {
   local repo_type="$1"
   local repo="$2"
-  local filename="$3"
-  python3 - "$repo_type" "$repo" "$filename" <<'PY'
+  local revision="$3"
+  local filename="$4"
+  python3 - "$repo_type" "$repo" "$revision" "$filename" <<'PY'
 import sys
 import urllib.parse
 
-repo_type, repo, filename = sys.argv[1:4]
+repo_type, repo, revision, filename = sys.argv[1:5]
 quoted = "/".join(urllib.parse.quote(part) for part in filename.split("/"))
 if repo_type == "dataset":
-    print(f"https://huggingface.co/datasets/{repo}/resolve/main/{quoted}")
+    print(f"https://huggingface.co/datasets/{repo}/resolve/{revision}/{quoted}")
 else:
-    print(f"https://huggingface.co/{repo}/resolve/main/{quoted}")
+    print(f"https://huggingface.co/{repo}/resolve/{revision}/{quoted}")
 PY
 }
 
 download_hf_file() {
   local repo_type="$1"
   local repo="$2"
-  local filename="$3"
-  local out="$4"
-  download_file "$(hf_resolve_url "$repo_type" "$repo" "$filename")" "$out"
+  local revision="$3"
+  local filename="$4"
+  local out="$5"
+  download_file "$(hf_resolve_url "$repo_type" "$repo" "$revision" "$filename")" "$out"
 }
 
 for filename in \
@@ -64,7 +72,7 @@ for filename in \
   tokenizer.json \
   tokenizer_config.json
 do
-  download_hf_file model google/siglip-base-patch16-224 "$filename" "$MODEL_DIR/$filename"
+  download_hf_file model google/siglip-base-patch16-224 "$SIGLIP_REVISION" "$filename" "$MODEL_DIR/$filename"
 done
 
 MMVP_MANIFEST="$(mktemp)"
@@ -72,7 +80,7 @@ python3 - > "$MMVP_MANIFEST" <<'PY'
 import json
 import urllib.request
 
-with urllib.request.urlopen("https://huggingface.co/api/datasets/MMVP/MMVP_VLM") as response:
+with urllib.request.urlopen("https://huggingface.co/api/datasets/MMVP/MMVP_VLM/revision/211372d5357398f914d806d07dc305aea1f257d2") as response:
     siblings = json.load(response)["siblings"]
 
 for sibling in siblings:
@@ -82,7 +90,7 @@ for sibling in siblings:
 PY
 
 while IFS= read -r filename; do
-  download_hf_file dataset MMVP/MMVP_VLM "$filename" "$MMVP_DIR/$filename"
+  download_hf_file dataset MMVP/MMVP_VLM "$MMVP_REVISION" "$filename" "$MMVP_DIR/$filename"
 done < "$MMVP_MANIFEST"
 rm -f "$MMVP_MANIFEST"
 
@@ -101,9 +109,9 @@ with zipfile.ZipFile(sys.argv[1]) as zf:
 PY
 fi
 
-for subset in replace_rel swap_att swap_obj add_att; do
+for subset in replace_rel; do
   download_file \
-    "https://raw.githubusercontent.com/RAIVNLab/sugar-crepe/refs/heads/main/data/${subset}.json" \
+    "https://raw.githubusercontent.com/RAIVNLab/sugar-crepe/${SUGARCREPE_REVISION}/data/${subset}.json" \
     "$SUGARCREPE_DIR/${subset}.json"
 done
 

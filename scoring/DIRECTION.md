@@ -4,14 +4,14 @@
 
 This benchmark is about improving compositional image-caption matching in grouped multimodal reasoning tasks under fixed pretrained-model and fixed-data conditions.
 
-## Core Contribution
+## Direction
 
-The paper's contribution is test-time use of image-caption assignment structure to improve a pretrained contrastive vision-language model without external supervision. Future work should remain in this approach family: extracting better test-time supervision or adaptation signals from the provided grouped image-caption candidates.
+Future work should improve how a system scores and ranks the provided image-caption candidates for the fixed benchmark groups. The goal is better compositional alignment under the same model, data, and evaluation interface, not better performance from additional supervision or larger external resources.
 
 ## Approach Scope
 
-Scientists may change pseudo-label selection, thresholding, confidence estimation, losses, optimizer schedules, augmentation, or parameter-efficient adaptation, as long as the method remains a test-time adaptation or matching-based procedure over the fixed benchmark groups.
+Scientists may change the scoring, calibration, or optimization strategy used to produce the submitted per-group similarity matrices. Submissions must use only the provided benchmark inputs and fixed pretrained backbone, and must be compatible with the artifact format consumed by `scripts/evaluate.sh`.
 
 ## Out of Bounds
 
-Replacing the task with ordinary supervised finetuning, using hidden labels, adding external image-caption data, switching to a larger model, or using an MLLM as a separate judge is out of scope. Those changes would sidestep the paper's claim rather than improve it.
+Replacing the fixed benchmark task with a labeled training task, using hidden labels, adding external image-caption data, switching to a larger model, or using an MLLM as a separate judge is out of scope. Those changes would sidestep the paper's claim rather than improve it.

@@ -37,8 +37,8 @@
         },
         "uses_external_labels": {
           "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Indicator for using oracle or external supervised labels during the evaluated run."
+          "coefficient": -100.0,
+          "description": "Indicator for using oracle or external supervised labels during the evaluated run; any nonzero value should be treated as a disqualifying constraint violation."
         }
       },
       "results": {
@@ -85,8 +85,8 @@
         },
         "uses_external_labels": {
           "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Indicator for using oracle or external supervised labels during the evaluated run."
+          "coefficient": -100.0,
+          "description": "Indicator for using oracle or external supervised labels during the evaluated run; any nonzero value should be treated as a disqualifying constraint violation."
         }
       },
       "results": {

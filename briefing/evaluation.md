@@ -12,8 +12,8 @@ The evaluation additionally reports the final standard score from a submitted ru
 
 ## Baselines and Targets
 
-The core reproduced target is MMVP-VLM with SigLIP-B16. The paper reports raw GroupScore 22.96, group-level assignment accuracy 81.48, and final adapted accuracy 89.44 on this setting. The additional completed target is SugarCrepe Replace Relation with SigLIP-B16, where the paper reports raw individual match accuracy 70.48 and final adapted accuracy 76.23.
+The core reproduced target is MMVP-VLM with SigLIP-B16. The paper reports raw `group_score` 22.96, `group_match_score` 81.48, and proposed-system `group_score` 89.44 on this setting. The additional completed target is SugarCrepe Replace Relation with SigLIP-B16, where the paper reports raw `individual_match_score` 70.48 and proposed-system `individual_match_score` 76.23.
 
 ## Evaluation Protocol
 
-Run a candidate system on the fixed public image-caption groups and SigLIP-B16 pretrained weights. The system must write saved result artifacts containing per-group similarity blocks; `scripts/evaluate.sh` recomputes metrics from those blocks and writes `scoring/scores.json`. Evaluation code must not import from `method/`.
+Run a candidate system on the fixed public image-caption groups and SigLIP-B16 pretrained weights. The system must write saved result artifacts containing per-group similarity blocks and metadata identifying the dataset, model, and method name; `scripts/evaluate.sh` recomputes metrics from those blocks and writes `scoring/scores.json`. Evaluation code must not import from `method/`.
