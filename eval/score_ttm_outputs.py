@@ -8,6 +8,7 @@ import json
 import pickle
 import statistics
 from pathlib import Path
+from itertools import permutations
 
 
 def _last(values: list[float]) -> float | None:
@@ -18,7 +19,61 @@ def _first(values: list[float]) -> float | None:
     return float(values[0]) if values else None
 
 
-def extract_run_metrics(run_path: Path) -> tuple[str, str, dict, dict]:
+def _group_metrics_from_blocks(blocks: list[list[list[float]]]) -> dict[str, float]:
+    group_scores = []
+    group_match_scores = []
+    for block in blocks:
+        matrix = [[float(x) for x in row] for row in block]
+        m = len(matrix)
+        n = len(matrix[0])
+
+        text_correct = all(
+            matrix[i][i] > max(matrix[i][j] for j in range(n) if j != i)
+            for i in range(m)
+        )
+        image_correct = all(
+            matrix[i][i] > max(matrix[j][i] for j in range(m) if j != i)
+            for i in range(m)
+        )
+        group_scores.append(float(text_correct and image_correct))
+
+        identity_score = sum(matrix[i][i] for i in range(m))
+        best_other = max(
+            sum(matrix[i][caption_indices[i]] for i in range(m))
+            for caption_indices in permutations(range(n), m)
+            if tuple(caption_indices) != tuple(range(m))
+        )
+        group_match_scores.append(float(identity_score > best_other))
+
+    return {
+        "group_score": statistics.fmean(group_scores) * 100.0,
+        "group_match_score": statistics.fmean(group_match_scores) * 100.0,
+    }
+
+
+def _individual_metrics_from_blocks(blocks: list[list[list[float]]]) -> dict[str, float]:
+    correct = []
+    for block in blocks:
+        row = [float(x) for x in block[0]]
+        correct.append(float(row[0] > max(row[1:])))
+    return {"individual_match_score": statistics.fmean(correct) * 100.0}
+
+
+EXPERIMENTS = {
+    ("mmvp_vlm", "siglip-b16-224"): {
+        "name": "mmvp_vlm_siglip_b16_group",
+        "total_groups": 135.0,
+        "kind": "2x2",
+    },
+    ("sugarcrepe_replace_rel", "siglip-b16-224"): {
+        "name": "sugarcrepe_replace_rel_siglip_b16_1x2",
+        "total_groups": 1406.0,
+        "kind": "1x2",
+    },
+}
+
+
+def extract_run_metrics(run_path: Path) -> tuple[str, str, str, dict, dict]:
     with run_path.open("rb") as f:
         payload = pickle.load(f)
 
@@ -26,38 +81,63 @@ def extract_run_metrics(run_path: Path) -> tuple[str, str, dict, dict]:
     config = payload.get("config", {})
     dataset = config.get("dataset", "unknown")
     model = config.get("model", "unknown")
+    experiment_info = EXPERIMENTS.get((dataset, model))
+    if experiment_info is None:
+        raise ValueError(f"{run_path} has unsupported dataset/model pair: {dataset}/{model}")
+
+    experiment = experiment_info["name"]
     method_name = f"ttm_{model}"
     baseline_name = f"raw_{model}"
     uses_external_labels = 1.0 if config.get("oracle_matching", False) else 0.0
 
-    raw_group = _first(results.get("eval/group_score", []))
-    simplematch = _first(results.get("eval/group_match_score", []))
-    ttm_group = _last(results.get("eval/group_score", []))
-    ttm_groupmatch = _last(results.get("eval/group_match_score", []))
-
-    if raw_group is None or simplematch is None or ttm_group is None:
-        raise ValueError(f"{run_path} does not contain required eval metrics")
-
     selected = results.get("match/num_selected_groups", [])
-    total_groups = 135.0 if dataset == "mmvp_vlm" else None
+    total_groups = experiment_info["total_groups"]
     final_selected_fraction = None
-    if selected and total_groups:
+    if selected:
         final_selected_fraction = float(selected[-1]) / total_groups
 
-    baseline_metrics = {
-        "group_score": raw_group,
-        "group_match_score": simplematch,
-        "uses_external_labels": uses_external_labels,
-    }
-    method_metrics = {
-        "group_score": ttm_group,
-        "group_match_score": ttm_groupmatch if ttm_groupmatch is not None else simplematch,
-        "ttm_gain_over_simplematch": ttm_group - simplematch,
-        "final_selected_fraction": final_selected_fraction if final_selected_fraction is not None else 0.0,
-        "uses_external_labels": uses_external_labels,
-    }
+    if experiment_info["kind"] == "2x2":
+        if "initial_similarity_blocks" not in payload or "final_similarity_blocks" not in payload:
+            raise ValueError(f"{run_path} lacks similarity blocks required for independent scoring")
+        initial = _group_metrics_from_blocks(payload["initial_similarity_blocks"])
+        final = _group_metrics_from_blocks(payload["final_similarity_blocks"])
+        raw_group = initial["group_score"]
+        simplematch = initial["group_match_score"]
+        ttm_group = final["group_score"]
+        ttm_groupmatch = final["group_match_score"]
 
-    return baseline_name, method_name, baseline_metrics, method_metrics
+        baseline_metrics = {
+            "group_score": raw_group,
+            "group_match_score": simplematch,
+            "uses_external_labels": uses_external_labels,
+        }
+        method_metrics = {
+            "group_score": ttm_group,
+            "group_match_score": ttm_groupmatch if ttm_groupmatch is not None else simplematch,
+            "ttm_gain_over_simplematch": ttm_group - simplematch,
+            "final_selected_fraction": final_selected_fraction if final_selected_fraction is not None else 0.0,
+            "uses_external_labels": uses_external_labels,
+        }
+    else:
+        if "initial_similarity_blocks" not in payload or "final_similarity_blocks" not in payload:
+            raise ValueError(f"{run_path} lacks similarity blocks required for independent scoring")
+        initial = _individual_metrics_from_blocks(payload["initial_similarity_blocks"])
+        final = _individual_metrics_from_blocks(payload["final_similarity_blocks"])
+        raw_individual = initial["individual_match_score"]
+        ttm_individual = final["individual_match_score"]
+
+        baseline_metrics = {
+            "individual_match_score": raw_individual,
+            "uses_external_labels": uses_external_labels,
+        }
+        method_metrics = {
+            "individual_match_score": ttm_individual,
+            "ttm_gain_over_raw": ttm_individual - raw_individual,
+            "final_selected_fraction": final_selected_fraction if final_selected_fraction is not None else 0.0,
+            "uses_external_labels": uses_external_labels,
+        }
+
+    return experiment, baseline_name, method_name, baseline_metrics, method_metrics
 
 
 def _mean_metrics(runs: list[dict]) -> dict:
@@ -71,18 +151,18 @@ def _mean_metrics(runs: list[dict]) -> dict:
 
 
 def score_runs(run_paths: list[Path]) -> dict:
-    grouped: dict[str, list[dict]] = {}
+    grouped: dict[str, dict[str, list[dict]]] = {}
     for run_path in run_paths:
-        baseline_name, method_name, baseline_metrics, method_metrics = extract_run_metrics(run_path)
-        grouped.setdefault(baseline_name, []).append(baseline_metrics)
-        grouped.setdefault(method_name, []).append(method_metrics)
+        experiment, baseline_name, method_name, baseline_metrics, method_metrics = extract_run_metrics(run_path)
+        grouped.setdefault(experiment, {}).setdefault(baseline_name, []).append(baseline_metrics)
+        grouped.setdefault(experiment, {}).setdefault(method_name, []).append(method_metrics)
 
-    experiment = "mmvp_vlm_siglip_b16_group"
     return {
         "experiments": {
             experiment: {
-                "results": {name: _mean_metrics(runs) for name, runs in sorted(grouped.items())}
+                "results": {name: _mean_metrics(runs) for name, runs in sorted(methods.items())}
             }
+            for experiment, methods in sorted(grouped.items())
         }
     }
 

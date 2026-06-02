@@ -9,8 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: ~1.1 GB
-# Estimated disk usage after extraction: ~1.1 GB
+# Estimated total download size: ~1.9 GB
+# Estimated disk usage after extraction: ~1.9 GB
 #
 # This script downloads to workspace-local paths so a future user with
 # just this repository can recover every external artifact.
@@ -26,6 +26,7 @@ import json
 import os
 import urllib.parse
 import urllib.request
+import zipfile
 from pathlib import Path
 
 
@@ -83,6 +84,20 @@ for sibling in siblings:
         continue
     if filename == "README.md" or filename == "Questions.csv" or filename.endswith(".jpg"):
         download(hf_resolve(dataset_repo, filename, repo_type="dataset"), dataset_dir / filename)
+
+sugarcrepe_dir = ROOT / "datasets" / "sugarcrepe"
+coco_zip = sugarcrepe_dir / "val2017.zip"
+download("http://images.cocodataset.org/zips/val2017.zip", coco_zip)
+if not (sugarcrepe_dir / "val2017").exists():
+    print(f"extract {coco_zip} -> {sugarcrepe_dir}")
+    with zipfile.ZipFile(coco_zip) as zf:
+        zf.extractall(sugarcrepe_dir)
+
+for subset in ["replace_rel", "swap_att", "swap_obj", "add_att"]:
+    download(
+        f"https://raw.githubusercontent.com/RAIVNLab/sugar-crepe/refs/heads/main/data/{subset}.json",
+        sugarcrepe_dir / f"{subset}.json",
+    )
 
 print("downloads ready")
 PY

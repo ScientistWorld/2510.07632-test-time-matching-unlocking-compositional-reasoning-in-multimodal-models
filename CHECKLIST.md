@@ -36,7 +36,7 @@
 ## Milestones
 - [x] `method_runs`
 - [x] `core_claim`
-- [ ] `core_claim_plus`
+- [ ] `core_claim_plus` (job prepared)
 - [ ] `secondary_claims`
 - [ ] `majority`
 - [ ] `near_complete`

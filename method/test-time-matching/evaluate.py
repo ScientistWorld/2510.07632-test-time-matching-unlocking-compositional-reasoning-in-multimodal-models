@@ -31,6 +31,27 @@ def evaluate_model_global(similarity_scores):
     return global_pseudo_label_accuracy, global_match_accuracy
 
 
+@profile
+def collect_similarity_blocks(model, dataloader, group_shape):
+    """Collect per-group similarity blocks for method-independent scoring."""
+    device = model.device
+    M, N = group_shape[0], group_shape[1]
+    blocks = []
+
+    model.eval()
+    with torch.no_grad():
+        for batch, num_groups_in_batch in tqdm(dataloader, desc="Collecting similarity blocks"):
+            batch = {k: v.to(device, non_blocking=True) for k, v in batch.items()}
+            outputs = model(**batch)
+            similarity_scores = outputs.logits_per_image.detach().cpu()
+
+            for i in range(num_groups_in_batch):
+                block = similarity_scores[i*M:i*M+M, i*N:i*N+N]
+                blocks.append(block.tolist())
+
+    return blocks
+
+
 def _group_match_correct(block):
     M, N = block.shape
     identity_assignment = tuple(range(M))

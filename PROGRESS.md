@@ -27,11 +27,12 @@
   - TTM GroupMatch: 85.19.
   - TTM gain over SimpleMatch on standard GroupScore: +2.72 points.
   - Final selected pseudo-label fraction: 0.973.
+- Current turn prepared an additional SugarCrepe Replace Relation 1x2 experiment and stricter evaluator support. The next submitted job will regenerate fresh MMVP and SugarCrepe artifacts that include per-group similarity blocks for independent scoring.
 
 ## Remaining
 
+- Complete the submitted core-claim-plus job and compare the SugarCrepe result to the paper's Table 6 target.
 - Optional higher milestones would require adding more of the paper's benchmark/model matrix, such as another public benchmark or another VLM backbone.
-- The current environment is sufficient for future agents to improve the TTM procedure or reproduce additional table entries.
 
 ## Issues
 
@@ -39,9 +40,11 @@
 - The reproduced multi-seed TTM result is below the paper's reported mean, but it is far above raw GroupScore and above the SimpleMatch-to-standard-score threshold needed to support the core claim.
 - The login shell lacks `numpy`, so unpickling saved run artifacts with `scripts/evaluate.sh` fails outside the container. The reproducible container setup installs `numpy`, and previous compute jobs successfully ran the evaluator there.
 - `README.md` appears as a harness-mounted character device and cannot be removed or hashed from the workspace (`Device or resource busy`). It is not used by the reproduction deliverables.
+- Older MMVP artifacts do not include similarity blocks, so the stricter evaluator intentionally cannot score them. The next job regenerates MMVP with the new artifact format.
 
 ## Deviations from Paper
 
 - Dataset target: the initial plan was Winoground, but Hugging Face access is gated. The reproduction uses MMVP-VLM instead, which is one of the paper's main 2x2 benchmarks and uses the same TTM algorithm and reported table.
 - Scale: the submitted job uses the paper's MMVP-VLM hyperparameters. Environment variables in `scripts/method.sh` allow smaller smoke tests if infrastructure fails, but `scripts/run.sh` uses full defaults.
 - Reporting: `scoring/scores.json` reports the mean over seeds 0, 1, and 2 from the completed expansion job.
+- Added SugarCrepe Replace Relation as a second public setting from the paper because it is accessible and tests the claim that TTM improves performance even when GroupMatch and GroupScore coincide.

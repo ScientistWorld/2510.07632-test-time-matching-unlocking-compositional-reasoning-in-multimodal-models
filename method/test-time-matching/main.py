@@ -16,7 +16,7 @@ import pickle
 from dataset import get_grouped_dataset, get_eval_metrics, collate_fn_group
 from model import download_and_cache_model, get_image_transform
 from match import group_match, get_matched_dataset, global_match
-from evaluate import evaluate_model
+from evaluate import collect_similarity_blocks, evaluate_model
 from train import train_model
 from utils import DATASET_CACHE_DIR, MODEL_CACHE_DIR, generate_wandb_names, get_device, set_random_seed, get_lr_schedule_lambda, get_threshold_schedule, get_save_results_path
 
@@ -187,6 +187,7 @@ def main():
     all_train_logs = {}
 
     eval_results = evaluate_model(model, eval_dataloader, group_shape, matching_method=args.matching_method)
+    initial_similarity_blocks = collect_similarity_blocks(model, eval_dataloader, group_shape)
 
     for k, v in eval_results.items():
         if k in all_results:
@@ -320,6 +321,8 @@ def main():
                     all_results[k].append(v[-1])
 
     
+    final_similarity_blocks = collect_similarity_blocks(model, eval_dataloader, group_shape)
+
     # Record training end time and calculate duration
     training_end_time = time.time()
     training_end_pt = datetime.now(ZoneInfo("America/Los_Angeles"))
@@ -334,18 +337,24 @@ def main():
             'results': all_results,
             'train_logs': all_train_logs,
             'config': config,
+            'artifact_format': 'ttm_similarity_blocks_v1',
+            'group_shape': group_shape,
+            'initial_similarity_blocks': initial_similarity_blocks,
+            'final_similarity_blocks': final_similarity_blocks,
             'training_duration_minutes': training_duration_minutes,
             'training_start_time': training_start_pt.isoformat(),
             'training_end_time': training_end_pt.isoformat()
         }
-
-        print(f"results_to_save: {results_to_save}")
 
         folder_path, file_name = get_save_results_path(args)
         os.makedirs(folder_path, exist_ok=True)
         file_path = f"{folder_path}/{file_name}.pkl"
         with open(file_path, "wb") as f:
             pickle.dump(results_to_save, f)
+        print(
+            f"Saved {results_to_save['artifact_format']} with "
+            f"{len(initial_similarity_blocks)} initial and {len(final_similarity_blocks)} final blocks to {file_path}"
+        )
     
     # Final results summary
     print(f"\n{'='*60}")

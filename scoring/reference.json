@@ -2,7 +2,7 @@
   "experiments": {
     "mmvp_vlm_siglip_b16_group": {
       "description": "MMVP-VLM 2x2 group benchmark with SigLIP-B16. Raw GroupScore is the constraint baseline, GroupMatch/SimpleMatch exposes matching capability, and TTM should improve the standard GroupScore without external labels.",
-      "weight": 1.0,
+      "weight": 0.65,
       "primary_metric": "group_score",
       "metrics": {
         "group_score": {"higher_is_better": true, "coefficient": 1.0},
@@ -23,6 +23,31 @@
           "group_score": 89.44,
           "group_match_score": 89.44,
           "ttm_gain_over_simplematch": 7.96,
+          "final_selected_fraction": 0.9,
+          "uses_external_labels": 0.0
+        }
+      }
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+      "description": "SugarCrepe Replace Relation 1x2 benchmark with SigLIP-B16. In 1xk settings GroupScore and GroupMatch coincide, so TTM must improve the standard individual match score without a metric-induced boost.",
+      "weight": 0.35,
+      "primary_metric": "individual_match_score",
+      "metrics": {
+        "individual_match_score": {"higher_is_better": true, "coefficient": 1.0},
+        "ttm_gain_over_raw": {"higher_is_better": true, "coefficient": 0.8},
+        "final_selected_fraction": {"higher_is_better": true, "coefficient": 0.1},
+        "uses_external_labels": {"higher_is_better": false, "coefficient": -1.0}
+      },
+      "results": {
+        "raw_siglip-b16-224": {
+          "type": "baseline",
+          "individual_match_score": 70.48,
+          "uses_external_labels": 0.0
+        },
+        "ttm_siglip-b16-224": {
+          "type": "proposed",
+          "individual_match_score": 76.23,
+          "ttm_gain_over_raw": 5.75,
           "final_selected_fraction": 0.9,
           "uses_external_labels": 0.0
         }
