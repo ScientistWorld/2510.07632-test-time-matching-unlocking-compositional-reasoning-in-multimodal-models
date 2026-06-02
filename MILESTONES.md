@@ -21,5 +21,10 @@
 - Final verification found that the uncompleted SugarCrepe expansion created phantom targets not present in `scores.json`.
 - Restored the public gym targets to the two completed experiments: MMVP-VLM and SugarCrepe Replace Relation.
 
+### [2026-06-02 02:30] - core_claim_plus
+- Re-audited method fidelity and scoring separation with subagents; no method-surrogate issue was found.
+- Removed leftover evaluator mappings for uncompleted SugarCrepe subsets and made evaluation wrappers score exact reproduction artifacts when a result list is present.
+- Re-ran `python validate.py --compare`; all checks passed.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

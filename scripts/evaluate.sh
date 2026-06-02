@@ -27,7 +27,15 @@ cd /home/user
 mkdir -p scoring
 
 if [ "$#" -lt 1 ]; then
-  result_paths=("$(python3 eval/find_latest_result.py)")
+  result_list="tmp/reproduce_results.txt"
+  if [ ! -s "$result_list" ] && [ -s tmp/current_ttm_results.txt ]; then
+    result_list="tmp/current_ttm_results.txt"
+  fi
+  if [ -s "$result_list" ]; then
+    mapfile -t result_paths < "$result_list"
+  else
+    result_paths=("$(python3 eval/find_latest_result.py)")
+  fi
 else
   result_paths=("$@")
 fi

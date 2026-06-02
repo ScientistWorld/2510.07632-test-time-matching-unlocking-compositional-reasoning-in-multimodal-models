@@ -8,6 +8,7 @@
 - MMVP-VLM and SigLIP-B16 files are downloaded into `data/downloads/`.
 - `scripts/baseline.sh` regenerates the raw pretrained SigLIP baseline through the same official entry point with zero TTM iterations.
 - Audit fixes completed after continuation: group matching/evaluation now support general injective `M <= N` groups, global matching accepts rectangular assignment matrices, and saved artifacts with `oracle_matching=True` are scored with `uses_external_labels = 1.0`.
+- Final packaging pass removes uncompleted SugarCrepe subset mappings from evaluators and makes evaluation wrappers prefer the exact reproduction artifact list (`tmp/reproduce_results.txt`, falling back to `tmp/current_ttm_results.txt`) instead of broad stale-artifact discovery.
 
 ## Results
 

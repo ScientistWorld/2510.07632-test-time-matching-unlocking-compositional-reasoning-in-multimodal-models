@@ -7,5 +7,6 @@ set -euo pipefail
 cd /home/user
 
 bash scripts/reproduce.sh
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+mapfile -t result_paths < tmp/reproduce_results.txt
+bash scripts/evaluate_train.sh "${result_paths[@]}"
+bash scripts/evaluate_test.sh "${result_paths[@]}"
