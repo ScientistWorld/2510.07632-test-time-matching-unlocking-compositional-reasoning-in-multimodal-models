@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: done
 gpus: 1
 test: false
-milestone: method_runs
-notes: ""
+milestone: core_claim
+notes: "Core claim reproduced on MMVP-VLM with SigLIP-B16: TTM improves standard GroupScore from the raw 22.96 baseline and SimpleMatch 81.48 signal to a three-seed average of 84.20 without external labels. Environment, scripts, scoring, and validation are packaged."
