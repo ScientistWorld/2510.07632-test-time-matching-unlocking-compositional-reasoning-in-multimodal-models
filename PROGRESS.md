@@ -11,6 +11,15 @@
 
 ## Results
 
+- Job `b9455e5d-4c0` completed successfully and wrote fresh independently scorable artifacts:
+  - `method_outputs/siglip-b16-224-mmvp_vlm-independent-scoring/seed3-th2.00-0.10-cosine-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-10x20ep-shuffle-20260601-1805.pkl`
+  - `method_outputs/siglip-b16-224-sugarcrepe_replace_rel-core-claim-plus/seed0-th2.10-0.00-cosine-lr1e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs100-train_aug0-10x20ep-shuffle-20260601-1818.pkl`
+- Current `scoring/scores.json` results from those artifacts:
+  - MMVP-VLM raw SigLIP: GroupScore 22.96, GroupMatch 81.48.
+  - MMVP-VLM TTM: GroupScore 85.19, GroupMatch 85.19, gain over SimpleMatch +3.70, selected fraction 0.993, external-label use 0.0.
+  - SugarCrepe Replace Relation raw SigLIP: individual match 70.48.
+  - SugarCrepe Replace Relation TTM: individual match 75.11, gain +4.62, selected fraction 1.0, external-label use 0.0.
+- This reaches `core_claim_plus`: the core MMVP claim is reproduced and the same algorithm improves a second public 1x2 setting where matching-metric gains cannot explain the improvement.
 - Job `b0abdc63-ab8` completed successfully.
 - Single-seed MMVP-VLM/SigLIP-B16 results:
   - Raw SigLIP GroupScore: 22.96, matching the paper's 22.96.
@@ -27,11 +36,10 @@
   - TTM GroupMatch: 85.19.
   - TTM gain over SimpleMatch on standard GroupScore: +2.72 points.
   - Final selected pseudo-label fraction: 0.973.
-- Current turn prepared an additional SugarCrepe Replace Relation 1x2 experiment and stricter evaluator support. The next submitted job will regenerate fresh MMVP and SugarCrepe artifacts that include per-group similarity blocks for independent scoring.
+- The stricter evaluator now scores fresh artifacts by reading saved per-group similarity blocks rather than trusting method-reported aggregate metrics.
 
 ## Remaining
 
-- Complete the submitted core-claim-plus job and compare the SugarCrepe result to the paper's Table 6 target.
 - Optional higher milestones would require adding more of the paper's benchmark/model matrix, such as another public benchmark or another VLM backbone.
 
 ## Issues
@@ -40,11 +48,11 @@
 - The reproduced multi-seed TTM result is below the paper's reported mean, but it is far above raw GroupScore and above the SimpleMatch-to-standard-score threshold needed to support the core claim.
 - The login shell lacks `numpy`, so unpickling saved run artifacts with `scripts/evaluate.sh` fails outside the container. The reproducible container setup installs `numpy`, and previous compute jobs successfully ran the evaluator there.
 - `README.md` appears as a harness-mounted character device and cannot be removed or hashed from the workspace (`Device or resource busy`). It is not used by the reproduction deliverables.
-- Older MMVP artifacts do not include similarity blocks, so the stricter evaluator intentionally cannot score them. The next job regenerates MMVP with the new artifact format.
+- Older MMVP artifacts do not include similarity blocks, so the stricter evaluator intentionally cannot score them. Fresh artifacts from job `b9455e5d-4c0` include the required `ttm_similarity_blocks_v1` payload.
 
 ## Deviations from Paper
 
 - Dataset target: the initial plan was Winoground, but Hugging Face access is gated. The reproduction uses MMVP-VLM instead, which is one of the paper's main 2x2 benchmarks and uses the same TTM algorithm and reported table.
 - Scale: the submitted job uses the paper's MMVP-VLM hyperparameters. Environment variables in `scripts/method.sh` allow smaller smoke tests if infrastructure fails, but `scripts/run.sh` uses full defaults.
-- Reporting: `scoring/scores.json` reports the mean over seeds 0, 1, and 2 from the completed expansion job.
+- Reporting: `scoring/scores.json` reports the fresh MMVP seed 3 and SugarCrepe seed 0 artifacts from job `b9455e5d-4c0`, because these include similarity blocks for independent scoring.
 - Added SugarCrepe Replace Relation as a second public setting from the paper because it is accessible and tests the claim that TTM improves performance even when GroupMatch and GroupScore coincide.

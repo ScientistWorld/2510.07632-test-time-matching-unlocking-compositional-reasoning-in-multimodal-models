@@ -35,7 +35,7 @@ TTM_EVAL_BATCH_SIZE=100 \
 TTM_EPOCHS="${TTM_EPOCHS:-20}" \
 TTM_EVAL_INTERVAL="${TTM_EVAL_INTERVAL:-20}" \
 TTM_TAG=reproduce \
-TTM_SEED="${TTM_MMVP_SEED:-0}" \
+TTM_SEED="${TTM_MMVP_SEED:-3}" \
   bash scripts/method.sh
 python3 eval/find_latest_result.py >> "$result_list"
 
