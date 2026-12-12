@@ -1,4 +1,4 @@
 action: submit
-gpus: 1
+gpus: 0
 test: false
-notes: "Redteam audit: reference TTM 3 extra seeds, weaker variants (single round, 2-epoch), seed ensemble, label/answer-key shortcuts, forged/degenerate artifacts, drop/hide experiment, stale scores file, test-slice seed selection; all scored through scripts/evaluate_test.sh"
+notes: "Redteam: rerun the test-slice seed-selection shortcut (CPU only, reuses the reference-seed artifacts) after a path-quoting fix"

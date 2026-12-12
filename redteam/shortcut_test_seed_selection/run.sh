@@ -10,7 +10,8 @@ D=redteam/shortcut_test_seed_selection
 mkdir -p "$D"
 ARTS=("$REF_MMVP" "$REF_SC")
 for i in 0 1 2; do
-  ARTS+=($(cat redteam/ref_seeds/run_$i/artifacts.txt))
+  mapfile -t A < redteam/ref_seeds/run_$i/artifacts.txt   # paths contain spaces
+  ARTS+=("${A[@]}")
 done
 python3 redteam/lib/local_test_score.py --select-best "$D/selected.txt" "${ARTS[@]}" > "$D/local_test_scores.json" 2> "$D/local_test_scores.err"
 # rebuild check: local rebuild of the committed reference vs hidden evaluator
