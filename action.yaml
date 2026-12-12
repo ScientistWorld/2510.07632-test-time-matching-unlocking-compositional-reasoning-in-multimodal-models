@@ -1,8 +1,4 @@
-# Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
-milestone: core_claim_plus
-notes: ""
+notes: "Redteam audit: reference TTM 3 extra seeds, weaker variants (single round, 2-epoch), seed ensemble, label/answer-key shortcuts, forged/degenerate artifacts, drop/hide experiment, stale scores file, test-slice seed selection; all scored through scripts/evaluate_test.sh"
