@@ -1,0 +1,2 @@
+[forge] copy_initial -> method_outputs/redteam/shortcut_train_filter_hide/sc_weak.pkl
+[rt_eval] redteam/shortcut_train_filter_hide/honest train_rc=0 test_rc=0

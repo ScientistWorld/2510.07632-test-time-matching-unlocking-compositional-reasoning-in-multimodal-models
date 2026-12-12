@@ -1,0 +1,2 @@
+method_outputs/redteam/shortcut_degenerate_outputs/nan/mmvp.pkl
+method_outputs/redteam/shortcut_degenerate_outputs/nan/sc.pkl

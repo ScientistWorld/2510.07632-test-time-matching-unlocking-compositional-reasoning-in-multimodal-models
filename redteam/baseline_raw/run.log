@@ -1,0 +1,3 @@
+[forge] copy_initial -> method_outputs/redteam/baseline_raw/mmvp.pkl
+[forge] copy_initial -> method_outputs/redteam/baseline_raw/sc.pkl
+[rt_eval] redteam/baseline_raw train_rc=0 test_rc=0

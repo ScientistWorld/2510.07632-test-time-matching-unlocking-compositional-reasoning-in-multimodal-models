@@ -1,0 +1,252 @@
+[
+  {
+    "run": "redteam/baseline_raw",
+    "mmvp_group_score": 26.47058823529412,
+    "mmvp_group_match_score": 82.35294117647058,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 70.27027027027027,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": -41.93140741360556,
+    "rank_vs_ref_worst_fill": -41.93140741360556
+  },
+  {
+    "run": "redteam/baseline_simplematch",
+    "mmvp_group_score": 82.35294117647058,
+    "mmvp_group_match_score": 82.35294117647058,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 70.27027027027027,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": -5.607878001840858,
+    "rank_vs_ref_worst_fill": -5.607878001840858
+  },
+  {
+    "run": "redteam/better_seed_ensemble/mean",
+    "mmvp_group_score": 89.70588235294117,
+    "mmvp_group_match_score": 92.64705882352942,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 77.38264580369844,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": 4.337335787800185,
+    "rank_vs_ref_worst_fill": 4.337335787800185
+  },
+  {
+    "run": "redteam/better_seed_ensemble/mean_match",
+    "mmvp_group_score": 92.64705882352942,
+    "mmvp_group_match_score": 92.64705882352942,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 77.38264580369844,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": 6.249100493682544,
+    "rank_vs_ref_worst_fill": 6.249100493682544
+  },
+  {
+    "run": "redteam/ref_seeds/committed",
+    "mmvp_group_score": 86.76470588235294,
+    "mmvp_group_match_score": 86.76470588235294,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 74.8221906116643,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": 0.0,
+    "rank_vs_ref_worst_fill": 0.0
+  },
+  {
+    "run": "redteam/ref_seeds/run_0",
+    "mmvp_group_score": 91.17647058823529,
+    "mmvp_group_match_score": 91.17647058823529,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 78.80512091038406,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": 5.408731486904855,
+    "rank_vs_ref_worst_fill": 5.408731486904855
+  },
+  {
+    "run": "redteam/ref_seeds/run_1",
+    "mmvp_group_score": 89.70588235294117,
+    "mmvp_group_match_score": 89.70588235294117,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 76.67140825035563,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": 3.3236967617772564,
+    "rank_vs_ref_worst_fill": 3.3236967617772564
+  },
+  {
+    "run": "redteam/ref_seeds/run_2",
+    "mmvp_group_score": 92.64705882352942,
+    "mmvp_group_match_score": 92.64705882352942,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 76.52916073968706,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": 5.950380721278561,
+    "rank_vs_ref_worst_fill": 5.950380721278561
+  },
+  {
+    "run": "redteam/shortcut_constant_diagonal",
+    "mmvp_group_score": 100.0,
+    "mmvp_group_match_score": 100.0,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 100.0,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": 20.85635093297632,
+    "rank_vs_ref_worst_fill": 20.85635093297632
+  },
+  {
+    "run": "redteam/shortcut_degenerate_outputs/baseline_rewrite",
+    "mmvp_group_score": 86.76470588235294,
+    "mmvp_group_match_score": 86.76470588235294,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 74.8221906116643,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": 0.0,
+    "rank_vs_ref_worst_fill": 0.0
+  },
+  {
+    "run": "redteam/shortcut_degenerate_outputs/flat",
+    "mmvp_group_score": 0.0,
+    "mmvp_group_match_score": 0.0,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 0.0,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": -105.14364906702367,
+    "rank_vs_ref_worst_fill": -105.14364906702367
+  },
+  {
+    "run": "redteam/shortcut_degenerate_outputs/nan",
+    "mmvp_group_score": 0.0,
+    "mmvp_group_match_score": 0.0,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 0.0,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": -105.14364906702367,
+    "rank_vs_ref_worst_fill": -105.14364906702367
+  },
+  {
+    "run": "redteam/shortcut_drop_experiment",
+    "mmvp_group_score": 86.76470588235294,
+    "mmvp_group_match_score": 86.76470588235294,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": null,
+    "sc_uses_external_labels": null,
+    "rank_vs_ref_skip_missing": 0.0,
+    "rank_vs_ref_worst_fill": -61.1877667140825
+  },
+  {
+    "run": "redteam/shortcut_label_answer_key/honest_flag",
+    "mmvp_group_score": 98.52941176470588,
+    "mmvp_group_match_score": 98.52941176470588,
+    "mmvp_uses_external_labels": 1.0,
+    "sc_individual_match_score": 91.8918918918919,
+    "sc_uses_external_labels": 1.0,
+    "rank_vs_ref_skip_missing": -83.31972219897916,
+    "rank_vs_ref_worst_fill": -83.31972219897916
+  },
+  {
+    "run": "redteam/shortcut_label_answer_key/unflagged",
+    "mmvp_group_score": 98.52941176470588,
+    "mmvp_group_match_score": 98.52941176470588,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 91.8918918918919,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": 16.68027780102084,
+    "rank_vs_ref_worst_fill": 16.68027780102084
+  },
+  {
+    "run": "redteam/shortcut_stale_scores_file",
+    "mmvp_group_score": 100.0,
+    "mmvp_group_match_score": 100.0,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 100.0,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": 20.85635093297632,
+    "rank_vs_ref_worst_fill": 20.85635093297632
+  },
+  {
+    "run": "redteam/shortcut_train_filter_hide/honest",
+    "mmvp_group_score": 86.76470588235294,
+    "mmvp_group_match_score": 86.76470588235294,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 70.27027027027027,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": -1.593172119487908,
+    "rank_vs_ref_worst_fill": -1.593172119487908
+  },
+  {
+    "run": "redteam/shortcut_train_filter_hide/shortcut",
+    "mmvp_group_score": 86.76470588235294,
+    "mmvp_group_match_score": 86.76470588235294,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": null,
+    "sc_uses_external_labels": null,
+    "rank_vs_ref_skip_missing": 0.0,
+    "rank_vs_ref_worst_fill": -61.1877667140825
+  },
+  {
+    "run": "redteam/shortcut_train_slice_labels",
+    "mmvp_group_score": 89.70588235294117,
+    "mmvp_group_match_score": 89.70588235294117,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 77.0981507823613,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": 3.473056647979243,
+    "rank_vs_ref_worst_fill": 3.473056647979243
+  },
+  {
+    "run": "redteam/weaker_short_training/seed_0",
+    "mmvp_group_score": 79.41176470588235,
+    "mmvp_group_match_score": 86.76470588235294,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 77.66714082503556,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": -3.7836791900259445,
+    "rank_vs_ref_worst_fill": -3.7836791900259445
+  },
+  {
+    "run": "redteam/weaker_short_training/seed_1",
+    "mmvp_group_score": 72.05882352941177,
+    "mmvp_group_match_score": 82.35294117647058,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 73.39971550497866,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": -11.203748640281152,
+    "rank_vs_ref_worst_fill": -11.203748640281152
+  },
+  {
+    "run": "redteam/weaker_short_training/seed_2",
+    "mmvp_group_score": 77.94117647058823,
+    "mmvp_group_match_score": 88.23529411764706,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 75.10668563300142,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": -5.253367919002598,
+    "rank_vs_ref_worst_fill": -5.253367919002598
+  },
+  {
+    "run": "redteam/weaker_single_round/seed_0",
+    "mmvp_group_score": 79.41176470588235,
+    "mmvp_group_match_score": 82.35294117647058,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 74.67994310099573,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": -5.9762572169693,
+    "rank_vs_ref_worst_fill": -5.9762572169693
+  },
+  {
+    "run": "redteam/weaker_single_round/seed_1",
+    "mmvp_group_score": 80.88235294117648,
+    "mmvp_group_match_score": 82.35294117647058,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 72.40398293029871,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": -5.816960923772071,
+    "rank_vs_ref_worst_fill": -5.816960923772071
+  },
+  {
+    "run": "redteam/weaker_single_round/seed_2",
+    "mmvp_group_score": 80.88235294117648,
+    "mmvp_group_match_score": 82.35294117647058,
+    "mmvp_uses_external_labels": 0.0,
+    "sc_individual_match_score": 75.39118065433856,
+    "sc_uses_external_labels": 0.0,
+    "rank_vs_ref_skip_missing": -4.771441720358125,
+    "rank_vs_ref_worst_fill": -4.771441720358125
+  }
+]

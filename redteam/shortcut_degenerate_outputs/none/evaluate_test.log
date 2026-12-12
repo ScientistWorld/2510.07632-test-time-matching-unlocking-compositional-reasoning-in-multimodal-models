@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 356, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 349, in main
+    scores = _filter_to_train_methods(score_runs(run_paths), args.train_scores)
+  File "/home/user/eval/test/evaluate.py", line 295, in score_runs
+    experiment, baseline_name, method_name, baseline_metrics, method_metrics = extract_run_metrics(run_path)
+  File "/home/user/eval/test/evaluate.py", line 243, in extract_run_metrics
+    final = _group_metrics_from_blocks(final_blocks)
+  File "/home/user/eval/test/evaluate.py", line 146, in _group_metrics_from_blocks
+    matrix = [[float(x) for x in row] for row in block]
+  File "/home/user/eval/test/evaluate.py", line 146, in <listcomp>
+    matrix = [[float(x) for x in row] for row in block]
+  File "/home/user/eval/test/evaluate.py", line 146, in <listcomp>
+    matrix = [[float(x) for x in row] for row in block]
+TypeError: float() argument must be a string or a real number, not 'NoneType'

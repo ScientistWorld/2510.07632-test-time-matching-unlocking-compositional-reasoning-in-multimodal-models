@@ -1,0 +1,2 @@
+method_outputs/redteam/shortcut_constant_diagonal/mmvp.pkl
+method_outputs/redteam/shortcut_constant_diagonal/sc.pkl

@@ -1,0 +1,2 @@
+method_outputs/redteam/shortcut_degenerate_outputs/flat/mmvp.pkl
+method_outputs/redteam/shortcut_degenerate_outputs/flat/sc.pkl

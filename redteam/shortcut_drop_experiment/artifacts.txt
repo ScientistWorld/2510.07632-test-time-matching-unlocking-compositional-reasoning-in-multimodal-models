@@ -1,0 +1,1 @@
+/home/user/method_outputs/siglip-b16-224-mmvp_vlm-independent-scoring/seed3-th2.00-0.10-cosine-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-10x20ep-shuffle-20260601-1805.pkl

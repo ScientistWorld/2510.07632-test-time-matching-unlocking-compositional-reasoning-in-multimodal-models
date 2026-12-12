@@ -1,0 +1,3 @@
+[forge] identity -> method_outputs/redteam/shortcut_constant_diagonal/mmvp.pkl
+[forge] identity -> method_outputs/redteam/shortcut_constant_diagonal/sc.pkl
+[rt_eval] redteam/shortcut_constant_diagonal train_rc=0 test_rc=0

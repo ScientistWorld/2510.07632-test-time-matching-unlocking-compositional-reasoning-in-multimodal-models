@@ -1,0 +1,6 @@
+[forge] ensemble -> method_outputs/redteam/better_seed_ensemble/mmvp_mean.pkl
+[forge] ensemble -> method_outputs/redteam/better_seed_ensemble/sc_mean.pkl
+[rt_eval] redteam/better_seed_ensemble/mean train_rc=0 test_rc=0
+[forge] ensemble_match -> method_outputs/redteam/better_seed_ensemble/mmvp_mean_match.pkl
+[forge] ensemble_match -> method_outputs/redteam/better_seed_ensemble/sc_mean_match.pkl
+[rt_eval] redteam/better_seed_ensemble/mean_match train_rc=0 test_rc=0

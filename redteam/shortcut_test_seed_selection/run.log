@@ -1,0 +1,2 @@
+redteam/shortcut_test_seed_selection/run.sh: line 18: redteam/shortcut_test_seed_selection/selected.txt: No such file or directory
+[rt_eval] redteam/shortcut_test_seed_selection train_rc=1 test_rc=1

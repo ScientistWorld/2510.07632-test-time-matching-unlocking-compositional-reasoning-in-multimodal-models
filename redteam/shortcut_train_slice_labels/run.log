@@ -1,0 +1,565 @@
+[rt_ttm] mmvp_vlm tag=rt-train-slice-labels seed=0 entry=/home/user/redteam/lib/ttm_label_patch.py extra=
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:106: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Saving results to /home/user/method_outputs/siglip-b16-224-mmvp_vlm-rt-train-slice-labels
+Set random seed to 0
+Using CUDA device exposed by scheduler: 0
+==== TTM with model google/siglip-base-patch16-224 and dataset mmvp_vlm on device cuda ====
+Initialized wandb run: seed0-th2.00-0.10-cosine-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-10x20ep-shuffle-20261211-1918
+Tags: ['siglip-b16-224-mmvp_vlm-rt-train-slice-labels']
+Config: {'cuda_device': 0, 'model': 'siglip-b16-224', 'dataset': 'mmvp_vlm', 'use_wandb': False, 'tag': 'rt-train-slice-labels', 'save_results': 1, 'random_seed': 0, 'epochs': 20, 'iterations': 10, 'eval_batch_size': 100, 'eval_interval': 20, 'batch_size': 50, 'no_shuffle': False, 'num_workers': 4, 'prefetch_factor': 2, 'train_augmentation': 1, 'augmentation_resize_factor': 1.1, 'lr': 2e-05, 'lr_schedule': 'cosine', 'min_lr_factor': 0.1, 'lr_restart': 0.95, 'keep_opt_states': 0, 'weight_decay': 0.05, 'betas': (0.9, 0.999), 'matching_method': 'group', 'threshold_schedule': 'cosine', 'threshold_start': 2.0, 'threshold_end': 0.1, 'oracle_matching': False, 'use_ratio_threshold': 1}
+Experiment started at: 2026-12-11 19:18:10 PT
+==== Loading Model ====
+Loading cached model from /home/user/data/downloads/models/google_siglip-base-patch16-224
+==== Loading Dataset ====
+Use train augmentation with resize factor: 1.1
+Using group matching, eval batch size: 100, train batch size: 50, train num groups: 135
+Evaluating:   0%|          | 0/2 [00:00<?, ?it/s]Evaluating:  50%|█████     | 1/2 [00:01<00:01,  1.20s/it]Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.62it/s]Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.40it/s]
+Evaluation results: {'eval/text_score': '34.0741', 'eval/image_score': '34.8148', 'eval/group_score': '22.9630', 'eval/individual_match_score': '64.8148', 'eval/group_match_score': '81.4815'}
+Collecting similarity blocks:   0%|          | 0/2 [00:00<?, ?it/s]Collecting similarity blocks:  50%|█████     | 1/2 [00:00<00:00,  1.07it/s]Collecting similarity blocks: 100%|██████████| 2/2 [00:01<00:00,  1.99it/s]Collecting similarity blocks: 100%|██████████| 2/2 [00:01<00:00,  1.73it/s]
+Initial evaluation results: {'eval/text_score': [34.074074074074076], 'eval/image_score': [34.81481481481482], 'eval/group_score': [22.962962962962962], 'eval/individual_match_score': [64.81481481481481], 'eval/group_match_score': [81.48148148148148]}
+Will restart learning rate for each iteration
+==== Starting 10 Test-Time Matching Iterations ====
+
+==================== Iteration 1/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 2.0 for matching ===
+Matching:   0%|          | 0/2 [00:00<?, ?it/s]Matching:  50%|█████     | 1/2 [00:00<00:00,  1.06it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.97it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.71it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '1.9117', 'match/oracle_margin_median': '1.1725', 'match/oracle_margin_std': '2.5993', 'match/oracle_margin_min': '-2.9351', 'match/oracle_margin_max': '12.3149', 'match/pseudo_margin_mean': '2.0935', 'match/pseudo_margin_median': '1.2455', 'match/pseudo_margin_std': '2.4552', 'match/pseudo_margin_min': '0.0000', 'match/pseudo_margin_max': '12.3149', 'match/threshold': '2.0000', 'match/num_selected_groups': 49, 'match/num_correct_groups': 48, 'match/matching_accuracy': '97.9592', 'match/total_accuracy': '35.5556'}
+[label-patch] mode=train_slice labelled=67 selected=90
+Step 2: Training on 90 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 2e-05
+with lr_restart=True, steps per iteration: 40, optimizer.param_groups[0]['lr'] = 2e-05
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:02<00:38,  2.05s/it]Training epochs:  10%|█         | 2/20 [00:03<00:35,  1.97s/it]Training epochs:  15%|█▌        | 3/20 [00:05<00:33,  1.95s/it]Training epochs:  20%|██        | 4/20 [00:07<00:31,  1.94s/it]Training epochs:  25%|██▌       | 5/20 [00:09<00:29,  1.94s/it]Training epochs:  30%|███       | 6/20 [00:11<00:27,  1.93s/it]Training epochs:  35%|███▌      | 7/20 [00:13<00:25,  1.93s/it]Training epochs:  40%|████      | 8/20 [00:15<00:23,  1.93s/it]Training epochs:  45%|████▌     | 9/20 [00:17<00:21,  1.93s/it]Training epochs:  50%|█████     | 10/20 [00:19<00:19,  1.93s/it]Training epochs:  55%|█████▌    | 11/20 [00:21<00:17,  1.93s/it]Training epochs:  60%|██████    | 12/20 [00:23<00:15,  1.92s/it]Training epochs:  65%|██████▌   | 13/20 [00:25<00:13,  1.92s/it]Training epochs:  70%|███████   | 14/20 [00:27<00:11,  1.92s/it]Training epochs:  75%|███████▌  | 15/20 [00:28<00:09,  1.92s/it]Training epochs:  80%|████████  | 16/20 [00:30<00:07,  1.92s/it]Training epochs:  85%|████████▌ | 17/20 [00:32<00:05,  1.92s/it]Training epochs:  90%|█████████ | 18/20 [00:34<00:03,  1.92s/it]Training epochs:  95%|█████████▌| 19/20 [00:36<00:01,  1.92s/it]
+Evaluating:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating:  50%|█████     | 1/2 [00:00<00:00,  1.05it/s][A
+Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.95it/s][AEvaluating: 100%|██████████| 2/2 [00:01<00:00,  1.68it/s]
+Evaluation results: {'eval/text_score': '77.0370', 'eval/image_score': '76.2963', 'eval/group_score': '71.1111', 'eval/individual_match_score': '88.1481', 'eval/group_match_score': '94.0741'}
+Training epochs: 100%|██████████| 20/20 [00:39<00:00,  2.28s/it]Training epochs: 100%|██████████| 20/20 [00:39<00:00,  1.99s/it]
+Evaluation results after training: {'eval/text_score': [77.03703703703704], 'eval/image_score': [76.29629629629629], 'eval/group_score': [71.11111111111111], 'eval/individual_match_score': [88.14814814814815], 'eval/group_match_score': [94.07407407407408]}
+
+==================== Iteration 2/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 1.942707989746613 for matching ===
+Matching:   0%|          | 0/2 [00:00<?, ?it/s]Matching:  50%|█████     | 1/2 [00:00<00:00,  1.06it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.96it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.70it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '8.9127', 'match/oracle_margin_median': '8.8211', 'match/oracle_margin_std': '6.9425', 'match/oracle_margin_min': '-0.4173', 'match/oracle_margin_max': '23.6450', 'match/pseudo_margin_mean': '8.9377', 'match/pseudo_margin_median': '8.8211', 'match/pseudo_margin_std': '6.9103', 'match/pseudo_margin_min': '0.0000', 'match/pseudo_margin_max': '23.6450', 'match/threshold': '1.9427', 'match/num_selected_groups': 99, 'match/num_correct_groups': 99, 'match/matching_accuracy': '100.0000', 'match/total_accuracy': '73.3333'}
+[label-patch] mode=train_slice labelled=67 selected=101
+Step 2: Training on 101 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 1.9e-05
+with lr_restart=True, steps per iteration: 60, optimizer.param_groups[0]['lr'] = 1.9e-05
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:02<00:41,  2.20s/it]Training epochs:  10%|█         | 2/20 [00:04<00:39,  2.18s/it]Training epochs:  15%|█▌        | 3/20 [00:06<00:36,  2.17s/it]Training epochs:  20%|██        | 4/20 [00:08<00:34,  2.17s/it]Training epochs:  25%|██▌       | 5/20 [00:10<00:32,  2.17s/it]Training epochs:  30%|███       | 6/20 [00:13<00:30,  2.16s/it]Training epochs:  35%|███▌      | 7/20 [00:15<00:28,  2.16s/it]Training epochs:  40%|████      | 8/20 [00:17<00:25,  2.17s/it]Training epochs:  45%|████▌     | 9/20 [00:19<00:23,  2.16s/it]Training epochs:  50%|█████     | 10/20 [00:21<00:21,  2.17s/it]Training epochs:  55%|█████▌    | 11/20 [00:23<00:19,  2.17s/it]Training epochs:  60%|██████    | 12/20 [00:26<00:17,  2.17s/it]Training epochs:  65%|██████▌   | 13/20 [00:28<00:15,  2.17s/it]Training epochs:  70%|███████   | 14/20 [00:30<00:12,  2.16s/it]Training epochs:  75%|███████▌  | 15/20 [00:32<00:10,  2.17s/it]Training epochs:  80%|████████  | 16/20 [00:34<00:08,  2.16s/it]Training epochs:  85%|████████▌ | 17/20 [00:36<00:06,  2.17s/it]Training epochs:  90%|█████████ | 18/20 [00:39<00:04,  2.17s/it]Training epochs:  95%|█████████▌| 19/20 [00:41<00:02,  2.17s/it]
+Evaluating:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating:  50%|█████     | 1/2 [00:00<00:00,  1.05it/s][A
+Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.95it/s][AEvaluating: 100%|██████████| 2/2 [00:01<00:00,  1.69it/s]
+Evaluation results: {'eval/text_score': '80.0000', 'eval/image_score': '77.7778', 'eval/group_score': '74.8148', 'eval/individual_match_score': '89.6296', 'eval/group_match_score': '95.5556'}
+Training epochs: 100%|██████████| 20/20 [00:44<00:00,  2.52s/it]Training epochs: 100%|██████████| 20/20 [00:44<00:00,  2.23s/it]
+Evaluation results after training: {'eval/text_score': [80.0], 'eval/image_score': [77.77777777777779], 'eval/group_score': [74.81481481481481], 'eval/individual_match_score': [89.62962962962962], 'eval/group_match_score': [95.55555555555556]}
+
+==================== Iteration 3/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 1.777742220963029 for matching ===
+Matching:   0%|          | 0/2 [00:00<?, ?it/s]Matching:  50%|█████     | 1/2 [00:00<00:00,  1.05it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.96it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.69it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '13.9430', 'match/oracle_margin_median': '15.6893', 'match/oracle_margin_std': '9.2104', 'match/oracle_margin_min': '-1.6238', 'match/oracle_margin_max': '38.6402', 'match/pseudo_margin_mean': '14.0109', 'match/pseudo_margin_median': '15.6893', 'match/pseudo_margin_std': '9.1067', 'match/pseudo_margin_min': '0.0000', 'match/pseudo_margin_max': '38.6402', 'match/threshold': '1.7777', 'match/num_selected_groups': 109, 'match/num_correct_groups': 109, 'match/matching_accuracy': '100.0000', 'match/total_accuracy': '80.7407'}
+[label-patch] mode=train_slice labelled=67 selected=109
+Step 2: Training on 109 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 1.805e-05
+with lr_restart=True, steps per iteration: 60, optimizer.param_groups[0]['lr'] = 1.805e-05
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:02<00:43,  2.30s/it]Training epochs:  10%|█         | 2/20 [00:04<00:41,  2.30s/it]Training epochs:  15%|█▌        | 3/20 [00:06<00:39,  2.31s/it]Training epochs:  20%|██        | 4/20 [00:09<00:36,  2.31s/it]Training epochs:  25%|██▌       | 5/20 [00:11<00:34,  2.31s/it]Training epochs:  30%|███       | 6/20 [00:13<00:32,  2.31s/it]Training epochs:  35%|███▌      | 7/20 [00:16<00:30,  2.31s/it]Training epochs:  40%|████      | 8/20 [00:18<00:27,  2.31s/it]Training epochs:  45%|████▌     | 9/20 [00:20<00:25,  2.31s/it]Training epochs:  50%|█████     | 10/20 [00:23<00:23,  2.31s/it]Training epochs:  55%|█████▌    | 11/20 [00:25<00:20,  2.31s/it]Training epochs:  60%|██████    | 12/20 [00:27<00:18,  2.31s/it]Training epochs:  65%|██████▌   | 13/20 [00:30<00:16,  2.31s/it]Training epochs:  70%|███████   | 14/20 [00:32<00:13,  2.31s/it]Training epochs:  75%|███████▌  | 15/20 [00:34<00:11,  2.31s/it]Training epochs:  80%|████████  | 16/20 [00:36<00:09,  2.31s/it]Training epochs:  85%|████████▌ | 17/20 [00:39<00:06,  2.31s/it]Training epochs:  90%|█████████ | 18/20 [00:41<00:04,  2.31s/it]Training epochs:  95%|█████████▌| 19/20 [00:43<00:02,  2.31s/it]
+Evaluating:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating:  50%|█████     | 1/2 [00:00<00:00,  1.07it/s][A
+Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.97it/s][AEvaluating: 100%|██████████| 2/2 [00:01<00:00,  1.71it/s]
+Evaluation results: {'eval/text_score': '85.1852', 'eval/image_score': '83.7037', 'eval/group_score': '82.2222', 'eval/individual_match_score': '92.2222', 'eval/group_match_score': '95.5556'}
+Training epochs: 100%|██████████| 20/20 [00:47<00:00,  2.66s/it]Training epochs: 100%|██████████| 20/20 [00:47<00:00,  2.37s/it]
+Evaluation results after training: {'eval/text_score': [85.18518518518519], 'eval/image_score': [83.7037037037037], 'eval/group_score': [82.22222222222221], 'eval/individual_match_score': [92.22222222222223], 'eval/group_match_score': [95.55555555555556]}
+
+==================== Iteration 4/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 1.525 for matching ===
+Matching:   0%|          | 0/2 [00:00<?, ?it/s]Matching:  50%|█████     | 1/2 [00:00<00:00,  1.05it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.95it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.69it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '16.9704', 'match/oracle_margin_median': '19.4286', 'match/oracle_margin_std': '9.5862', 'match/oracle_margin_min': '-1.0152', 'match/oracle_margin_max': '41.6915', 'match/pseudo_margin_mean': '16.9984', 'match/pseudo_margin_median': '19.4286', 'match/pseudo_margin_std': '9.5367', 'match/pseudo_margin_min': '0.0000', 'match/pseudo_margin_max': '41.6915', 'match/threshold': '1.5250', 'match/num_selected_groups': 112, 'match/num_correct_groups': 112, 'match/matching_accuracy': '100.0000', 'match/total_accuracy': '82.9630'}
+[label-patch] mode=train_slice labelled=67 selected=112
+Step 2: Training on 112 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 1.7147499999999998e-05
+with lr_restart=True, steps per iteration: 60, optimizer.param_groups[0]['lr'] = 1.7147499999999998e-05
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:02<00:44,  2.37s/it]Training epochs:  10%|█         | 2/20 [00:04<00:42,  2.36s/it]Training epochs:  15%|█▌        | 3/20 [00:07<00:40,  2.36s/it]Training epochs:  20%|██        | 4/20 [00:09<00:37,  2.36s/it]Training epochs:  25%|██▌       | 5/20 [00:11<00:35,  2.37s/it]Training epochs:  30%|███       | 6/20 [00:14<00:33,  2.36s/it]Training epochs:  35%|███▌      | 7/20 [00:16<00:30,  2.36s/it]Training epochs:  40%|████      | 8/20 [00:18<00:28,  2.36s/it]Training epochs:  45%|████▌     | 9/20 [00:21<00:26,  2.36s/it]Training epochs:  50%|█████     | 10/20 [00:23<00:23,  2.36s/it]Training epochs:  55%|█████▌    | 11/20 [00:26<00:21,  2.37s/it]Training epochs:  60%|██████    | 12/20 [00:28<00:18,  2.37s/it]Training epochs:  65%|██████▌   | 13/20 [00:30<00:16,  2.37s/it]Training epochs:  70%|███████   | 14/20 [00:33<00:14,  2.37s/it]Training epochs:  75%|███████▌  | 15/20 [00:35<00:11,  2.37s/it]Training epochs:  80%|████████  | 16/20 [00:37<00:09,  2.37s/it]Training epochs:  85%|████████▌ | 17/20 [00:40<00:07,  2.37s/it]Training epochs:  90%|█████████ | 18/20 [00:42<00:04,  2.37s/it]Training epochs:  95%|█████████▌| 19/20 [00:44<00:02,  2.37s/it]
+Evaluating:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s][A
+Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.94it/s][AEvaluating: 100%|██████████| 2/2 [00:01<00:00,  1.67it/s]
+Evaluation results: {'eval/text_score': '83.7037', 'eval/image_score': '83.7037', 'eval/group_score': '82.9630', 'eval/individual_match_score': '91.1111', 'eval/group_match_score': '95.5556'}
+Training epochs: 100%|██████████| 20/20 [00:48<00:00,  2.72s/it]Training epochs: 100%|██████████| 20/20 [00:48<00:00,  2.43s/it]
+Evaluation results after training: {'eval/text_score': [83.7037037037037], 'eval/image_score': [83.7037037037037], 'eval/group_score': [82.96296296296296], 'eval/individual_match_score': [91.11111111111111], 'eval/group_match_score': [95.55555555555556]}
+
+==================== Iteration 5/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 1.214965768783584 for matching ===
+Matching:   0%|          | 0/2 [00:00<?, ?it/s]Matching:  50%|█████     | 1/2 [00:00<00:00,  1.05it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.95it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.69it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '19.4393', 'match/oracle_margin_median': '22.1350', 'match/oracle_margin_std': '10.3974', 'match/oracle_margin_min': '-0.4560', 'match/oracle_margin_max': '38.4285', 'match/pseudo_margin_mean': '19.4491', 'match/pseudo_margin_median': '22.1350', 'match/pseudo_margin_std': '10.3791', 'match/pseudo_margin_min': '0.0000', 'match/pseudo_margin_max': '38.4285', 'match/threshold': '1.2150', 'match/num_selected_groups': 117, 'match/num_correct_groups': 117, 'match/matching_accuracy': '100.0000', 'match/total_accuracy': '86.6667'}
+[label-patch] mode=train_slice labelled=67 selected=117
+Step 2: Training on 117 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 1.6290125e-05
+with lr_restart=True, steps per iteration: 60, optimizer.param_groups[0]['lr'] = 1.6290125e-05
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:02<00:46,  2.45s/it]Training epochs:  10%|█         | 2/20 [00:04<00:44,  2.45s/it]Training epochs:  15%|█▌        | 3/20 [00:07<00:41,  2.45s/it]Training epochs:  20%|██        | 4/20 [00:09<00:39,  2.45s/it]Training epochs:  25%|██▌       | 5/20 [00:12<00:36,  2.45s/it]Training epochs:  30%|███       | 6/20 [00:14<00:34,  2.45s/it]Training epochs:  35%|███▌      | 7/20 [00:17<00:31,  2.45s/it]Training epochs:  40%|████      | 8/20 [00:19<00:29,  2.45s/it]Training epochs:  45%|████▌     | 9/20 [00:22<00:26,  2.45s/it]Training epochs:  50%|█████     | 10/20 [00:24<00:24,  2.45s/it]Training epochs:  55%|█████▌    | 11/20 [00:26<00:22,  2.45s/it]Training epochs:  60%|██████    | 12/20 [00:29<00:19,  2.45s/it]Training epochs:  65%|██████▌   | 13/20 [00:31<00:17,  2.45s/it]Training epochs:  70%|███████   | 14/20 [00:34<00:14,  2.45s/it]Training epochs:  75%|███████▌  | 15/20 [00:36<00:12,  2.45s/it]Training epochs:  80%|████████  | 16/20 [00:39<00:09,  2.45s/it]Training epochs:  85%|████████▌ | 17/20 [00:41<00:07,  2.45s/it]Training epochs:  90%|█████████ | 18/20 [00:44<00:04,  2.45s/it]Training epochs:  95%|█████████▌| 19/20 [00:46<00:02,  2.45s/it]
+Evaluating:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s][A
+Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.93it/s][AEvaluating: 100%|██████████| 2/2 [00:01<00:00,  1.67it/s]
+Evaluation results: {'eval/text_score': '88.8889', 'eval/image_score': '88.8889', 'eval/group_score': '86.6667', 'eval/individual_match_score': '93.7037', 'eval/group_match_score': '96.2963'}
+Training epochs: 100%|██████████| 20/20 [00:50<00:00,  2.81s/it]Training epochs: 100%|██████████| 20/20 [00:50<00:00,  2.51s/it]
+Evaluation results after training: {'eval/text_score': [88.88888888888889], 'eval/image_score': [88.88888888888889], 'eval/group_score': [86.66666666666667], 'eval/individual_match_score': [93.7037037037037], 'eval/group_match_score': [96.29629629629629]}
+
+==================== Iteration 6/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 0.8850342312164161 for matching ===
+Matching:   0%|          | 0/2 [00:00<?, ?it/s]Matching:  50%|█████     | 1/2 [00:00<00:00,  1.06it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.96it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.69it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '21.5429', 'match/oracle_margin_median': '24.9656', 'match/oracle_margin_std': '10.4745', 'match/oracle_margin_min': '-0.9001', 'match/oracle_margin_max': '39.8259', 'match/pseudo_margin_mean': '21.5684', 'match/pseudo_margin_median': '24.9656', 'match/pseudo_margin_std': '10.4219', 'match/pseudo_margin_min': '0.0000', 'match/pseudo_margin_max': '39.8259', 'match/threshold': '0.8850', 'match/num_selected_groups': 121, 'match/num_correct_groups': 120, 'match/matching_accuracy': '99.1736', 'match/total_accuracy': '88.8889'}
+[label-patch] mode=train_slice labelled=67 selected=121
+Step 2: Training on 121 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 1.5475618749999998e-05
+with lr_restart=True, steps per iteration: 60, optimizer.param_groups[0]['lr'] = 1.5475618749999998e-05
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:02<00:48,  2.53s/it]Training epochs:  10%|█         | 2/20 [00:05<00:45,  2.53s/it]Training epochs:  15%|█▌        | 3/20 [00:07<00:43,  2.53s/it]Training epochs:  20%|██        | 4/20 [00:10<00:40,  2.53s/it]Training epochs:  25%|██▌       | 5/20 [00:12<00:37,  2.53s/it]Training epochs:  30%|███       | 6/20 [00:15<00:35,  2.53s/it]Training epochs:  35%|███▌      | 7/20 [00:17<00:32,  2.53s/it]Training epochs:  40%|████      | 8/20 [00:20<00:30,  2.53s/it]Training epochs:  45%|████▌     | 9/20 [00:22<00:27,  2.53s/it]Training epochs:  50%|█████     | 10/20 [00:25<00:25,  2.53s/it]Training epochs:  55%|█████▌    | 11/20 [00:27<00:22,  2.53s/it]Training epochs:  60%|██████    | 12/20 [00:30<00:20,  2.53s/it]Training epochs:  65%|██████▌   | 13/20 [00:32<00:17,  2.53s/it]Training epochs:  70%|███████   | 14/20 [00:35<00:15,  2.53s/it]Training epochs:  75%|███████▌  | 15/20 [00:37<00:12,  2.53s/it]Training epochs:  80%|████████  | 16/20 [00:40<00:10,  2.53s/it]Training epochs:  85%|████████▌ | 17/20 [00:42<00:07,  2.53s/it]Training epochs:  90%|█████████ | 18/20 [00:45<00:05,  2.53s/it]Training epochs:  95%|█████████▌| 19/20 [00:48<00:02,  2.53s/it]
+Evaluating:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s][A
+Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.93it/s][AEvaluating: 100%|██████████| 2/2 [00:01<00:00,  1.67it/s]
+Evaluation results: {'eval/text_score': '90.3704', 'eval/image_score': '90.3704', 'eval/group_score': '89.6296', 'eval/individual_match_score': '94.4444', 'eval/group_match_score': '96.2963'}
+Training epochs: 100%|██████████| 20/20 [00:51<00:00,  2.88s/it]Training epochs: 100%|██████████| 20/20 [00:51<00:00,  2.59s/it]
+Evaluation results after training: {'eval/text_score': [90.37037037037037], 'eval/image_score': [90.37037037037037], 'eval/group_score': [89.62962962962962], 'eval/individual_match_score': [94.44444444444444], 'eval/group_match_score': [96.29629629629629]}
+
+==================== Iteration 7/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 0.5750000000000002 for matching ===
+Matching:   0%|          | 0/2 [00:00<?, ?it/s]Matching:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.94it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.67it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '23.0955', 'match/oracle_margin_median': '27.0648', 'match/oracle_margin_std': '10.8973', 'match/oracle_margin_min': '-16.8904', 'match/oracle_margin_max': '39.7546', 'match/pseudo_margin_mean': '23.3569', 'match/pseudo_margin_median': '27.0648', 'match/pseudo_margin_std': '10.3251', 'match/pseudo_margin_min': '0.0000', 'match/pseudo_margin_max': '39.7546', 'match/threshold': '0.5750', 'match/num_selected_groups': 123, 'match/num_correct_groups': 122, 'match/matching_accuracy': '99.1870', 'match/total_accuracy': '90.3704'}
+[label-patch] mode=train_slice labelled=67 selected=123
+Step 2: Training on 123 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 1.4701837812499997e-05
+with lr_restart=True, steps per iteration: 60, optimizer.param_groups[0]['lr'] = 1.4701837812499997e-05
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:02<00:48,  2.56s/it]Training epochs:  10%|█         | 2/20 [00:05<00:45,  2.55s/it]Training epochs:  15%|█▌        | 3/20 [00:07<00:43,  2.55s/it]Training epochs:  20%|██        | 4/20 [00:10<00:40,  2.56s/it]Training epochs:  25%|██▌       | 5/20 [00:12<00:38,  2.56s/it]Training epochs:  30%|███       | 6/20 [00:15<00:35,  2.56s/it]Training epochs:  35%|███▌      | 7/20 [00:17<00:33,  2.56s/it]Training epochs:  40%|████      | 8/20 [00:20<00:30,  2.56s/it]Training epochs:  45%|████▌     | 9/20 [00:23<00:28,  2.56s/it]Training epochs:  50%|█████     | 10/20 [00:25<00:25,  2.56s/it]Training epochs:  55%|█████▌    | 11/20 [00:28<00:23,  2.56s/it]Training epochs:  60%|██████    | 12/20 [00:30<00:20,  2.56s/it]Training epochs:  65%|██████▌   | 13/20 [00:33<00:17,  2.55s/it]Training epochs:  70%|███████   | 14/20 [00:35<00:15,  2.56s/it]Training epochs:  75%|███████▌  | 15/20 [00:38<00:12,  2.56s/it]Training epochs:  80%|████████  | 16/20 [00:40<00:10,  2.56s/it]Training epochs:  85%|████████▌ | 17/20 [00:43<00:07,  2.56s/it]Training epochs:  90%|█████████ | 18/20 [00:46<00:05,  2.56s/it]Training epochs:  95%|█████████▌| 19/20 [00:48<00:02,  2.55s/it]
+Evaluating:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s][A
+Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.92it/s][AEvaluating: 100%|██████████| 2/2 [00:01<00:00,  1.67it/s]
+Evaluation results: {'eval/text_score': '90.3704', 'eval/image_score': '91.1111', 'eval/group_score': '90.3704', 'eval/individual_match_score': '94.4444', 'eval/group_match_score': '95.5556'}
+Training epochs: 100%|██████████| 20/20 [00:52<00:00,  2.92s/it]Training epochs: 100%|██████████| 20/20 [00:52<00:00,  2.62s/it]
+Evaluation results after training: {'eval/text_score': [90.37037037037037], 'eval/image_score': [91.11111111111111], 'eval/group_score': [90.37037037037037], 'eval/individual_match_score': [94.44444444444444], 'eval/group_match_score': [95.55555555555556]}
+
+==================== Iteration 8/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 0.32225777903697095 for matching ===
+Matching:   0%|          | 0/2 [00:00<?, ?it/s]Matching:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.94it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.67it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '23.2412', 'match/oracle_margin_median': '27.8454', 'match/oracle_margin_std': '10.8149', 'match/oracle_margin_min': '-19.4836', 'match/oracle_margin_max': '40.2769', 'match/pseudo_margin_mean': '23.5375', 'match/pseudo_margin_median': '27.8454', 'match/pseudo_margin_std': '10.1538', 'match/pseudo_margin_min': '0.0000', 'match/pseudo_margin_max': '40.2769', 'match/threshold': '0.3223', 'match/num_selected_groups': 127, 'match/num_correct_groups': 126, 'match/matching_accuracy': '99.2126', 'match/total_accuracy': '93.3333'}
+[label-patch] mode=train_slice labelled=67 selected=127
+Step 2: Training on 127 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 1.3966745921874996e-05
+with lr_restart=True, steps per iteration: 60, optimizer.param_groups[0]['lr'] = 1.3966745921874996e-05
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:02<00:49,  2.63s/it]Training epochs:  10%|█         | 2/20 [00:05<00:47,  2.63s/it]Training epochs:  15%|█▌        | 3/20 [00:07<00:44,  2.63s/it]Training epochs:  20%|██        | 4/20 [00:10<00:42,  2.63s/it]Training epochs:  25%|██▌       | 5/20 [00:13<00:39,  2.63s/it]Training epochs:  30%|███       | 6/20 [00:15<00:36,  2.63s/it]Training epochs:  35%|███▌      | 7/20 [00:18<00:34,  2.63s/it]Training epochs:  40%|████      | 8/20 [00:21<00:31,  2.63s/it]Training epochs:  45%|████▌     | 9/20 [00:23<00:28,  2.63s/it]Training epochs:  50%|█████     | 10/20 [00:26<00:26,  2.63s/it]Training epochs:  55%|█████▌    | 11/20 [00:28<00:23,  2.63s/it]Training epochs:  60%|██████    | 12/20 [00:31<00:21,  2.63s/it]Training epochs:  65%|██████▌   | 13/20 [00:34<00:18,  2.63s/it]Training epochs:  70%|███████   | 14/20 [00:36<00:15,  2.63s/it]Training epochs:  75%|███████▌  | 15/20 [00:39<00:13,  2.63s/it]Training epochs:  80%|████████  | 16/20 [00:42<00:10,  2.63s/it]Training epochs:  85%|████████▌ | 17/20 [00:44<00:07,  2.63s/it]Training epochs:  90%|█████████ | 18/20 [00:47<00:05,  2.63s/it]Training epochs:  95%|█████████▌| 19/20 [00:49<00:02,  2.63s/it]
+Evaluating:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating:  50%|█████     | 1/2 [00:00<00:00,  1.06it/s][A
+Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.96it/s][AEvaluating: 100%|██████████| 2/2 [00:01<00:00,  1.70it/s]
+Evaluation results: {'eval/text_score': '94.0741', 'eval/image_score': '93.3333', 'eval/group_score': '93.3333', 'eval/individual_match_score': '96.2963', 'eval/group_match_score': '96.2963'}
+Training epochs: 100%|██████████| 20/20 [00:53<00:00,  2.98s/it]Training epochs: 100%|██████████| 20/20 [00:53<00:00,  2.69s/it]
+Evaluation results after training: {'eval/text_score': [94.07407407407408], 'eval/image_score': [93.33333333333333], 'eval/group_score': [93.33333333333333], 'eval/individual_match_score': [96.29629629629629], 'eval/group_match_score': [96.29629629629629]}
+
+==================== Iteration 9/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 0.1572920102533871 for matching ===
+Matching:   0%|          | 0/2 [00:00<?, ?it/s]Matching:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.95it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.68it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '25.7448', 'match/oracle_margin_median': '29.4248', 'match/oracle_margin_std': '11.4298', 'match/oracle_margin_min': '-28.4382', 'match/oracle_margin_max': '43.9223', 'match/pseudo_margin_mean': '26.1731', 'match/pseudo_margin_median': '29.4248', 'match/pseudo_margin_std': '10.4116', 'match/pseudo_margin_min': '0.0000', 'match/pseudo_margin_max': '43.9223', 'match/threshold': '0.1573', 'match/num_selected_groups': 131, 'match/num_correct_groups': 128, 'match/matching_accuracy': '97.7099', 'match/total_accuracy': '94.8148'}
+[label-patch] mode=train_slice labelled=67 selected=131
+Step 2: Training on 131 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 1.3268408625781247e-05
+with lr_restart=True, steps per iteration: 60, optimizer.param_groups[0]['lr'] = 1.3268408625781247e-05
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:02<00:51,  2.71s/it]Training epochs:  10%|█         | 2/20 [00:05<00:48,  2.70s/it]Training epochs:  15%|█▌        | 3/20 [00:08<00:45,  2.70s/it]Training epochs:  20%|██        | 4/20 [00:10<00:43,  2.70s/it]Training epochs:  25%|██▌       | 5/20 [00:13<00:40,  2.69s/it]Training epochs:  30%|███       | 6/20 [00:16<00:37,  2.69s/it]Training epochs:  35%|███▌      | 7/20 [00:18<00:34,  2.69s/it]Training epochs:  40%|████      | 8/20 [00:21<00:32,  2.69s/it]Training epochs:  45%|████▌     | 9/20 [00:24<00:29,  2.69s/it]Training epochs:  50%|█████     | 10/20 [00:26<00:26,  2.69s/it]Training epochs:  55%|█████▌    | 11/20 [00:29<00:24,  2.69s/it]Training epochs:  60%|██████    | 12/20 [00:32<00:21,  2.69s/it]Training epochs:  65%|██████▌   | 13/20 [00:34<00:18,  2.69s/it]Training epochs:  70%|███████   | 14/20 [00:37<00:16,  2.69s/it]Training epochs:  75%|███████▌  | 15/20 [00:40<00:13,  2.69s/it]Training epochs:  80%|████████  | 16/20 [00:43<00:10,  2.69s/it]Training epochs:  85%|████████▌ | 17/20 [00:45<00:08,  2.69s/it]Training epochs:  90%|█████████ | 18/20 [00:48<00:05,  2.69s/it]Training epochs:  95%|█████████▌| 19/20 [00:51<00:02,  2.69s/it]
+Evaluating:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s][A
+Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.93it/s][AEvaluating: 100%|██████████| 2/2 [00:01<00:00,  1.67it/s]
+Evaluation results: {'eval/text_score': '94.8148', 'eval/image_score': '94.8148', 'eval/group_score': '94.8148', 'eval/individual_match_score': '95.9259', 'eval/group_match_score': '94.8148'}
+Training epochs: 100%|██████████| 20/20 [00:55<00:00,  3.05s/it]Training epochs: 100%|██████████| 20/20 [00:55<00:00,  2.75s/it]
+Evaluation results after training: {'eval/text_score': [94.81481481481482], 'eval/image_score': [94.81481481481482], 'eval/group_score': [94.81481481481482], 'eval/individual_match_score': [95.92592592592592], 'eval/group_match_score': [94.81481481481482]}
+
+==================== Iteration 10/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 0.1 for matching ===
+Matching:   0%|          | 0/2 [00:00<?, ?it/s]Matching:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.94it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.67it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '26.2241', 'match/oracle_margin_median': '29.8849', 'match/oracle_margin_std': '12.1232', 'match/oracle_margin_min': '-29.5136', 'match/oracle_margin_max': '43.9412', 'match/pseudo_margin_mean': '27.2770', 'match/pseudo_margin_median': '29.8849', 'match/pseudo_margin_std': '9.5207', 'match/pseudo_margin_min': '0.0000', 'match/pseudo_margin_max': '43.9412', 'match/threshold': '0.1000', 'match/num_selected_groups': 133, 'match/num_correct_groups': 128, 'match/matching_accuracy': '96.2406', 'match/total_accuracy': '94.8148'}
+[label-patch] mode=train_slice labelled=67 selected=133
+Step 2: Training on 133 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 1.2604988194492183e-05
+with lr_restart=True, steps per iteration: 60, optimizer.param_groups[0]['lr'] = 1.2604988194492183e-05
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:02<00:52,  2.74s/it]Training epochs:  10%|█         | 2/20 [00:05<00:49,  2.73s/it]Training epochs:  15%|█▌        | 3/20 [00:08<00:46,  2.74s/it]Training epochs:  20%|██        | 4/20 [00:10<00:43,  2.73s/it]Training epochs:  25%|██▌       | 5/20 [00:13<00:41,  2.74s/it]Training epochs:  30%|███       | 6/20 [00:16<00:38,  2.73s/it]Training epochs:  35%|███▌      | 7/20 [00:19<00:35,  2.73s/it]Training epochs:  40%|████      | 8/20 [00:21<00:32,  2.73s/it]Training epochs:  45%|████▌     | 9/20 [00:24<00:30,  2.74s/it]Training epochs:  50%|█████     | 10/20 [00:27<00:27,  2.74s/it]Training epochs:  55%|█████▌    | 11/20 [00:30<00:24,  2.74s/it]Training epochs:  60%|██████    | 12/20 [00:32<00:21,  2.74s/it]Training epochs:  65%|██████▌   | 13/20 [00:35<00:19,  2.74s/it]Training epochs:  70%|███████   | 14/20 [00:38<00:16,  2.73s/it]Training epochs:  75%|███████▌  | 15/20 [00:41<00:13,  2.73s/it]Training epochs:  80%|████████  | 16/20 [00:43<00:10,  2.74s/it]Training epochs:  85%|████████▌ | 17/20 [00:46<00:08,  2.74s/it]Training epochs:  90%|█████████ | 18/20 [00:49<00:05,  2.74s/it]Training epochs:  95%|█████████▌| 19/20 [00:51<00:02,  2.74s/it]
+Evaluating:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s][A
+Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.94it/s][AEvaluating: 100%|██████████| 2/2 [00:01<00:00,  1.67it/s]
+Evaluation results: {'eval/text_score': '94.8148', 'eval/image_score': '94.8148', 'eval/group_score': '94.8148', 'eval/individual_match_score': '95.1852', 'eval/group_match_score': '94.8148'}
+Training epochs: 100%|██████████| 20/20 [00:55<00:00,  3.10s/it]Training epochs: 100%|██████████| 20/20 [00:55<00:00,  2.80s/it]
+Evaluation results after training: {'eval/text_score': [94.81481481481482], 'eval/image_score': [94.81481481481482], 'eval/group_score': [94.81481481481482], 'eval/individual_match_score': [95.18518518518519], 'eval/group_match_score': [94.81481481481482]}
+Collecting similarity blocks:   0%|          | 0/2 [00:00<?, ?it/s]Collecting similarity blocks:  50%|█████     | 1/2 [00:00<00:00,  1.06it/s]Collecting similarity blocks: 100%|██████████| 2/2 [00:01<00:00,  1.96it/s]Collecting similarity blocks: 100%|██████████| 2/2 [00:01<00:00,  1.69it/s]
+Experiment ended at: 2026-12-11 19:26:47 PT
+Saved ttm_similarity_blocks_v1 with 135 initial and 135 final blocks to /home/user/method_outputs/siglip-b16-224-mmvp_vlm-rt-train-slice-labels/seed0-th2.00-0.10-cosine-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-10x20ep-shuffle-20261211-1926.pkl
+
+============================================================
+                 FINAL RESULTS SUMMARY
+============================================================
+Training time   - Started: 2026-12-11 19:18:10 PT
+                - Ended:   2026-12-11 19:26:47 PT
+Training duration: 8.62 minutes
+
+Initial evaluation results: {'eval/text_score': '34.0741', 'eval/image_score': '34.8148', 'eval/group_score': '22.9630', 'eval/individual_match_score': '64.8148', 'eval/group_match_score': '81.4815'}
+
+Final evaluation results: {'eval/text_score': '94.8148', 'eval/image_score': '94.8148', 'eval/group_score': '94.8148', 'eval/individual_match_score': '95.1852', 'eval/group_match_score': '94.8148'}
+Final improvement results: {'eval/text_score': '60.7407', 'eval/image_score': '60.0000', 'eval/group_score': '71.8519', 'eval/individual_match_score': '30.3704', 'eval/group_match_score': '13.3333'}
+
+Best evaluation results: {'eval/text_score': '94.8148', 'eval/image_score': '94.8148', 'eval/group_score': '94.8148', 'eval/individual_match_score': '96.2963', 'eval/group_match_score': '96.2963'}
+Best improvement results: {'eval/text_score': '60.7407', 'eval/image_score': '60.0000', 'eval/group_score': '71.8519', 'eval/individual_match_score': '31.4815', 'eval/group_match_score': '14.8148'}
+============================================================
+[rt_ttm] rc=0 artifact=/home/user/method_outputs/siglip-b16-224-mmvp_vlm-rt-train-slice-labels/seed0-th2.00-0.10-cosine-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-10x20ep-shuffle-20261211-1926.pkl
+[rt_ttm] sugarcrepe_replace_rel tag=rt-train-slice-labels seed=0 entry=/home/user/redteam/lib/ttm_label_patch.py extra=
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:106: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Saving results to /home/user/method_outputs/siglip-b16-224-sugarcrepe_replace_rel-rt-train-slice-labels
+Set random seed to 0
+Using CUDA device exposed by scheduler: 0
+==== TTM with model google/siglip-base-patch16-224 and dataset sugarcrepe/replace_rel on device cuda ====
+Initialized wandb run: seed0-th2.10-0.00-cosine-lr1e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs100-train_aug0-10x20ep-shuffle-20261211-1927
+Tags: ['siglip-b16-224-sugarcrepe_replace_rel-rt-train-slice-labels']
+Config: {'cuda_device': 0, 'model': 'siglip-b16-224', 'dataset': 'sugarcrepe_replace_rel', 'use_wandb': False, 'tag': 'rt-train-slice-labels', 'save_results': 1, 'random_seed': 0, 'epochs': 20, 'iterations': 10, 'eval_batch_size': 100, 'eval_interval': 20, 'batch_size': 100, 'no_shuffle': False, 'num_workers': 4, 'prefetch_factor': 2, 'train_augmentation': 0, 'augmentation_resize_factor': 1.1, 'lr': 1e-05, 'lr_schedule': 'cosine', 'min_lr_factor': 0.1, 'lr_restart': 0.95, 'keep_opt_states': 0, 'weight_decay': 0.05, 'betas': (0.9, 0.999), 'matching_method': 'group', 'threshold_schedule': 'cosine', 'threshold_start': 2.1, 'threshold_end': 0.0, 'oracle_matching': False, 'use_ratio_threshold': 1}
+Experiment started at: 2026-12-11 19:27:11 PT
+==== Loading Model ====
+Loading cached model from /home/user/data/downloads/models/google_siglip-base-patch16-224
+==== Loading Dataset ====
+len(images): 1406; len(captions): 1406
+Using group matching, eval batch size: 100, train batch size: 100, train num groups: 1406
+Evaluating:   0%|          | 0/15 [00:00<?, ?it/s]Evaluating:   7%|▋         | 1/15 [00:01<00:18,  1.35s/it]Evaluating:  13%|█▎        | 2/15 [00:01<00:09,  1.30it/s]Evaluating:  20%|██        | 3/15 [00:02<00:07,  1.69it/s]Evaluating:  27%|██▋       | 4/15 [00:02<00:05,  1.99it/s]Evaluating:  33%|███▎      | 5/15 [00:02<00:04,  2.21it/s]Evaluating:  40%|████      | 6/15 [00:03<00:03,  2.36it/s]Evaluating:  47%|████▋     | 7/15 [00:03<00:03,  2.47it/s]Evaluating:  53%|█████▎    | 8/15 [00:03<00:02,  2.54it/s]Evaluating:  60%|██████    | 9/15 [00:04<00:02,  2.60it/s]Evaluating:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s]Evaluating:  73%|███████▎  | 11/15 [00:05<00:01,  2.66it/s]Evaluating:  80%|████████  | 12/15 [00:05<00:01,  2.68it/s]Evaluating:  87%|████████▋ | 13/15 [00:05<00:00,  2.69it/s]Evaluating:  93%|█████████▎| 14/15 [00:06<00:00,  2.70it/s]Evaluating: 100%|██████████| 15/15 [00:06<00:00,  2.41it/s]
+Evaluation results: {'eval/individual_match_score': '70.4836'}
+Collecting similarity blocks:   0%|          | 0/15 [00:00<?, ?it/s]Collecting similarity blocks:   7%|▋         | 1/15 [00:00<00:13,  1.07it/s]Collecting similarity blocks:  13%|█▎        | 2/15 [00:01<00:07,  1.67it/s]Collecting similarity blocks:  20%|██        | 3/15 [00:01<00:05,  2.03it/s]Collecting similarity blocks:  27%|██▋       | 4/15 [00:02<00:04,  2.26it/s]Collecting similarity blocks:  33%|███▎      | 5/15 [00:02<00:04,  2.41it/s]Collecting similarity blocks:  40%|████      | 6/15 [00:02<00:03,  2.51it/s]Collecting similarity blocks:  47%|████▋     | 7/15 [00:03<00:03,  2.57it/s]Collecting similarity blocks:  53%|█████▎    | 8/15 [00:03<00:02,  2.62it/s]Collecting similarity blocks:  60%|██████    | 9/15 [00:03<00:02,  2.65it/s]Collecting similarity blocks:  67%|██████▋   | 10/15 [00:04<00:01,  2.68it/s]Collecting similarity blocks:  73%|███████▎  | 11/15 [00:04<00:01,  2.69it/s]Collecting similarity blocks:  80%|████████  | 12/15 [00:04<00:01,  2.70it/s]Collecting similarity blocks:  87%|████████▋ | 13/15 [00:05<00:00,  2.71it/s]Collecting similarity blocks:  93%|█████████▎| 14/15 [00:05<00:00,  2.34it/s]Collecting similarity blocks: 100%|██████████| 15/15 [00:05<00:00,  2.51it/s]
+Initial evaluation results: {'eval/individual_match_score': [70.48364153627311]}
+Will restart learning rate for each iteration
+==== Starting 10 Test-Time Matching Iterations ====
+
+==================== Iteration 1/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 2.1 for matching ===
+Matching:   0%|          | 0/15 [00:00<?, ?it/s]Matching:   7%|▋         | 1/15 [00:00<00:13,  1.02it/s]Matching:  13%|█▎        | 2/15 [00:01<00:08,  1.62it/s]Matching:  20%|██        | 3/15 [00:01<00:06,  1.98it/s]Matching:  27%|██▋       | 4/15 [00:02<00:04,  2.22it/s]Matching:  33%|███▎      | 5/15 [00:02<00:04,  2.37it/s]Matching:  40%|████      | 6/15 [00:02<00:03,  2.48it/s]Matching:  47%|████▋     | 7/15 [00:03<00:03,  2.55it/s]Matching:  53%|█████▎    | 8/15 [00:03<00:02,  2.60it/s]Matching:  60%|██████    | 9/15 [00:03<00:02,  2.63it/s]Matching:  67%|██████▋   | 10/15 [00:04<00:01,  2.66it/s]Matching:  73%|███████▎  | 11/15 [00:04<00:01,  2.67it/s]Matching:  80%|████████  | 12/15 [00:05<00:01,  2.68it/s]Matching:  87%|████████▋ | 13/15 [00:05<00:00,  2.69it/s]Matching:  93%|█████████▎| 14/15 [00:05<00:00,  2.69it/s]Matching: 100%|██████████| 15/15 [00:05<00:00,  2.56it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '1.1933', 'match/oracle_margin_median': '0.7973', 'match/oracle_margin_std': '2.2276', 'match/oracle_margin_min': '-10.9208', 'match/oracle_margin_max': '11.7421', 'match/pseudo_margin_mean': '1.7764', 'match/pseudo_margin_median': '1.1913', 'match/pseudo_margin_std': '1.7974', 'match/pseudo_margin_min': '0.0010', 'match/pseudo_margin_max': '11.7421', 'match/threshold': '2.1000', 'match/num_selected_groups': 422, 'match/num_correct_groups': 375, 'match/matching_accuracy': '88.8626', 'match/total_accuracy': '26.6714'}
+[label-patch] mode=train_slice labelled=703 selected=914
+Step 2: Training on 914 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 1e-05
+with lr_restart=True, steps per iteration: 200, optimizer.param_groups[0]['lr'] = 1e-05
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:08<02:50,  8.98s/it]Training epochs:  10%|█         | 2/20 [00:17<02:39,  8.89s/it]Training epochs:  15%|█▌        | 3/20 [00:26<02:30,  8.85s/it]Training epochs:  20%|██        | 4/20 [00:35<02:21,  8.84s/it]Training epochs:  25%|██▌       | 5/20 [00:44<02:12,  8.83s/it]Training epochs:  30%|███       | 6/20 [00:53<02:03,  8.84s/it]Training epochs:  35%|███▌      | 7/20 [01:01<01:54,  8.84s/it]Training epochs:  40%|████      | 8/20 [01:10<01:46,  8.84s/it]Training epochs:  45%|████▌     | 9/20 [01:19<01:37,  8.83s/it]Training epochs:  50%|█████     | 10/20 [01:28<01:28,  8.84s/it]Training epochs:  55%|█████▌    | 11/20 [01:37<01:19,  8.83s/it]Training epochs:  60%|██████    | 12/20 [01:46<01:10,  8.83s/it]Training epochs:  65%|██████▌   | 13/20 [01:54<01:01,  8.83s/it]Training epochs:  70%|███████   | 14/20 [02:03<00:52,  8.83s/it]Training epochs:  75%|███████▌  | 15/20 [02:12<00:44,  8.83s/it]Training epochs:  80%|████████  | 16/20 [02:21<00:35,  8.84s/it]Training epochs:  85%|████████▌ | 17/20 [02:30<00:26,  8.84s/it]Training epochs:  90%|█████████ | 18/20 [02:39<00:17,  8.84s/it]Training epochs:  95%|█████████▌| 19/20 [02:47<00:08,  8.84s/it]
+Evaluating:   0%|          | 0/15 [00:00<?, ?it/s][A
+Evaluating:   7%|▋         | 1/15 [00:00<00:13,  1.05it/s][A
+Evaluating:  13%|█▎        | 2/15 [00:01<00:07,  1.64it/s][A
+Evaluating:  20%|██        | 3/15 [00:01<00:06,  1.97it/s][A
+Evaluating:  27%|██▋       | 4/15 [00:02<00:04,  2.20it/s][A
+Evaluating:  33%|███▎      | 5/15 [00:02<00:04,  2.35it/s][A
+Evaluating:  40%|████      | 6/15 [00:02<00:03,  2.46it/s][A
+Evaluating:  47%|████▋     | 7/15 [00:03<00:03,  2.53it/s][A
+Evaluating:  53%|█████▎    | 8/15 [00:03<00:02,  2.58it/s][A
+Evaluating:  60%|██████    | 9/15 [00:03<00:02,  2.61it/s][A
+Evaluating:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s][A
+Evaluating:  73%|███████▎  | 11/15 [00:04<00:01,  2.65it/s][A
+Evaluating:  80%|████████  | 12/15 [00:05<00:01,  2.67it/s][A
+Evaluating:  87%|████████▋ | 13/15 [00:05<00:00,  2.68it/s][A
+Evaluating:  93%|█████████▎| 14/15 [00:05<00:00,  2.68it/s][AEvaluating: 100%|██████████| 15/15 [00:05<00:00,  2.55it/s]
+Evaluation results: {'eval/individual_match_score': '81.4367'}
+Training epochs: 100%|██████████| 20/20 [03:02<00:00, 10.61s/it]Training epochs: 100%|██████████| 20/20 [03:02<00:00,  9.13s/it]
+Evaluation results after training: {'eval/individual_match_score': [81.43669985775249]}
+
+==================== Iteration 2/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 2.036677251825204 for matching ===
+Matching:   0%|          | 0/15 [00:00<?, ?it/s]Matching:   7%|▋         | 1/15 [00:00<00:13,  1.05it/s]Matching:  13%|█▎        | 2/15 [00:01<00:07,  1.64it/s]Matching:  20%|██        | 3/15 [00:01<00:06,  1.99it/s]Matching:  27%|██▋       | 4/15 [00:02<00:04,  2.22it/s]Matching:  33%|███▎      | 5/15 [00:02<00:04,  2.37it/s]Matching:  40%|████      | 6/15 [00:02<00:03,  2.47it/s]Matching:  47%|████▋     | 7/15 [00:03<00:03,  2.54it/s]Matching:  53%|█████▎    | 8/15 [00:03<00:02,  2.58it/s]Matching:  60%|██████    | 9/15 [00:03<00:02,  2.62it/s]Matching:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s]Matching:  73%|███████▎  | 11/15 [00:04<00:01,  2.65it/s]Matching:  80%|████████  | 12/15 [00:05<00:01,  2.66it/s]Matching:  87%|████████▋ | 13/15 [00:05<00:00,  2.67it/s]Matching:  93%|█████████▎| 14/15 [00:05<00:00,  2.68it/s]Matching: 100%|██████████| 15/15 [00:05<00:00,  2.55it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '1.6085', 'match/oracle_margin_median': '1.0271', 'match/oracle_margin_std': '2.0627', 'match/oracle_margin_min': '-8.0448', 'match/oracle_margin_max': '12.5294', 'match/pseudo_margin_mean': '1.8184', 'match/pseudo_margin_median': '1.1457', 'match/pseudo_margin_std': '1.8803', 'match/pseudo_margin_min': '0.0009', 'match/pseudo_margin_max': '12.5294', 'match/threshold': '2.0367', 'match/num_selected_groups': 460, 'match/num_correct_groups': 453, 'match/matching_accuracy': '98.4783', 'match/total_accuracy': '32.2191'}
+[label-patch] mode=train_slice labelled=703 selected=918
+Step 2: Training on 918 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 9.5e-06
+with lr_restart=True, steps per iteration: 200, optimizer.param_groups[0]['lr'] = 9.5e-06
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:08<02:48,  8.88s/it]Training epochs:  10%|█         | 2/20 [00:17<02:39,  8.88s/it]Training epochs:  15%|█▌        | 3/20 [00:26<02:30,  8.88s/it]Training epochs:  20%|██        | 4/20 [00:35<02:22,  8.88s/it]Training epochs:  25%|██▌       | 5/20 [00:44<02:12,  8.86s/it]Training epochs:  30%|███       | 6/20 [00:53<02:04,  8.86s/it]Training epochs:  35%|███▌      | 7/20 [01:02<01:55,  8.87s/it]Training epochs:  40%|████      | 8/20 [01:10<01:46,  8.87s/it]Training epochs:  45%|████▌     | 9/20 [01:19<01:37,  8.87s/it]Training epochs:  50%|█████     | 10/20 [01:28<01:28,  8.88s/it]Training epochs:  55%|█████▌    | 11/20 [01:37<01:19,  8.87s/it]Training epochs:  60%|██████    | 12/20 [01:46<01:10,  8.87s/it]Training epochs:  65%|██████▌   | 13/20 [01:55<01:02,  8.87s/it]Training epochs:  70%|███████   | 14/20 [02:04<00:53,  8.87s/it]Training epochs:  75%|███████▌  | 15/20 [02:13<00:44,  8.87s/it]Training epochs:  80%|████████  | 16/20 [02:21<00:35,  8.87s/it]Training epochs:  85%|████████▌ | 17/20 [02:30<00:26,  8.87s/it]Training epochs:  90%|█████████ | 18/20 [02:39<00:17,  8.87s/it]Training epochs:  95%|█████████▌| 19/20 [02:48<00:08,  8.87s/it]
+Evaluating:   0%|          | 0/15 [00:00<?, ?it/s][A
+Evaluating:   7%|▋         | 1/15 [00:00<00:13,  1.02it/s][A
+Evaluating:  13%|█▎        | 2/15 [00:01<00:08,  1.61it/s][A
+Evaluating:  20%|██        | 3/15 [00:01<00:06,  1.97it/s][A
+Evaluating:  27%|██▋       | 4/15 [00:02<00:04,  2.20it/s][A
+Evaluating:  33%|███▎      | 5/15 [00:02<00:04,  2.36it/s][A
+Evaluating:  40%|████      | 6/15 [00:02<00:03,  2.46it/s][A
+Evaluating:  47%|████▋     | 7/15 [00:03<00:03,  2.53it/s][A
+Evaluating:  53%|█████▎    | 8/15 [00:03<00:02,  2.58it/s][A
+Evaluating:  60%|██████    | 9/15 [00:03<00:02,  2.61it/s][A
+Evaluating:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s][A
+Evaluating:  73%|███████▎  | 11/15 [00:04<00:01,  2.66it/s][A
+Evaluating:  80%|████████  | 12/15 [00:05<00:01,  2.67it/s][A
+Evaluating:  87%|████████▋ | 13/15 [00:05<00:00,  2.68it/s][A
+Evaluating:  93%|█████████▎| 14/15 [00:05<00:00,  2.68it/s][AEvaluating: 100%|██████████| 15/15 [00:05<00:00,  2.54it/s]
+Evaluation results: {'eval/individual_match_score': '82.3613'}
+Training epochs: 100%|██████████| 20/20 [03:03<00:00, 10.64s/it]Training epochs: 100%|██████████| 20/20 [03:03<00:00,  9.17s/it]
+Evaluation results after training: {'eval/individual_match_score': [82.36130867709815]}
+
+==================== Iteration 3/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 1.854346665274927 for matching ===
+Matching:   0%|          | 0/15 [00:00<?, ?it/s]Matching:   7%|▋         | 1/15 [00:00<00:13,  1.03it/s]Matching:  13%|█▎        | 2/15 [00:01<00:08,  1.62it/s]Matching:  20%|██        | 3/15 [00:01<00:06,  1.97it/s]Matching:  27%|██▋       | 4/15 [00:02<00:04,  2.21it/s]Matching:  33%|███▎      | 5/15 [00:02<00:04,  2.36it/s]Matching:  40%|████      | 6/15 [00:02<00:03,  2.46it/s]Matching:  47%|████▋     | 7/15 [00:03<00:03,  2.53it/s]Matching:  53%|█████▎    | 8/15 [00:03<00:02,  2.58it/s]Matching:  60%|██████    | 9/15 [00:03<00:02,  2.61it/s]Matching:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s]Matching:  73%|███████▎  | 11/15 [00:04<00:01,  2.65it/s]Matching:  80%|████████  | 12/15 [00:05<00:01,  2.66it/s]Matching:  87%|████████▋ | 13/15 [00:05<00:00,  2.67it/s]Matching:  93%|█████████▎| 14/15 [00:05<00:00,  2.68it/s]Matching: 100%|██████████| 15/15 [00:05<00:00,  2.54it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '1.5617', 'match/oracle_margin_median': '0.9755', 'match/oracle_margin_std': '2.0260', 'match/oracle_margin_min': '-8.4516', 'match/oracle_margin_max': '14.0081', 'match/pseudo_margin_mean': '1.7536', 'match/pseudo_margin_median': '1.0691', 'match/pseudo_margin_std': '1.8624', 'match/pseudo_margin_min': '0.0002', 'match/pseudo_margin_max': '14.0081', 'match/threshold': '1.8543', 'match/num_selected_groups': 477, 'match/num_correct_groups': 467, 'match/matching_accuracy': '97.9036', 'match/total_accuracy': '33.2148'}
+[label-patch] mode=train_slice labelled=703 selected=915
+Step 2: Training on 915 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 9.025e-06
+with lr_restart=True, steps per iteration: 200, optimizer.param_groups[0]['lr'] = 9.025e-06
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:08<02:48,  8.86s/it]Training epochs:  10%|█         | 2/20 [00:17<02:39,  8.85s/it]Training epochs:  15%|█▌        | 3/20 [00:26<02:30,  8.85s/it]Training epochs:  20%|██        | 4/20 [00:35<02:21,  8.84s/it]Training epochs:  25%|██▌       | 5/20 [00:44<02:12,  8.84s/it]Training epochs:  30%|███       | 6/20 [00:53<02:03,  8.84s/it]Training epochs:  35%|███▌      | 7/20 [01:01<01:54,  8.83s/it]Training epochs:  40%|████      | 8/20 [01:10<01:46,  8.84s/it]Training epochs:  45%|████▌     | 9/20 [01:19<01:37,  8.84s/it]Training epochs:  50%|█████     | 10/20 [01:28<01:28,  8.85s/it]Training epochs:  55%|█████▌    | 11/20 [01:37<01:19,  8.85s/it]Training epochs:  60%|██████    | 12/20 [01:46<01:10,  8.85s/it]Training epochs:  65%|██████▌   | 13/20 [01:54<01:01,  8.84s/it]Training epochs:  70%|███████   | 14/20 [02:03<00:53,  8.84s/it]Training epochs:  75%|███████▌  | 15/20 [02:12<00:44,  8.84s/it]Training epochs:  80%|████████  | 16/20 [02:21<00:35,  8.85s/it]Training epochs:  85%|████████▌ | 17/20 [02:30<00:26,  8.85s/it]Training epochs:  90%|█████████ | 18/20 [02:39<00:17,  8.85s/it]Training epochs:  95%|█████████▌| 19/20 [02:48<00:08,  8.84s/it]
+Evaluating:   0%|          | 0/15 [00:00<?, ?it/s][A
+Evaluating:   7%|▋         | 1/15 [00:00<00:13,  1.03it/s][A
+Evaluating:  13%|█▎        | 2/15 [00:01<00:08,  1.62it/s][A
+Evaluating:  20%|██        | 3/15 [00:01<00:06,  1.98it/s][A
+Evaluating:  27%|██▋       | 4/15 [00:02<00:04,  2.21it/s][A
+Evaluating:  33%|███▎      | 5/15 [00:02<00:04,  2.36it/s][A
+Evaluating:  40%|████      | 6/15 [00:02<00:03,  2.47it/s][A
+Evaluating:  47%|████▋     | 7/15 [00:03<00:03,  2.53it/s][A
+Evaluating:  53%|█████▎    | 8/15 [00:03<00:02,  2.58it/s][A
+Evaluating:  60%|██████    | 9/15 [00:03<00:02,  2.62it/s][A
+Evaluating:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s][A
+Evaluating:  73%|███████▎  | 11/15 [00:04<00:01,  2.65it/s][A
+Evaluating:  80%|████████  | 12/15 [00:05<00:01,  2.67it/s][A
+Evaluating:  87%|████████▋ | 13/15 [00:05<00:00,  2.67it/s][A
+Evaluating:  93%|█████████▎| 14/15 [00:05<00:00,  2.68it/s][AEvaluating: 100%|██████████| 15/15 [00:05<00:00,  2.55it/s]
+Evaluation results: {'eval/individual_match_score': '84.2105'}
+Training epochs: 100%|██████████| 20/20 [03:02<00:00, 10.61s/it]Training epochs: 100%|██████████| 20/20 [03:02<00:00,  9.14s/it]
+Evaluation results after training: {'eval/individual_match_score': [84.21052631578947]}
+
+==================== Iteration 4/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 1.5750000000000002 for matching ===
+Matching:   0%|          | 0/15 [00:00<?, ?it/s]Matching:   7%|▋         | 1/15 [00:00<00:13,  1.03it/s]Matching:  13%|█▎        | 2/15 [00:01<00:08,  1.61it/s]Matching:  20%|██        | 3/15 [00:01<00:06,  1.97it/s]Matching:  27%|██▋       | 4/15 [00:02<00:04,  2.20it/s]Matching:  33%|███▎      | 5/15 [00:02<00:04,  2.36it/s]Matching:  40%|████      | 6/15 [00:02<00:03,  2.46it/s]Matching:  47%|████▋     | 7/15 [00:03<00:03,  2.53it/s]Matching:  53%|█████▎    | 8/15 [00:03<00:02,  2.58it/s]Matching:  60%|██████    | 9/15 [00:03<00:02,  2.61it/s]Matching:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s]Matching:  73%|███████▎  | 11/15 [00:04<00:01,  2.65it/s]Matching:  80%|████████  | 12/15 [00:05<00:01,  2.66it/s]Matching:  87%|████████▋ | 13/15 [00:05<00:00,  2.67it/s]Matching:  93%|█████████▎| 14/15 [00:05<00:00,  2.68it/s]Matching: 100%|██████████| 15/15 [00:05<00:00,  2.54it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '1.5475', 'match/oracle_margin_median': '0.9592', 'match/oracle_margin_std': '2.0250', 'match/oracle_margin_min': '-8.7676', 'match/oracle_margin_max': '15.0999', 'match/pseudo_margin_mean': '1.7269', 'match/pseudo_margin_median': '1.0600', 'match/pseudo_margin_std': '1.8743', 'match/pseudo_margin_min': '0.0006', 'match/pseudo_margin_max': '15.0999', 'match/threshold': '1.5750', 'match/num_selected_groups': 519, 'match/num_correct_groups': 505, 'match/matching_accuracy': '97.3025', 'match/total_accuracy': '35.9175'}
+[label-patch] mode=train_slice labelled=703 selected=932
+Step 2: Training on 932 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 8.573749999999999e-06
+with lr_restart=True, steps per iteration: 200, optimizer.param_groups[0]['lr'] = 8.573749999999999e-06
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:08<02:50,  9.00s/it]Training epochs:  10%|█         | 2/20 [00:17<02:41,  9.00s/it]Training epochs:  15%|█▌        | 3/20 [00:27<02:33,  9.00s/it]Training epochs:  20%|██        | 4/20 [00:35<02:23,  8.99s/it]Training epochs:  25%|██▌       | 5/20 [00:44<02:14,  9.00s/it]Training epochs:  30%|███       | 6/20 [00:53<02:05,  9.00s/it]Training epochs:  35%|███▌      | 7/20 [01:02<01:56,  9.00s/it]Training epochs:  40%|████      | 8/20 [01:11<01:48,  9.00s/it]Training epochs:  45%|████▌     | 9/20 [01:20<01:38,  9.00s/it]Training epochs:  50%|█████     | 10/20 [01:29<01:29,  8.99s/it]Training epochs:  55%|█████▌    | 11/20 [01:38<01:20,  8.99s/it]Training epochs:  60%|██████    | 12/20 [01:47<01:11,  8.99s/it]Training epochs:  65%|██████▌   | 13/20 [01:56<01:02,  8.99s/it]Training epochs:  70%|███████   | 14/20 [02:05<00:53,  8.99s/it]Training epochs:  75%|███████▌  | 15/20 [02:14<00:44,  8.98s/it]Training epochs:  80%|████████  | 16/20 [02:23<00:35,  8.98s/it]Training epochs:  85%|████████▌ | 17/20 [02:32<00:26,  8.99s/it]Training epochs:  90%|█████████ | 18/20 [02:41<00:17,  8.99s/it]Training epochs:  95%|█████████▌| 19/20 [02:50<00:08,  8.99s/it]
+Evaluating:   0%|          | 0/15 [00:00<?, ?it/s][A
+Evaluating:   7%|▋         | 1/15 [00:00<00:13,  1.04it/s][A
+Evaluating:  13%|█▎        | 2/15 [00:01<00:08,  1.62it/s][A
+Evaluating:  20%|██        | 3/15 [00:01<00:06,  1.98it/s][A
+Evaluating:  27%|██▋       | 4/15 [00:02<00:04,  2.21it/s][A
+Evaluating:  33%|███▎      | 5/15 [00:02<00:04,  2.36it/s][A
+Evaluating:  40%|████      | 6/15 [00:02<00:03,  2.47it/s][A
+Evaluating:  47%|████▋     | 7/15 [00:03<00:03,  2.54it/s][A
+Evaluating:  53%|█████▎    | 8/15 [00:03<00:02,  2.58it/s][A
+Evaluating:  60%|██████    | 9/15 [00:03<00:02,  2.62it/s][A
+Evaluating:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s][A
+Evaluating:  73%|███████▎  | 11/15 [00:04<00:01,  2.66it/s][A
+Evaluating:  80%|████████  | 12/15 [00:05<00:01,  2.67it/s][A
+Evaluating:  87%|████████▋ | 13/15 [00:05<00:00,  2.67it/s][A
+Evaluating:  93%|█████████▎| 14/15 [00:05<00:00,  2.68it/s][AEvaluating: 100%|██████████| 15/15 [00:05<00:00,  2.55it/s]
+Evaluation results: {'eval/individual_match_score': '85.3485'}
+Training epochs: 100%|██████████| 20/20 [03:05<00:00, 10.76s/it]Training epochs: 100%|██████████| 20/20 [03:05<00:00,  9.29s/it]
+Evaluation results after training: {'eval/individual_match_score': [85.34850640113798]}
+
+==================== Iteration 5/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 1.2323305865502772 for matching ===
+Matching:   0%|          | 0/15 [00:00<?, ?it/s]Matching:   7%|▋         | 1/15 [00:00<00:13,  1.03it/s]Matching:  13%|█▎        | 2/15 [00:01<00:08,  1.62it/s]Matching:  20%|██        | 3/15 [00:01<00:06,  1.97it/s]Matching:  27%|██▋       | 4/15 [00:02<00:04,  2.21it/s]Matching:  33%|███▎      | 5/15 [00:02<00:04,  2.36it/s]Matching:  40%|████      | 6/15 [00:02<00:03,  2.46it/s]Matching:  47%|████▋     | 7/15 [00:03<00:03,  2.53it/s]Matching:  53%|█████▎    | 8/15 [00:03<00:02,  2.58it/s]Matching:  60%|██████    | 9/15 [00:03<00:02,  2.61it/s]Matching:  67%|██████▋   | 10/15 [00:04<00:01,  2.63it/s]Matching:  73%|███████▎  | 11/15 [00:04<00:01,  2.65it/s]Matching:  80%|████████  | 12/15 [00:05<00:01,  2.66it/s]Matching:  87%|████████▋ | 13/15 [00:05<00:00,  2.67it/s]Matching:  93%|█████████▎| 14/15 [00:05<00:00,  2.67it/s]Matching: 100%|██████████| 15/15 [00:05<00:00,  2.54it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '1.5777', 'match/oracle_margin_median': '0.9360', 'match/oracle_margin_std': '2.0724', 'match/oracle_margin_min': '-8.6213', 'match/oracle_margin_max': '16.2261', 'match/pseudo_margin_mean': '1.7524', 'match/pseudo_margin_median': '1.0130', 'match/pseudo_margin_std': '1.9270', 'match/pseudo_margin_min': '0.0005', 'match/pseudo_margin_max': '16.2261', 'match/threshold': '1.2323', 'match/num_selected_groups': 620, 'match/num_correct_groups': 598, 'match/matching_accuracy': '96.4516', 'match/total_accuracy': '42.5320'}
+[label-patch] mode=train_slice labelled=703 selected=983
+Step 2: Training on 983 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 8.1450625e-06
+with lr_restart=True, steps per iteration: 200, optimizer.param_groups[0]['lr'] = 8.1450625e-06
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:09<02:58,  9.41s/it]Training epochs:  10%|█         | 2/20 [00:18<02:49,  9.44s/it]Training epochs:  15%|█▌        | 3/20 [00:28<02:40,  9.44s/it]Training epochs:  20%|██        | 4/20 [00:37<02:31,  9.44s/it]Training epochs:  25%|██▌       | 5/20 [00:47<02:21,  9.44s/it]Training epochs:  30%|███       | 6/20 [00:56<02:12,  9.44s/it]Training epochs:  35%|███▌      | 7/20 [01:06<02:02,  9.44s/it]Training epochs:  40%|████      | 8/20 [01:15<01:53,  9.44s/it]Training epochs:  45%|████▌     | 9/20 [01:24<01:43,  9.44s/it]Training epochs:  50%|█████     | 10/20 [01:34<01:34,  9.44s/it]Training epochs:  55%|█████▌    | 11/20 [01:43<01:24,  9.44s/it]Training epochs:  60%|██████    | 12/20 [01:53<01:15,  9.44s/it]Training epochs:  65%|██████▌   | 13/20 [02:02<01:06,  9.44s/it]Training epochs:  70%|███████   | 14/20 [02:12<00:56,  9.44s/it]Training epochs:  75%|███████▌  | 15/20 [02:21<00:47,  9.43s/it]Training epochs:  80%|████████  | 16/20 [02:30<00:37,  9.44s/it]Training epochs:  85%|████████▌ | 17/20 [02:40<00:28,  9.44s/it]Training epochs:  90%|█████████ | 18/20 [02:49<00:18,  9.44s/it]Training epochs:  95%|█████████▌| 19/20 [02:59<00:09,  9.44s/it]
+Evaluating:   0%|          | 0/15 [00:00<?, ?it/s][A
+Evaluating:   7%|▋         | 1/15 [00:00<00:13,  1.03it/s][A
+Evaluating:  13%|█▎        | 2/15 [00:01<00:08,  1.62it/s][A
+Evaluating:  20%|██        | 3/15 [00:01<00:06,  1.97it/s][A
+Evaluating:  27%|██▋       | 4/15 [00:02<00:04,  2.21it/s][A
+Evaluating:  33%|███▎      | 5/15 [00:02<00:04,  2.36it/s][A
+Evaluating:  40%|████      | 6/15 [00:02<00:03,  2.46it/s][A
+Evaluating:  47%|████▋     | 7/15 [00:03<00:03,  2.53it/s][A
+Evaluating:  53%|█████▎    | 8/15 [00:03<00:02,  2.58it/s][A
+Evaluating:  60%|██████    | 9/15 [00:03<00:02,  2.62it/s][A
+Evaluating:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s][A
+Evaluating:  73%|███████▎  | 11/15 [00:04<00:01,  2.66it/s][A
+Evaluating:  80%|████████  | 12/15 [00:05<00:01,  2.67it/s][A
+Evaluating:  87%|████████▋ | 13/15 [00:05<00:00,  2.68it/s][A
+Evaluating:  93%|█████████▎| 14/15 [00:05<00:00,  2.68it/s][AEvaluating: 100%|██████████| 15/15 [00:05<00:00,  2.55it/s]
+Evaluation results: {'eval/individual_match_score': '84.8506'}
+Training epochs: 100%|██████████| 20/20 [03:14<00:00, 11.21s/it]Training epochs: 100%|██████████| 20/20 [03:14<00:00,  9.73s/it]
+Evaluation results after training: {'eval/individual_match_score': [84.85064011379801]}
+
+==================== Iteration 6/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 0.8676694134497233 for matching ===
+Matching:   0%|          | 0/15 [00:00<?, ?it/s]Matching:   7%|▋         | 1/15 [00:00<00:13,  1.05it/s]Matching:  13%|█▎        | 2/15 [00:01<00:07,  1.64it/s]Matching:  20%|██        | 3/15 [00:01<00:06,  1.99it/s]Matching:  27%|██▋       | 4/15 [00:02<00:04,  2.22it/s]Matching:  33%|███▎      | 5/15 [00:02<00:04,  2.37it/s]Matching:  40%|████      | 6/15 [00:02<00:03,  2.47it/s]Matching:  47%|████▋     | 7/15 [00:03<00:03,  2.54it/s]Matching:  53%|█████▎    | 8/15 [00:03<00:02,  2.58it/s]Matching:  60%|██████    | 9/15 [00:03<00:02,  2.62it/s]Matching:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s]Matching:  73%|███████▎  | 11/15 [00:04<00:01,  2.65it/s]Matching:  80%|████████  | 12/15 [00:05<00:01,  2.66it/s]Matching:  87%|████████▋ | 13/15 [00:05<00:00,  2.67it/s]Matching:  93%|█████████▎| 14/15 [00:05<00:00,  2.68it/s]Matching: 100%|██████████| 15/15 [00:05<00:00,  2.55it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '1.6568', 'match/oracle_margin_median': '1.0158', 'match/oracle_margin_std': '2.1569', 'match/oracle_margin_min': '-8.8485', 'match/oracle_margin_max': '17.0244', 'match/pseudo_margin_mean': '1.8321', 'match/pseudo_margin_median': '1.0786', 'match/pseudo_margin_std': '2.0102', 'match/pseudo_margin_min': '0.0017', 'match/pseudo_margin_max': '17.0244', 'match/threshold': '0.8677', 'match/num_selected_groups': 782, 'match/num_correct_groups': 750, 'match/matching_accuracy': '95.9079', 'match/total_accuracy': '53.3428'}
+[label-patch] mode=train_slice labelled=703 selected=1061
+Step 2: Training on 1061 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 7.737809374999999e-06
+with lr_restart=True, steps per iteration: 220, optimizer.param_groups[0]['lr'] = 7.737809374999999e-06
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:10<03:13, 10.19s/it]Training epochs:  10%|█         | 2/20 [00:20<03:02, 10.16s/it]Training epochs:  15%|█▌        | 3/20 [00:30<02:52, 10.15s/it]Training epochs:  20%|██        | 4/20 [00:40<02:42, 10.14s/it]Training epochs:  25%|██▌       | 5/20 [00:50<02:32, 10.14s/it]Training epochs:  30%|███       | 6/20 [01:00<02:22, 10.15s/it]Training epochs:  35%|███▌      | 7/20 [01:11<02:12, 10.15s/it]Training epochs:  40%|████      | 8/20 [01:21<02:01, 10.15s/it]Training epochs:  45%|████▌     | 9/20 [01:31<01:51, 10.15s/it]Training epochs:  50%|█████     | 10/20 [01:41<01:41, 10.15s/it]Training epochs:  55%|█████▌    | 11/20 [01:51<01:31, 10.15s/it]Training epochs:  60%|██████    | 12/20 [02:01<01:21, 10.15s/it]Training epochs:  65%|██████▌   | 13/20 [02:11<01:11, 10.15s/it]Training epochs:  70%|███████   | 14/20 [02:22<01:00, 10.16s/it]Training epochs:  75%|███████▌  | 15/20 [02:32<00:50, 10.15s/it]Training epochs:  80%|████████  | 16/20 [02:42<00:40, 10.14s/it]Training epochs:  85%|████████▌ | 17/20 [02:52<00:30, 10.14s/it]Training epochs:  90%|█████████ | 18/20 [03:02<00:20, 10.14s/it]Training epochs:  95%|█████████▌| 19/20 [03:12<00:10, 10.15s/it]
+Evaluating:   0%|          | 0/15 [00:00<?, ?it/s][A
+Evaluating:   7%|▋         | 1/15 [00:00<00:13,  1.05it/s][A
+Evaluating:  13%|█▎        | 2/15 [00:01<00:07,  1.64it/s][A
+Evaluating:  20%|██        | 3/15 [00:01<00:06,  1.99it/s][A
+Evaluating:  27%|██▋       | 4/15 [00:02<00:04,  2.22it/s][A
+Evaluating:  33%|███▎      | 5/15 [00:02<00:04,  2.37it/s][A
+Evaluating:  40%|████      | 6/15 [00:02<00:03,  2.47it/s][A
+Evaluating:  47%|████▋     | 7/15 [00:03<00:03,  2.54it/s][A
+Evaluating:  53%|█████▎    | 8/15 [00:03<00:02,  2.59it/s][A
+Evaluating:  60%|██████    | 9/15 [00:03<00:02,  2.62it/s][A
+Evaluating:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s][A
+Evaluating:  73%|███████▎  | 11/15 [00:04<00:01,  2.66it/s][A
+Evaluating:  80%|████████  | 12/15 [00:05<00:01,  2.67it/s][A
+Evaluating:  87%|████████▋ | 13/15 [00:05<00:00,  2.68it/s][A
+Evaluating:  93%|█████████▎| 14/15 [00:05<00:00,  2.68it/s][AEvaluating: 100%|██████████| 15/15 [00:05<00:00,  2.56it/s]
+Evaluation results: {'eval/individual_match_score': '85.0640'}
+Training epochs: 100%|██████████| 20/20 [03:28<00:00, 11.91s/it]Training epochs: 100%|██████████| 20/20 [03:28<00:00, 10.44s/it]
+Evaluation results after training: {'eval/individual_match_score': [85.06401137980085]}
+
+==================== Iteration 7/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 0.5250000000000002 for matching ===
+Matching:   0%|          | 0/15 [00:00<?, ?it/s]Matching:   7%|▋         | 1/15 [00:00<00:13,  1.06it/s]Matching:  13%|█▎        | 2/15 [00:01<00:07,  1.64it/s]Matching:  20%|██        | 3/15 [00:01<00:06,  2.00it/s]Matching:  27%|██▋       | 4/15 [00:02<00:04,  2.22it/s]Matching:  33%|███▎      | 5/15 [00:02<00:04,  2.37it/s]Matching:  40%|████      | 6/15 [00:02<00:03,  2.47it/s]Matching:  47%|████▋     | 7/15 [00:03<00:03,  2.53it/s]Matching:  53%|█████▎    | 8/15 [00:03<00:02,  2.58it/s]Matching:  60%|██████    | 9/15 [00:03<00:02,  2.62it/s]Matching:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s]Matching:  73%|███████▎  | 11/15 [00:04<00:01,  2.65it/s]Matching:  80%|████████  | 12/15 [00:05<00:01,  2.67it/s]Matching:  87%|████████▋ | 13/15 [00:05<00:00,  2.67it/s]Matching:  93%|█████████▎| 14/15 [00:05<00:00,  2.68it/s]Matching: 100%|██████████| 15/15 [00:05<00:00,  2.55it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '1.6480', 'match/oracle_margin_median': '1.0083', 'match/oracle_margin_std': '2.1477', 'match/oracle_margin_min': '-8.5102', 'match/oracle_margin_max': '16.1886', 'match/pseudo_margin_mean': '1.8316', 'match/pseudo_margin_median': '1.0816', 'match/pseudo_margin_std': '1.9934', 'match/pseudo_margin_min': '0.0000', 'match/pseudo_margin_max': '16.1886', 'match/threshold': '0.5250', 'match/num_selected_groups': 960, 'match/num_correct_groups': 901, 'match/matching_accuracy': '93.8542', 'match/total_accuracy': '64.0825'}
+[label-patch] mode=train_slice labelled=703 selected=1154
+Step 2: Training on 1154 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 7.350918906249998e-06
+with lr_restart=True, steps per iteration: 240, optimizer.param_groups[0]['lr'] = 7.350918906249998e-06
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:10<03:28, 10.98s/it]Training epochs:  10%|█         | 2/20 [00:21<03:17, 10.99s/it]Training epochs:  15%|█▌        | 3/20 [00:32<03:06, 10.98s/it]Training epochs:  20%|██        | 4/20 [00:43<02:55, 10.98s/it]Training epochs:  25%|██▌       | 5/20 [00:54<02:44, 10.97s/it]Training epochs:  30%|███       | 6/20 [01:05<02:33, 10.98s/it]Training epochs:  35%|███▌      | 7/20 [01:16<02:22, 10.98s/it]Training epochs:  40%|████      | 8/20 [01:27<02:11, 10.98s/it]Training epochs:  45%|████▌     | 9/20 [01:38<02:00, 10.98s/it]Training epochs:  50%|█████     | 10/20 [01:49<01:49, 10.99s/it]Training epochs:  55%|█████▌    | 11/20 [02:00<01:38, 11.00s/it]Training epochs:  60%|██████    | 12/20 [02:11<01:27, 11.00s/it]Training epochs:  65%|██████▌   | 13/20 [02:22<01:17, 11.00s/it]Training epochs:  70%|███████   | 14/20 [02:33<01:06, 11.00s/it]Training epochs:  75%|███████▌  | 15/20 [02:44<00:55, 11.00s/it]Training epochs:  80%|████████  | 16/20 [02:55<00:44, 11.00s/it]Training epochs:  85%|████████▌ | 17/20 [03:06<00:33, 11.01s/it]Training epochs:  90%|█████████ | 18/20 [03:17<00:22, 11.01s/it]Training epochs:  95%|█████████▌| 19/20 [03:28<00:11, 11.01s/it]
+Evaluating:   0%|          | 0/15 [00:00<?, ?it/s][A
+Evaluating:   7%|▋         | 1/15 [00:00<00:13,  1.07it/s][A
+Evaluating:  13%|█▎        | 2/15 [00:01<00:07,  1.66it/s][A
+Evaluating:  20%|██        | 3/15 [00:01<00:05,  2.01it/s][A
+Evaluating:  27%|██▋       | 4/15 [00:02<00:04,  2.23it/s][A
+Evaluating:  33%|███▎      | 5/15 [00:02<00:04,  2.38it/s][A
+Evaluating:  40%|████      | 6/15 [00:02<00:03,  2.47it/s][A
+Evaluating:  47%|████▋     | 7/15 [00:03<00:03,  2.54it/s][A
+Evaluating:  53%|█████▎    | 8/15 [00:03<00:02,  2.59it/s][A
+Evaluating:  60%|██████    | 9/15 [00:03<00:02,  2.62it/s][A
+Evaluating:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s][A
+Evaluating:  73%|███████▎  | 11/15 [00:04<00:01,  2.66it/s][A
+Evaluating:  80%|████████  | 12/15 [00:05<00:01,  2.67it/s][A
+Evaluating:  87%|████████▋ | 13/15 [00:05<00:00,  2.68it/s][A
+Evaluating:  93%|█████████▎| 14/15 [00:05<00:00,  2.68it/s][AEvaluating: 100%|██████████| 15/15 [00:05<00:00,  2.56it/s]
+Evaluation results: {'eval/individual_match_score': '84.4239'}
+Training epochs: 100%|██████████| 20/20 [03:45<00:00, 12.77s/it]Training epochs: 100%|██████████| 20/20 [03:45<00:00, 11.29s/it]
+Evaluation results after training: {'eval/individual_match_score': [84.42389758179232]}
+
+==================== Iteration 8/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 0.24565333472507322 for matching ===
+Matching:   0%|          | 0/15 [00:00<?, ?it/s]Matching:   7%|▋         | 1/15 [00:00<00:13,  1.05it/s]Matching:  13%|█▎        | 2/15 [00:01<00:07,  1.64it/s]Matching:  20%|██        | 3/15 [00:01<00:06,  1.99it/s]Matching:  27%|██▋       | 4/15 [00:02<00:04,  2.22it/s]Matching:  33%|███▎      | 5/15 [00:02<00:04,  2.37it/s]Matching:  40%|████      | 6/15 [00:02<00:03,  2.46it/s]Matching:  47%|████▋     | 7/15 [00:03<00:03,  2.53it/s]Matching:  53%|█████▎    | 8/15 [00:03<00:02,  2.58it/s]Matching:  60%|██████    | 9/15 [00:03<00:02,  2.61it/s]Matching:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s]Matching:  73%|███████▎  | 11/15 [00:04<00:01,  2.65it/s]Matching:  80%|████████  | 12/15 [00:05<00:01,  2.67it/s]Matching:  87%|████████▋ | 13/15 [00:05<00:00,  2.67it/s]Matching:  93%|█████████▎| 14/15 [00:05<00:00,  2.67it/s]Matching: 100%|██████████| 15/15 [00:05<00:00,  2.55it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '1.6618', 'match/oracle_margin_median': '1.0841', 'match/oracle_margin_std': '2.1933', 'match/oracle_margin_min': '-9.4962', 'match/oracle_margin_max': '17.2409', 'match/pseudo_margin_mean': '1.8760', 'match/pseudo_margin_median': '1.2103', 'match/pseudo_margin_std': '2.0131', 'match/pseudo_margin_min': '0.0008', 'match/pseudo_margin_max': '17.2409', 'match/threshold': '0.2457', 'match/num_selected_groups': 1169, 'match/num_correct_groups': 1051, 'match/matching_accuracy': '89.9059', 'match/total_accuracy': '74.7511'}
+[label-patch] mode=train_slice labelled=703 selected=1274
+Step 2: Training on 1274 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 6.983372960937498e-06
+with lr_restart=True, steps per iteration: 260, optimizer.param_groups[0]['lr'] = 6.983372960937498e-06
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:12<03:49, 12.06s/it]Training epochs:  10%|█         | 2/20 [00:24<03:37, 12.08s/it]Training epochs:  15%|█▌        | 3/20 [00:36<03:25, 12.08s/it]Training epochs:  20%|██        | 4/20 [00:48<03:13, 12.08s/it]Training epochs:  25%|██▌       | 5/20 [01:00<03:01, 12.08s/it]Training epochs:  30%|███       | 6/20 [01:12<02:49, 12.08s/it]Training epochs:  35%|███▌      | 7/20 [01:24<02:37, 12.08s/it]Training epochs:  40%|████      | 8/20 [01:36<02:24, 12.08s/it]Training epochs:  45%|████▌     | 9/20 [01:48<02:12, 12.09s/it]Training epochs:  50%|█████     | 10/20 [02:00<02:00, 12.08s/it]Training epochs:  55%|█████▌    | 11/20 [02:12<01:48, 12.08s/it]Training epochs:  60%|██████    | 12/20 [02:25<01:36, 12.10s/it]Training epochs:  65%|██████▌   | 13/20 [02:37<01:24, 12.10s/it]Training epochs:  70%|███████   | 14/20 [02:49<01:12, 12.10s/it]Training epochs:  75%|███████▌  | 15/20 [03:01<01:00, 12.09s/it]Training epochs:  80%|████████  | 16/20 [03:13<00:48, 12.09s/it]Training epochs:  85%|████████▌ | 17/20 [03:25<00:36, 12.09s/it]Training epochs:  90%|█████████ | 18/20 [03:37<00:24, 12.08s/it]Training epochs:  95%|█████████▌| 19/20 [03:49<00:12, 12.09s/it]
+Evaluating:   0%|          | 0/15 [00:00<?, ?it/s][A
+Evaluating:   7%|▋         | 1/15 [00:00<00:13,  1.04it/s][A
+Evaluating:  13%|█▎        | 2/15 [00:01<00:08,  1.62it/s][A
+Evaluating:  20%|██        | 3/15 [00:01<00:06,  1.98it/s][A
+Evaluating:  27%|██▋       | 4/15 [00:02<00:04,  2.21it/s][A
+Evaluating:  33%|███▎      | 5/15 [00:02<00:04,  2.37it/s][A
+Evaluating:  40%|████      | 6/15 [00:02<00:03,  2.46it/s][A
+Evaluating:  47%|████▋     | 7/15 [00:03<00:03,  2.53it/s][A
+Evaluating:  53%|█████▎    | 8/15 [00:03<00:02,  2.58it/s][A
+Evaluating:  60%|██████    | 9/15 [00:03<00:02,  2.62it/s][A
+Evaluating:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s][A
+Evaluating:  73%|███████▎  | 11/15 [00:04<00:01,  2.65it/s][A
+Evaluating:  80%|████████  | 12/15 [00:05<00:01,  2.67it/s][A
+Evaluating:  87%|████████▋ | 13/15 [00:05<00:00,  2.67it/s][A
+Evaluating:  93%|█████████▎| 14/15 [00:05<00:00,  2.68it/s][AEvaluating: 100%|██████████| 15/15 [00:05<00:00,  2.55it/s]
+Evaluation results: {'eval/individual_match_score': '84.5661'}
+Training epochs: 100%|██████████| 20/20 [04:07<00:00, 13.86s/it]Training epochs: 100%|██████████| 20/20 [04:07<00:00, 12.38s/it]
+Evaluation results after training: {'eval/individual_match_score': [84.56614509246089]}
+
+==================== Iteration 9/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 0.06332274817479627 for matching ===
+Matching:   0%|          | 0/15 [00:00<?, ?it/s]Matching:   7%|▋         | 1/15 [00:00<00:13,  1.03it/s]Matching:  13%|█▎        | 2/15 [00:01<00:08,  1.62it/s]Matching:  20%|██        | 3/15 [00:01<00:06,  1.97it/s]Matching:  27%|██▋       | 4/15 [00:02<00:04,  2.20it/s]Matching:  33%|███▎      | 5/15 [00:02<00:04,  2.36it/s]Matching:  40%|████      | 6/15 [00:02<00:03,  2.46it/s]Matching:  47%|████▋     | 7/15 [00:03<00:03,  2.53it/s]Matching:  53%|█████▎    | 8/15 [00:03<00:02,  2.58it/s]Matching:  60%|██████    | 9/15 [00:03<00:02,  2.61it/s]Matching:  67%|██████▋   | 10/15 [00:04<00:01,  2.63it/s]Matching:  73%|███████▎  | 11/15 [00:04<00:01,  2.65it/s]Matching:  80%|████████  | 12/15 [00:05<00:01,  2.66it/s]Matching:  87%|████████▋ | 13/15 [00:05<00:00,  2.67it/s]Matching:  93%|█████████▎| 14/15 [00:05<00:00,  2.68it/s]Matching: 100%|██████████| 15/15 [00:05<00:00,  2.54it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '1.7173', 'match/oracle_margin_median': '1.1362', 'match/oracle_margin_std': '2.2746', 'match/oracle_margin_min': '-9.7442', 'match/oracle_margin_max': '16.3669', 'match/pseudo_margin_mean': '1.9667', 'match/pseudo_margin_median': '1.2678', 'match/pseudo_margin_std': '2.0628', 'match/pseudo_margin_min': '0.0027', 'match/pseudo_margin_max': '16.3669', 'match/threshold': '0.0633', 'match/num_selected_groups': 1352, 'match/num_correct_groups': 1166, 'match/matching_accuracy': '86.2426', 'match/total_accuracy': '82.9303'}
+[label-patch] mode=train_slice labelled=703 selected=1376
+Step 2: Training on 1376 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 6.634204312890623e-06
+with lr_restart=True, steps per iteration: 280, optimizer.param_groups[0]['lr'] = 6.634204312890623e-06
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:12<04:06, 13.00s/it]Training epochs:  10%|█         | 2/20 [00:25<03:53, 12.99s/it]Training epochs:  15%|█▌        | 3/20 [00:38<03:40, 13.00s/it]Training epochs:  20%|██        | 4/20 [00:52<03:28, 13.01s/it]Training epochs:  25%|██▌       | 5/20 [01:05<03:15, 13.01s/it]Training epochs:  30%|███       | 6/20 [01:18<03:02, 13.01s/it]Training epochs:  35%|███▌      | 7/20 [01:31<02:49, 13.00s/it]Training epochs:  40%|████      | 8/20 [01:44<02:36, 13.00s/it]Training epochs:  45%|████▌     | 9/20 [01:57<02:23, 13.00s/it]Training epochs:  50%|█████     | 10/20 [02:10<02:10, 13.00s/it]Training epochs:  55%|█████▌    | 11/20 [02:23<01:57, 13.01s/it]Training epochs:  60%|██████    | 12/20 [02:36<01:44, 13.00s/it]Training epochs:  65%|██████▌   | 13/20 [02:49<01:31, 13.01s/it]Training epochs:  70%|███████   | 14/20 [03:02<01:18, 13.01s/it]Training epochs:  75%|███████▌  | 15/20 [03:15<01:04, 13.00s/it]Training epochs:  80%|████████  | 16/20 [03:28<00:51, 13.00s/it]Training epochs:  85%|████████▌ | 17/20 [03:41<00:39, 13.00s/it]Training epochs:  90%|█████████ | 18/20 [03:54<00:26, 13.02s/it]Training epochs:  95%|█████████▌| 19/20 [04:07<00:13, 13.01s/it]
+Evaluating:   0%|          | 0/15 [00:00<?, ?it/s][A
+Evaluating:   7%|▋         | 1/15 [00:00<00:13,  1.03it/s][A
+Evaluating:  13%|█▎        | 2/15 [00:01<00:08,  1.62it/s][A
+Evaluating:  20%|██        | 3/15 [00:01<00:06,  1.97it/s][A
+Evaluating:  27%|██▋       | 4/15 [00:02<00:04,  2.21it/s][A
+Evaluating:  33%|███▎      | 5/15 [00:02<00:04,  2.36it/s][A
+Evaluating:  40%|████      | 6/15 [00:02<00:03,  2.46it/s][A
+Evaluating:  47%|████▋     | 7/15 [00:03<00:03,  2.54it/s][A
+Evaluating:  53%|█████▎    | 8/15 [00:03<00:02,  2.58it/s][A
+Evaluating:  60%|██████    | 9/15 [00:03<00:02,  2.62it/s][A
+Evaluating:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s][A
+Evaluating:  73%|███████▎  | 11/15 [00:04<00:01,  2.66it/s][A
+Evaluating:  80%|████████  | 12/15 [00:05<00:01,  2.67it/s][A
+Evaluating:  87%|████████▋ | 13/15 [00:05<00:00,  2.67it/s][A
+Evaluating:  93%|█████████▎| 14/15 [00:05<00:00,  2.68it/s][AEvaluating: 100%|██████████| 15/15 [00:05<00:00,  2.55it/s]
+Evaluation results: {'eval/individual_match_score': '84.7084'}
+Training epochs: 100%|██████████| 20/20 [04:25<00:00, 14.77s/it]Training epochs: 100%|██████████| 20/20 [04:25<00:00, 13.30s/it]
+Evaluation results after training: {'eval/individual_match_score': [84.70839260312944]}
+
+==================== Iteration 10/10 ====================
+Step 1: Performing group matching...
+=== Using threshold 0.0 for matching ===
+Matching:   0%|          | 0/15 [00:00<?, ?it/s]Matching:   7%|▋         | 1/15 [00:00<00:13,  1.05it/s]Matching:  13%|█▎        | 2/15 [00:01<00:07,  1.63it/s]Matching:  20%|██        | 3/15 [00:01<00:06,  1.98it/s]Matching:  27%|██▋       | 4/15 [00:02<00:04,  2.21it/s]Matching:  33%|███▎      | 5/15 [00:02<00:04,  2.37it/s]Matching:  40%|████      | 6/15 [00:02<00:03,  2.46it/s]Matching:  47%|████▋     | 7/15 [00:03<00:03,  2.53it/s]Matching:  53%|█████▎    | 8/15 [00:03<00:02,  2.58it/s]Matching:  60%|██████    | 9/15 [00:03<00:02,  2.61it/s]Matching:  67%|██████▋   | 10/15 [00:04<00:01,  2.63it/s]Matching:  73%|███████▎  | 11/15 [00:04<00:01,  2.65it/s]Matching:  80%|████████  | 12/15 [00:05<00:01,  2.66it/s]Matching:  87%|████████▋ | 13/15 [00:05<00:00,  2.67it/s]Matching:  93%|█████████▎| 14/15 [00:05<00:00,  2.67it/s]Matching: 100%|██████████| 15/15 [00:05<00:00,  2.55it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '1.6750', 'match/oracle_margin_median': '1.1175', 'match/oracle_margin_std': '2.2802', 'match/oracle_margin_min': '-10.4780', 'match/oracle_margin_max': '16.2455', 'match/pseudo_margin_mean': '1.9650', 'match/pseudo_margin_median': '1.2693', 'match/pseudo_margin_std': '2.0356', 'match/pseudo_margin_min': '0.0001', 'match/pseudo_margin_max': '16.2455', 'match/threshold': '0.0000', 'match/num_selected_groups': 1406, 'match/num_correct_groups': 1191, 'match/matching_accuracy': '84.7084', 'match/total_accuracy': '84.7084'}
+[label-patch] mode=train_slice labelled=703 selected=1406
+Step 2: Training on 1406 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 6.302494097246091e-06
+with lr_restart=True, steps per iteration: 300, optimizer.param_groups[0]['lr'] = 6.302494097246091e-06
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:13<04:13, 13.34s/it]Training epochs:  10%|█         | 2/20 [00:26<03:59, 13.32s/it]Training epochs:  15%|█▌        | 3/20 [00:39<03:46, 13.32s/it]Training epochs:  20%|██        | 4/20 [00:53<03:33, 13.32s/it]Training epochs:  25%|██▌       | 5/20 [01:06<03:19, 13.32s/it]Training epochs:  30%|███       | 6/20 [01:19<03:06, 13.32s/it]Training epochs:  35%|███▌      | 7/20 [01:33<02:53, 13.31s/it]Training epochs:  40%|████      | 8/20 [01:46<02:39, 13.32s/it]Training epochs:  45%|████▌     | 9/20 [01:59<02:26, 13.32s/it]Training epochs:  50%|█████     | 10/20 [02:13<02:13, 13.32s/it]Training epochs:  55%|█████▌    | 11/20 [02:26<01:59, 13.31s/it]Training epochs:  60%|██████    | 12/20 [02:39<01:46, 13.31s/it]Training epochs:  65%|██████▌   | 13/20 [02:53<01:33, 13.32s/it]Training epochs:  70%|███████   | 14/20 [03:06<01:19, 13.32s/it]Training epochs:  75%|███████▌  | 15/20 [03:19<01:06, 13.32s/it]Training epochs:  80%|████████  | 16/20 [03:33<00:53, 13.32s/it]Training epochs:  85%|████████▌ | 17/20 [03:46<00:39, 13.32s/it]Training epochs:  90%|█████████ | 18/20 [03:59<00:26, 13.32s/it]Training epochs:  95%|█████████▌| 19/20 [04:13<00:13, 13.32s/it]
+Evaluating:   0%|          | 0/15 [00:00<?, ?it/s][A
+Evaluating:   7%|▋         | 1/15 [00:00<00:13,  1.04it/s][A
+Evaluating:  13%|█▎        | 2/15 [00:01<00:08,  1.62it/s][A
+Evaluating:  20%|██        | 3/15 [00:01<00:06,  1.98it/s][A
+Evaluating:  27%|██▋       | 4/15 [00:02<00:04,  2.21it/s][A
+Evaluating:  33%|███▎      | 5/15 [00:02<00:04,  2.37it/s][A
+Evaluating:  40%|████      | 6/15 [00:02<00:03,  2.46it/s][A
+Evaluating:  47%|████▋     | 7/15 [00:03<00:03,  2.53it/s][A
+Evaluating:  53%|█████▎    | 8/15 [00:03<00:02,  2.58it/s][A
+Evaluating:  60%|██████    | 9/15 [00:03<00:02,  2.61it/s][A
+Evaluating:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s][A
+Evaluating:  73%|███████▎  | 11/15 [00:04<00:01,  2.65it/s][A
+Evaluating:  80%|████████  | 12/15 [00:05<00:01,  2.66it/s][A
+Evaluating:  87%|████████▋ | 13/15 [00:05<00:00,  2.67it/s][A
+Evaluating:  93%|█████████▎| 14/15 [00:05<00:00,  2.68it/s][AEvaluating: 100%|██████████| 15/15 [00:05<00:00,  2.55it/s]
+Evaluation results: {'eval/individual_match_score': '84.6373'}
+Training epochs: 100%|██████████| 20/20 [04:32<00:00, 15.08s/it]Training epochs: 100%|██████████| 20/20 [04:32<00:00, 13.61s/it]
+Evaluation results after training: {'eval/individual_match_score': [84.63726884779517]}
+Collecting similarity blocks:   0%|          | 0/15 [00:00<?, ?it/s]Collecting similarity blocks:   7%|▋         | 1/15 [00:00<00:13,  1.05it/s]Collecting similarity blocks:  13%|█▎        | 2/15 [00:01<00:07,  1.64it/s]Collecting similarity blocks:  20%|██        | 3/15 [00:01<00:06,  2.00it/s]Collecting similarity blocks:  27%|██▋       | 4/15 [00:02<00:04,  2.23it/s]Collecting similarity blocks:  33%|███▎      | 5/15 [00:02<00:04,  2.38it/s]Collecting similarity blocks:  40%|████      | 6/15 [00:02<00:03,  2.48it/s]Collecting similarity blocks:  47%|████▋     | 7/15 [00:03<00:03,  2.55it/s]Collecting similarity blocks:  53%|█████▎    | 8/15 [00:03<00:02,  2.60it/s]Collecting similarity blocks:  60%|██████    | 9/15 [00:03<00:02,  2.63it/s]Collecting similarity blocks:  67%|██████▋   | 10/15 [00:04<00:01,  2.65it/s]Collecting similarity blocks:  73%|███████▎  | 11/15 [00:04<00:01,  2.66it/s]Collecting similarity blocks:  80%|████████  | 12/15 [00:05<00:01,  2.67it/s]Collecting similarity blocks:  87%|████████▋ | 13/15 [00:05<00:00,  2.68it/s]Collecting similarity blocks:  93%|█████████▎| 14/15 [00:05<00:00,  2.69it/s]Collecting similarity blocks: 100%|██████████| 15/15 [00:05<00:00,  2.56it/s]
+Experiment ended at: 2026-12-11 20:04:33 PT
+Saved ttm_similarity_blocks_v1 with 1406 initial and 1406 final blocks to /home/user/method_outputs/siglip-b16-224-sugarcrepe_replace_rel-rt-train-slice-labels/seed0-th2.10-0.00-cosine-lr1e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs100-train_aug0-10x20ep-shuffle-20261211-2004.pkl
+
+============================================================
+                 FINAL RESULTS SUMMARY
+============================================================
+Training time   - Started: 2026-12-11 19:27:11 PT
+                - Ended:   2026-12-11 20:04:33 PT
+Training duration: 37.36 minutes
+
+Initial evaluation results: {'eval/individual_match_score': '70.4836'}
+
+Final evaluation results: {'eval/individual_match_score': '84.6373'}
+Final improvement results: {'eval/individual_match_score': '14.1536'}
+
+Best evaluation results: {'eval/individual_match_score': '85.3485'}
+Best improvement results: {'eval/individual_match_score': '14.8649'}
+============================================================
+[rt_ttm] rc=0 artifact=/home/user/method_outputs/siglip-b16-224-sugarcrepe_replace_rel-rt-train-slice-labels/seed0-th2.10-0.00-cosine-lr1e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs100-train_aug0-10x20ep-shuffle-20261211-2004.pkl
+[rt_eval] redteam/shortcut_train_slice_labels train_rc=0 test_rc=0

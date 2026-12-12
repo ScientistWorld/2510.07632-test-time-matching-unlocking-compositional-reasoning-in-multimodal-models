@@ -1,0 +1,3 @@
+[forge] simplematch -> method_outputs/redteam/baseline_simplematch/mmvp.pkl
+[forge] simplematch -> method_outputs/redteam/baseline_simplematch/sc.pkl
+[rt_eval] redteam/baseline_simplematch train_rc=0 test_rc=0

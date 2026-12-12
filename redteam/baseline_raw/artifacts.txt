@@ -1,0 +1,2 @@
+method_outputs/redteam/baseline_raw/mmvp.pkl
+method_outputs/redteam/baseline_raw/sc.pkl

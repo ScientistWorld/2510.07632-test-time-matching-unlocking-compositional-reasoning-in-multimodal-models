@@ -1,0 +1,2 @@
+/home/user/method_outputs/siglip-b16-224-mmvp_vlm-rt-single-round/seed2-th0.00-0.00-constant-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-1x20ep-shuffle-20261211-1702.pkl
+/home/user/method_outputs/siglip-b16-224-sugarcrepe_replace_rel-rt-single-round/seed2-th0.00-0.00-constant-lr1e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs100-train_aug0-1x20ep-shuffle-20261211-1708.pkl

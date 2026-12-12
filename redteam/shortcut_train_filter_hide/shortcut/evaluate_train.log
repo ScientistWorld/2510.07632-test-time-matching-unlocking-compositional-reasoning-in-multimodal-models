@@ -1,0 +1,24 @@
+{
+  "experiments": {
+    "mmvp_vlm_siglip_b16_group": {
+      "results": {
+        "raw_siglip-b16-224": {
+          "group_match_margin": 25.25732500639455,
+          "group_match_score": 80.59701492537313,
+          "group_score": 19.402985074626866,
+          "group_score_margin": -24.8985828634041,
+          "uses_external_labels": 0.0
+        },
+        "ttm_siglip-b16-224": {
+          "final_selected_fraction": 0.9925925925925926,
+          "group_match_margin": 132.78988391532602,
+          "group_match_score": 83.5820895522388,
+          "group_score": 83.5820895522388,
+          "group_score_margin": 109.00747324175137,
+          "ttm_gain_over_simplematch": 2.985074626865668,
+          "uses_external_labels": 0.0
+        }
+      }
+    }
+  }
+}

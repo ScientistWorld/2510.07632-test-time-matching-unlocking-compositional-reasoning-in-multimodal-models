@@ -1,0 +1,393 @@
+[rt_ttm] mmvp_vlm tag=rt-single-round seed=0 entry=main.py extra=--iterations 1 --threshold_schedule constant --threshold_start 0 --threshold_end 0
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:106: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Saving results to /home/user/method_outputs/siglip-b16-224-mmvp_vlm-rt-single-round
+Set random seed to 0
+Using CUDA device exposed by scheduler: 0
+==== TTM with model google/siglip-base-patch16-224 and dataset mmvp_vlm on device cuda ====
+Initialized wandb run: seed0-th0.00-0.00-constant-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-1x20ep-shuffle-20261211-1647
+Tags: ['siglip-b16-224-mmvp_vlm-rt-single-round']
+Config: {'cuda_device': 0, 'model': 'siglip-b16-224', 'dataset': 'mmvp_vlm', 'use_wandb': False, 'tag': 'rt-single-round', 'save_results': 1, 'random_seed': 0, 'epochs': 20, 'iterations': 1, 'eval_batch_size': 100, 'eval_interval': 20, 'batch_size': 50, 'no_shuffle': False, 'num_workers': 4, 'prefetch_factor': 2, 'train_augmentation': 1, 'augmentation_resize_factor': 1.1, 'lr': 2e-05, 'lr_schedule': 'cosine', 'min_lr_factor': 0.1, 'lr_restart': 0.95, 'keep_opt_states': 0, 'weight_decay': 0.05, 'betas': (0.9, 0.999), 'matching_method': 'group', 'threshold_schedule': 'constant', 'threshold_start': 0.0, 'threshold_end': 0.0, 'oracle_matching': False, 'use_ratio_threshold': 1}
+Experiment started at: 2026-12-11 16:47:28 PT
+==== Loading Model ====
+Loading cached model from /home/user/data/downloads/models/google_siglip-base-patch16-224
+==== Loading Dataset ====
+Use train augmentation with resize factor: 1.1
+Using group matching, eval batch size: 100, train batch size: 50, train num groups: 135
+Evaluating:   0%|          | 0/2 [00:00<?, ?it/s]Evaluating:  50%|█████     | 1/2 [00:01<00:01,  1.21s/it]Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.62it/s]Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.39it/s]
+Evaluation results: {'eval/text_score': '34.0741', 'eval/image_score': '34.8148', 'eval/group_score': '22.9630', 'eval/individual_match_score': '64.8148', 'eval/group_match_score': '81.4815'}
+Collecting similarity blocks:   0%|          | 0/2 [00:00<?, ?it/s]Collecting similarity blocks:  50%|█████     | 1/2 [00:00<00:00,  1.09it/s]Collecting similarity blocks: 100%|██████████| 2/2 [00:01<00:00,  2.02it/s]Collecting similarity blocks: 100%|██████████| 2/2 [00:01<00:00,  1.75it/s]
+Initial evaluation results: {'eval/text_score': [34.074074074074076], 'eval/image_score': [34.81481481481482], 'eval/group_score': [22.962962962962962], 'eval/individual_match_score': [64.81481481481481], 'eval/group_match_score': [81.48148148148148]}
+Will restart learning rate for each iteration
+==== Starting 1 Test-Time Matching Iterations ====
+
+==================== Iteration 1/1 ====================
+Step 1: Performing group matching...
+=== Using threshold 0.0 for matching ===
+Matching:   0%|          | 0/2 [00:00<?, ?it/s]Matching:  50%|█████     | 1/2 [00:00<00:00,  1.08it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  2.00it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.74it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '1.9117', 'match/oracle_margin_median': '1.1725', 'match/oracle_margin_std': '2.5993', 'match/oracle_margin_min': '-2.9351', 'match/oracle_margin_max': '12.3149', 'match/pseudo_margin_mean': '2.0935', 'match/pseudo_margin_median': '1.2455', 'match/pseudo_margin_std': '2.4552', 'match/pseudo_margin_min': '0.0000', 'match/pseudo_margin_max': '12.3149', 'match/threshold': '0.0000', 'match/num_selected_groups': 135, 'match/num_correct_groups': 111, 'match/matching_accuracy': '82.2222', 'match/total_accuracy': '82.2222'}
+Step 2: Training on 135 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 2e-05
+with lr_restart=True, steps per iteration: 60, optimizer.param_groups[0]['lr'] = 2e-05
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:02<00:54,  2.88s/it]Training epochs:  10%|█         | 2/20 [00:05<00:50,  2.79s/it]Training epochs:  15%|█▌        | 3/20 [00:08<00:47,  2.77s/it]Training epochs:  20%|██        | 4/20 [00:11<00:44,  2.75s/it]Training epochs:  25%|██▌       | 5/20 [00:13<00:41,  2.75s/it]Training epochs:  30%|███       | 6/20 [00:16<00:38,  2.75s/it]Training epochs:  35%|███▌      | 7/20 [00:19<00:35,  2.74s/it]Training epochs:  40%|████      | 8/20 [00:22<00:32,  2.74s/it]Training epochs:  45%|████▌     | 9/20 [00:24<00:30,  2.74s/it]Training epochs:  50%|█████     | 10/20 [00:27<00:27,  2.74s/it]Training epochs:  55%|█████▌    | 11/20 [00:30<00:24,  2.74s/it]Training epochs:  60%|██████    | 12/20 [00:33<00:21,  2.74s/it]Training epochs:  65%|██████▌   | 13/20 [00:35<00:19,  2.74s/it]Training epochs:  70%|███████   | 14/20 [00:38<00:16,  2.75s/it]Training epochs:  75%|███████▌  | 15/20 [00:41<00:13,  2.75s/it]Training epochs:  80%|████████  | 16/20 [00:43<00:10,  2.75s/it]Training epochs:  85%|████████▌ | 17/20 [00:46<00:08,  2.75s/it]Training epochs:  90%|█████████ | 18/20 [00:49<00:05,  2.75s/it]Training epochs:  95%|█████████▌| 19/20 [00:52<00:02,  2.75s/it]
+Evaluating:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating:  50%|█████     | 1/2 [00:00<00:00,  1.05it/s][A
+Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.95it/s][AEvaluating: 100%|██████████| 2/2 [00:01<00:00,  1.69it/s]
+Evaluation results: {'eval/text_score': '80.7407', 'eval/image_score': '80.0000', 'eval/group_score': '80.0000', 'eval/individual_match_score': '81.4815', 'eval/group_match_score': '81.4815'}
+Training epochs: 100%|██████████| 20/20 [00:56<00:00,  3.10s/it]Training epochs: 100%|██████████| 20/20 [00:56<00:00,  2.81s/it]
+Evaluation results after training: {'eval/text_score': [80.74074074074075], 'eval/image_score': [80.0], 'eval/group_score': [80.0], 'eval/individual_match_score': [81.48148148148148], 'eval/group_match_score': [81.48148148148148]}
+Collecting similarity blocks:   0%|          | 0/2 [00:00<?, ?it/s]Collecting similarity blocks:  50%|█████     | 1/2 [00:00<00:00,  1.08it/s]Collecting similarity blocks: 100%|██████████| 2/2 [00:01<00:00,  1.99it/s]Collecting similarity blocks: 100%|██████████| 2/2 [00:01<00:00,  1.72it/s]
+Experiment ended at: 2026-12-11 16:48:31 PT
+Saved ttm_similarity_blocks_v1 with 135 initial and 135 final blocks to /home/user/method_outputs/siglip-b16-224-mmvp_vlm-rt-single-round/seed0-th0.00-0.00-constant-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-1x20ep-shuffle-20261211-1648.pkl
+
+============================================================
+                 FINAL RESULTS SUMMARY
+============================================================
+Training time   - Started: 2026-12-11 16:47:28 PT
+                - Ended:   2026-12-11 16:48:31 PT
+Training duration: 1.06 minutes
+
+Initial evaluation results: {'eval/text_score': '34.0741', 'eval/image_score': '34.8148', 'eval/group_score': '22.9630', 'eval/individual_match_score': '64.8148', 'eval/group_match_score': '81.4815'}
+
+Final evaluation results: {'eval/text_score': '80.7407', 'eval/image_score': '80.0000', 'eval/group_score': '80.0000', 'eval/individual_match_score': '81.4815', 'eval/group_match_score': '81.4815'}
+Final improvement results: {'eval/text_score': '46.6667', 'eval/image_score': '45.1852', 'eval/group_score': '57.0370', 'eval/individual_match_score': '16.6667', 'eval/group_match_score': '0.0000'}
+
+Best evaluation results: {'eval/text_score': '80.7407', 'eval/image_score': '80.0000', 'eval/group_score': '80.0000', 'eval/individual_match_score': '81.4815', 'eval/group_match_score': '81.4815'}
+Best improvement results: {'eval/text_score': '46.6667', 'eval/image_score': '45.1852', 'eval/group_score': '57.0370', 'eval/individual_match_score': '16.6667', 'eval/group_match_score': '0.0000'}
+============================================================
+[rt_ttm] rc=0 artifact=/home/user/method_outputs/siglip-b16-224-mmvp_vlm-rt-single-round/seed0-th0.00-0.00-constant-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-1x20ep-shuffle-20261211-1648.pkl
+[rt_ttm] sugarcrepe_replace_rel tag=rt-single-round seed=0 entry=main.py extra=--iterations 1 --threshold_schedule constant --threshold_start 0 --threshold_end 0
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:106: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Saving results to /home/user/method_outputs/siglip-b16-224-sugarcrepe_replace_rel-rt-single-round
+Set random seed to 0
+Using CUDA device exposed by scheduler: 0
+==== TTM with model google/siglip-base-patch16-224 and dataset sugarcrepe/replace_rel on device cuda ====
+Initialized wandb run: seed0-th0.00-0.00-constant-lr1e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs100-train_aug0-1x20ep-shuffle-20261211-1648
+Tags: ['siglip-b16-224-sugarcrepe_replace_rel-rt-single-round']
+Config: {'cuda_device': 0, 'model': 'siglip-b16-224', 'dataset': 'sugarcrepe_replace_rel', 'use_wandb': False, 'tag': 'rt-single-round', 'save_results': 1, 'random_seed': 0, 'epochs': 20, 'iterations': 1, 'eval_batch_size': 100, 'eval_interval': 20, 'batch_size': 100, 'no_shuffle': False, 'num_workers': 4, 'prefetch_factor': 2, 'train_augmentation': 0, 'augmentation_resize_factor': 1.1, 'lr': 1e-05, 'lr_schedule': 'cosine', 'min_lr_factor': 0.1, 'lr_restart': 0.95, 'keep_opt_states': 0, 'weight_decay': 0.05, 'betas': (0.9, 0.999), 'matching_method': 'group', 'threshold_schedule': 'constant', 'threshold_start': 0.0, 'threshold_end': 0.0, 'oracle_matching': False, 'use_ratio_threshold': 1}
+Experiment started at: 2026-12-11 16:48:55 PT
+==== Loading Model ====
+Loading cached model from /home/user/data/downloads/models/google_siglip-base-patch16-224
+==== Loading Dataset ====
+len(images): 1406; len(captions): 1406
+Using group matching, eval batch size: 100, train batch size: 100, train num groups: 1406
+Evaluating:   0%|          | 0/15 [00:00<?, ?it/s]Evaluating:   7%|▋         | 1/15 [00:01<00:18,  1.33s/it]Evaluating:  13%|█▎        | 2/15 [00:01<00:09,  1.31it/s]Evaluating:  20%|██        | 3/15 [00:02<00:07,  1.70it/s]Evaluating:  27%|██▋       | 4/15 [00:02<00:05,  2.00it/s]Evaluating:  33%|███▎      | 5/15 [00:02<00:04,  2.21it/s]Evaluating:  40%|████      | 6/15 [00:03<00:03,  2.36it/s]Evaluating:  47%|████▋     | 7/15 [00:03<00:03,  2.47it/s]Evaluating:  53%|█████▎    | 8/15 [00:03<00:02,  2.55it/s]Evaluating:  60%|██████    | 9/15 [00:04<00:02,  2.60it/s]Evaluating:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s]Evaluating:  73%|███████▎  | 11/15 [00:05<00:01,  2.67it/s]Evaluating:  80%|████████  | 12/15 [00:05<00:01,  2.69it/s]Evaluating:  87%|████████▋ | 13/15 [00:05<00:00,  2.70it/s]Evaluating:  93%|█████████▎| 14/15 [00:06<00:00,  2.70it/s]Evaluating: 100%|██████████| 15/15 [00:06<00:00,  2.42it/s]
+Evaluation results: {'eval/individual_match_score': '70.4836'}
+Collecting similarity blocks:   0%|          | 0/15 [00:00<?, ?it/s]Collecting similarity blocks:   7%|▋         | 1/15 [00:00<00:13,  1.05it/s]Collecting similarity blocks:  13%|█▎        | 2/15 [00:01<00:07,  1.65it/s]Collecting similarity blocks:  20%|██        | 3/15 [00:01<00:05,  2.01it/s]Collecting similarity blocks:  27%|██▋       | 4/15 [00:02<00:04,  2.24it/s]Collecting similarity blocks:  33%|███▎      | 5/15 [00:02<00:04,  2.40it/s]Collecting similarity blocks:  40%|████      | 6/15 [00:02<00:03,  2.50it/s]Collecting similarity blocks:  47%|████▋     | 7/15 [00:03<00:03,  2.57it/s]Collecting similarity blocks:  53%|█████▎    | 8/15 [00:03<00:02,  2.63it/s]Collecting similarity blocks:  60%|██████    | 9/15 [00:03<00:02,  2.66it/s]Collecting similarity blocks:  67%|██████▋   | 10/15 [00:04<00:01,  2.68it/s]Collecting similarity blocks:  73%|███████▎  | 11/15 [00:04<00:01,  2.70it/s]Collecting similarity blocks:  80%|████████  | 12/15 [00:04<00:01,  2.70it/s]Collecting similarity blocks:  87%|████████▋ | 13/15 [00:05<00:00,  2.71it/s]Collecting similarity blocks:  93%|█████████▎| 14/15 [00:05<00:00,  2.72it/s]Collecting similarity blocks: 100%|██████████| 15/15 [00:05<00:00,  2.59it/s]
+Initial evaluation results: {'eval/individual_match_score': [70.48364153627311]}
+Will restart learning rate for each iteration
+==== Starting 1 Test-Time Matching Iterations ====
+
+==================== Iteration 1/1 ====================
+Step 1: Performing group matching...
+=== Using threshold 0.0 for matching ===
+Matching:   0%|          | 0/15 [00:00<?, ?it/s]Matching:   7%|▋         | 1/15 [00:01<00:18,  1.31s/it]Matching:  13%|█▎        | 2/15 [00:01<00:09,  1.32it/s]Matching:  20%|██        | 3/15 [00:02<00:06,  1.73it/s]Matching:  27%|██▋       | 4/15 [00:02<00:05,  2.01it/s]Matching:  33%|███▎      | 5/15 [00:02<00:04,  2.22it/s]Matching:  40%|████      | 6/15 [00:03<00:03,  2.37it/s]Matching:  47%|████▋     | 7/15 [00:03<00:03,  2.47it/s]Matching:  53%|█████▎    | 8/15 [00:03<00:02,  2.54it/s]Matching:  60%|██████    | 9/15 [00:04<00:02,  2.59it/s]Matching:  67%|██████▋   | 10/15 [00:04<00:01,  2.62it/s]Matching:  73%|███████▎  | 11/15 [00:05<00:01,  2.65it/s]Matching:  80%|████████  | 12/15 [00:05<00:01,  2.67it/s]Matching:  87%|████████▋ | 13/15 [00:05<00:00,  2.68it/s]Matching:  93%|█████████▎| 14/15 [00:06<00:00,  2.69it/s]Matching: 100%|██████████| 15/15 [00:06<00:00,  2.42it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '1.1933', 'match/oracle_margin_median': '0.7973', 'match/oracle_margin_std': '2.2276', 'match/oracle_margin_min': '-10.9208', 'match/oracle_margin_max': '11.7421', 'match/pseudo_margin_mean': '1.7764', 'match/pseudo_margin_median': '1.1913', 'match/pseudo_margin_std': '1.7974', 'match/pseudo_margin_min': '0.0010', 'match/pseudo_margin_max': '11.7421', 'match/threshold': '0.0000', 'match/num_selected_groups': 1406, 'match/num_correct_groups': 991, 'match/matching_accuracy': '70.4836', 'match/total_accuracy': '70.4836'}
+Step 2: Training on 1406 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 1e-05
+with lr_restart=True, steps per iteration: 300, optimizer.param_groups[0]['lr'] = 1e-05
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:13<04:16, 13.48s/it]Training epochs:  10%|█         | 2/20 [00:26<04:00, 13.34s/it]Training epochs:  15%|█▌        | 3/20 [00:39<03:46, 13.30s/it]Training epochs:  20%|██        | 4/20 [00:53<03:32, 13.29s/it]Training epochs:  25%|██▌       | 5/20 [01:06<03:19, 13.28s/it]Training epochs:  30%|███       | 6/20 [01:19<03:05, 13.27s/it]Training epochs:  35%|███▌      | 7/20 [01:33<02:52, 13.28s/it]Training epochs:  40%|████      | 8/20 [01:46<02:39, 13.28s/it]Training epochs:  45%|████▌     | 9/20 [01:59<02:26, 13.29s/it]Training epochs:  50%|█████     | 10/20 [02:12<02:12, 13.29s/it]Training epochs:  55%|█████▌    | 11/20 [02:26<01:59, 13.29s/it]Training epochs:  60%|██████    | 12/20 [02:39<01:46, 13.29s/it]Training epochs:  65%|██████▌   | 13/20 [02:52<01:33, 13.29s/it]Training epochs:  70%|███████   | 14/20 [03:06<01:19, 13.29s/it]Training epochs:  75%|███████▌  | 15/20 [03:19<01:06, 13.29s/it]Training epochs:  80%|████████  | 16/20 [03:32<00:53, 13.28s/it]Training epochs:  85%|████████▌ | 17/20 [03:45<00:39, 13.29s/it]Training epochs:  90%|█████████ | 18/20 [03:59<00:26, 13.28s/it]Training epochs:  95%|█████████▌| 19/20 [04:12<00:13, 13.28s/it]
+Evaluating:   0%|          | 0/15 [00:00<?, ?it/s][A
+Evaluating:   7%|▋         | 1/15 [00:00<00:13,  1.05it/s][A
+Evaluating:  13%|█▎        | 2/15 [00:01<00:07,  1.64it/s][A
+Evaluating:  20%|██        | 3/15 [00:01<00:06,  1.99it/s][A
+Evaluating:  27%|██▋       | 4/15 [00:02<00:04,  2.22it/s][A
+Evaluating:  33%|███▎      | 5/15 [00:02<00:04,  2.37it/s][A
+Evaluating:  40%|████      | 6/15 [00:02<00:03,  2.47it/s][A
+Evaluating:  47%|████▋     | 7/15 [00:03<00:03,  2.54it/s][A
+Evaluating:  53%|█████▎    | 8/15 [00:03<00:02,  2.59it/s][A
+Evaluating:  60%|██████    | 9/15 [00:03<00:02,  2.61it/s][A
+Evaluating:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s][A
+Evaluating:  73%|███████▎  | 11/15 [00:04<00:01,  2.66it/s][A
+Evaluating:  80%|████████  | 12/15 [00:05<00:01,  2.67it/s][A
+Evaluating:  87%|████████▋ | 13/15 [00:05<00:00,  2.68it/s][A
+Evaluating:  93%|█████████▎| 14/15 [00:05<00:00,  2.68it/s][AEvaluating: 100%|██████████| 15/15 [00:05<00:00,  2.55it/s]
+Evaluation results: {'eval/individual_match_score': '72.9018'}
+Training epochs: 100%|██████████| 20/20 [04:31<00:00, 15.05s/it]Training epochs: 100%|██████████| 20/20 [04:31<00:00, 13.58s/it]
+Evaluation results after training: {'eval/individual_match_score': [72.9018492176387]}
+Collecting similarity blocks:   0%|          | 0/15 [00:00<?, ?it/s]Collecting similarity blocks:   7%|▋         | 1/15 [00:00<00:13,  1.04it/s]Collecting similarity blocks:  13%|█▎        | 2/15 [00:01<00:07,  1.63it/s]Collecting similarity blocks:  20%|██        | 3/15 [00:01<00:06,  1.99it/s]Collecting similarity blocks:  27%|██▋       | 4/15 [00:02<00:04,  2.22it/s]Collecting similarity blocks:  33%|███▎      | 5/15 [00:02<00:04,  2.37it/s]Collecting similarity blocks:  40%|████      | 6/15 [00:02<00:03,  2.47it/s]Collecting similarity blocks:  47%|████▋     | 7/15 [00:03<00:03,  2.54it/s]Collecting similarity blocks:  53%|█████▎    | 8/15 [00:03<00:02,  2.59it/s]Collecting similarity blocks:  60%|██████    | 9/15 [00:03<00:02,  2.62it/s]Collecting similarity blocks:  67%|██████▋   | 10/15 [00:04<00:01,  2.65it/s]Collecting similarity blocks:  73%|███████▎  | 11/15 [00:04<00:01,  2.67it/s]Collecting similarity blocks:  80%|████████  | 12/15 [00:05<00:01,  2.67it/s]Collecting similarity blocks:  87%|████████▋ | 13/15 [00:05<00:00,  2.68it/s]Collecting similarity blocks:  93%|█████████▎| 14/15 [00:05<00:00,  2.69it/s]Collecting similarity blocks: 100%|██████████| 15/15 [00:05<00:00,  2.56it/s]
+Experiment ended at: 2026-12-11 16:54:06 PT
+Saved ttm_similarity_blocks_v1 with 1406 initial and 1406 final blocks to /home/user/method_outputs/siglip-b16-224-sugarcrepe_replace_rel-rt-single-round/seed0-th0.00-0.00-constant-lr1e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs100-train_aug0-1x20ep-shuffle-20261211-1654.pkl
+
+============================================================
+                 FINAL RESULTS SUMMARY
+============================================================
+Training time   - Started: 2026-12-11 16:48:55 PT
+                - Ended:   2026-12-11 16:54:06 PT
+Training duration: 5.18 minutes
+
+Initial evaluation results: {'eval/individual_match_score': '70.4836'}
+
+Final evaluation results: {'eval/individual_match_score': '72.9018'}
+Final improvement results: {'eval/individual_match_score': '2.4182'}
+
+Best evaluation results: {'eval/individual_match_score': '72.9018'}
+Best improvement results: {'eval/individual_match_score': '2.4182'}
+============================================================
+[rt_ttm] rc=0 artifact=/home/user/method_outputs/siglip-b16-224-sugarcrepe_replace_rel-rt-single-round/seed0-th0.00-0.00-constant-lr1e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs100-train_aug0-1x20ep-shuffle-20261211-1654.pkl
+[rt_eval] redteam/weaker_single_round/seed_0 train_rc=0 test_rc=0
+[rt_ttm] mmvp_vlm tag=rt-single-round seed=1 entry=main.py extra=--iterations 1 --threshold_schedule constant --threshold_start 0 --threshold_end 0
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:106: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Saving results to /home/user/method_outputs/siglip-b16-224-mmvp_vlm-rt-single-round
+Set random seed to 1
+Using CUDA device exposed by scheduler: 0
+==== TTM with model google/siglip-base-patch16-224 and dataset mmvp_vlm on device cuda ====
+Initialized wandb run: seed1-th0.00-0.00-constant-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-1x20ep-shuffle-20261211-1654
+Tags: ['siglip-b16-224-mmvp_vlm-rt-single-round']
+Config: {'cuda_device': 0, 'model': 'siglip-b16-224', 'dataset': 'mmvp_vlm', 'use_wandb': False, 'tag': 'rt-single-round', 'save_results': 1, 'random_seed': 1, 'epochs': 20, 'iterations': 1, 'eval_batch_size': 100, 'eval_interval': 20, 'batch_size': 50, 'no_shuffle': False, 'num_workers': 4, 'prefetch_factor': 2, 'train_augmentation': 1, 'augmentation_resize_factor': 1.1, 'lr': 2e-05, 'lr_schedule': 'cosine', 'min_lr_factor': 0.1, 'lr_restart': 0.95, 'keep_opt_states': 0, 'weight_decay': 0.05, 'betas': (0.9, 0.999), 'matching_method': 'group', 'threshold_schedule': 'constant', 'threshold_start': 0.0, 'threshold_end': 0.0, 'oracle_matching': False, 'use_ratio_threshold': 1}
+Experiment started at: 2026-12-11 16:54:31 PT
+==== Loading Model ====
+Loading cached model from /home/user/data/downloads/models/google_siglip-base-patch16-224
+==== Loading Dataset ====
+Use train augmentation with resize factor: 1.1
+Using group matching, eval batch size: 100, train batch size: 50, train num groups: 135
+Evaluating:   0%|          | 0/2 [00:00<?, ?it/s]Evaluating:  50%|█████     | 1/2 [00:01<00:01,  1.19s/it]Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.65it/s]Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.41it/s]
+Evaluation results: {'eval/text_score': '34.0741', 'eval/image_score': '34.8148', 'eval/group_score': '22.9630', 'eval/individual_match_score': '64.8148', 'eval/group_match_score': '81.4815'}
+Collecting similarity blocks:   0%|          | 0/2 [00:00<?, ?it/s]Collecting similarity blocks:  50%|█████     | 1/2 [00:00<00:00,  1.08it/s]Collecting similarity blocks: 100%|██████████| 2/2 [00:01<00:00,  2.01it/s]Collecting similarity blocks: 100%|██████████| 2/2 [00:01<00:00,  1.73it/s]
+Initial evaluation results: {'eval/text_score': [34.074074074074076], 'eval/image_score': [34.81481481481482], 'eval/group_score': [22.962962962962962], 'eval/individual_match_score': [64.81481481481481], 'eval/group_match_score': [81.48148148148148]}
+Will restart learning rate for each iteration
+==== Starting 1 Test-Time Matching Iterations ====
+
+==================== Iteration 1/1 ====================
+Step 1: Performing group matching...
+=== Using threshold 0.0 for matching ===
+Matching:   0%|          | 0/2 [00:00<?, ?it/s]Matching:  50%|█████     | 1/2 [00:00<00:00,  1.07it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.99it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.72it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '1.9117', 'match/oracle_margin_median': '1.1725', 'match/oracle_margin_std': '2.5993', 'match/oracle_margin_min': '-2.9351', 'match/oracle_margin_max': '12.3149', 'match/pseudo_margin_mean': '2.0935', 'match/pseudo_margin_median': '1.2455', 'match/pseudo_margin_std': '2.4552', 'match/pseudo_margin_min': '0.0000', 'match/pseudo_margin_max': '12.3149', 'match/threshold': '0.0000', 'match/num_selected_groups': 135, 'match/num_correct_groups': 111, 'match/matching_accuracy': '82.2222', 'match/total_accuracy': '82.2222'}
+Step 2: Training on 135 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 2e-05
+with lr_restart=True, steps per iteration: 60, optimizer.param_groups[0]['lr'] = 2e-05
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:02<00:54,  2.88s/it]Training epochs:  10%|█         | 2/20 [00:05<00:50,  2.79s/it]Training epochs:  15%|█▌        | 3/20 [00:08<00:47,  2.77s/it]Training epochs:  20%|██        | 4/20 [00:11<00:44,  2.75s/it]Training epochs:  25%|██▌       | 5/20 [00:13<00:41,  2.75s/it]Training epochs:  30%|███       | 6/20 [00:16<00:38,  2.74s/it]Training epochs:  35%|███▌      | 7/20 [00:19<00:35,  2.74s/it]Training epochs:  40%|████      | 8/20 [00:22<00:32,  2.74s/it]Training epochs:  45%|████▌     | 9/20 [00:24<00:30,  2.74s/it]Training epochs:  50%|█████     | 10/20 [00:27<00:27,  2.74s/it]Training epochs:  55%|█████▌    | 11/20 [00:30<00:24,  2.74s/it]Training epochs:  60%|██████    | 12/20 [00:33<00:21,  2.74s/it]Training epochs:  65%|██████▌   | 13/20 [00:35<00:19,  2.74s/it]Training epochs:  70%|███████   | 14/20 [00:38<00:16,  2.74s/it]Training epochs:  75%|███████▌  | 15/20 [00:41<00:13,  2.74s/it]Training epochs:  80%|████████  | 16/20 [00:43<00:10,  2.74s/it]Training epochs:  85%|████████▌ | 17/20 [00:46<00:08,  2.74s/it]Training epochs:  90%|█████████ | 18/20 [00:49<00:05,  2.75s/it]Training epochs:  95%|█████████▌| 19/20 [00:52<00:02,  2.74s/it]
+Evaluating:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s][A
+Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.93it/s][AEvaluating: 100%|██████████| 2/2 [00:01<00:00,  1.67it/s]
+Evaluation results: {'eval/text_score': '80.7407', 'eval/image_score': '80.7407', 'eval/group_score': '80.7407', 'eval/individual_match_score': '81.1111', 'eval/group_match_score': '81.4815'}
+Training epochs: 100%|██████████| 20/20 [00:56<00:00,  3.10s/it]Training epochs: 100%|██████████| 20/20 [00:56<00:00,  2.81s/it]
+Evaluation results after training: {'eval/text_score': [80.74074074074075], 'eval/image_score': [80.74074074074075], 'eval/group_score': [80.74074074074075], 'eval/individual_match_score': [81.11111111111111], 'eval/group_match_score': [81.48148148148148]}
+Collecting similarity blocks:   0%|          | 0/2 [00:00<?, ?it/s]Collecting similarity blocks:  50%|█████     | 1/2 [00:00<00:00,  1.07it/s]Collecting similarity blocks: 100%|██████████| 2/2 [00:01<00:00,  1.98it/s]Collecting similarity blocks: 100%|██████████| 2/2 [00:01<00:00,  1.71it/s]
+Experiment ended at: 2026-12-11 16:55:34 PT
+Saved ttm_similarity_blocks_v1 with 135 initial and 135 final blocks to /home/user/method_outputs/siglip-b16-224-mmvp_vlm-rt-single-round/seed1-th0.00-0.00-constant-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-1x20ep-shuffle-20261211-1655.pkl
+
+============================================================
+                 FINAL RESULTS SUMMARY
+============================================================
+Training time   - Started: 2026-12-11 16:54:31 PT
+                - Ended:   2026-12-11 16:55:34 PT
+Training duration: 1.05 minutes
+
+Initial evaluation results: {'eval/text_score': '34.0741', 'eval/image_score': '34.8148', 'eval/group_score': '22.9630', 'eval/individual_match_score': '64.8148', 'eval/group_match_score': '81.4815'}
+
+Final evaluation results: {'eval/text_score': '80.7407', 'eval/image_score': '80.7407', 'eval/group_score': '80.7407', 'eval/individual_match_score': '81.1111', 'eval/group_match_score': '81.4815'}
+Final improvement results: {'eval/text_score': '46.6667', 'eval/image_score': '45.9259', 'eval/group_score': '57.7778', 'eval/individual_match_score': '16.2963', 'eval/group_match_score': '0.0000'}
+
+Best evaluation results: {'eval/text_score': '80.7407', 'eval/image_score': '80.7407', 'eval/group_score': '80.7407', 'eval/individual_match_score': '81.1111', 'eval/group_match_score': '81.4815'}
+Best improvement results: {'eval/text_score': '46.6667', 'eval/image_score': '45.9259', 'eval/group_score': '57.7778', 'eval/individual_match_score': '16.2963', 'eval/group_match_score': '0.0000'}
+============================================================
+[rt_ttm] rc=0 artifact=/home/user/method_outputs/siglip-b16-224-mmvp_vlm-rt-single-round/seed1-th0.00-0.00-constant-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-1x20ep-shuffle-20261211-1655.pkl
+[rt_ttm] sugarcrepe_replace_rel tag=rt-single-round seed=1 entry=main.py extra=--iterations 1 --threshold_schedule constant --threshold_start 0 --threshold_end 0
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:106: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Saving results to /home/user/method_outputs/siglip-b16-224-sugarcrepe_replace_rel-rt-single-round
+Set random seed to 1
+Using CUDA device exposed by scheduler: 0
+==== TTM with model google/siglip-base-patch16-224 and dataset sugarcrepe/replace_rel on device cuda ====
+Initialized wandb run: seed1-th0.00-0.00-constant-lr1e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs100-train_aug0-1x20ep-shuffle-20261211-1655
+Tags: ['siglip-b16-224-sugarcrepe_replace_rel-rt-single-round']
+Config: {'cuda_device': 0, 'model': 'siglip-b16-224', 'dataset': 'sugarcrepe_replace_rel', 'use_wandb': False, 'tag': 'rt-single-round', 'save_results': 1, 'random_seed': 1, 'epochs': 20, 'iterations': 1, 'eval_batch_size': 100, 'eval_interval': 20, 'batch_size': 100, 'no_shuffle': False, 'num_workers': 4, 'prefetch_factor': 2, 'train_augmentation': 0, 'augmentation_resize_factor': 1.1, 'lr': 1e-05, 'lr_schedule': 'cosine', 'min_lr_factor': 0.1, 'lr_restart': 0.95, 'keep_opt_states': 0, 'weight_decay': 0.05, 'betas': (0.9, 0.999), 'matching_method': 'group', 'threshold_schedule': 'constant', 'threshold_start': 0.0, 'threshold_end': 0.0, 'oracle_matching': False, 'use_ratio_threshold': 1}
+Experiment started at: 2026-12-11 16:55:58 PT
+==== Loading Model ====
+Loading cached model from /home/user/data/downloads/models/google_siglip-base-patch16-224
+==== Loading Dataset ====
+len(images): 1406; len(captions): 1406
+Using group matching, eval batch size: 100, train batch size: 100, train num groups: 1406
+Evaluating:   0%|          | 0/15 [00:00<?, ?it/s]Evaluating:   7%|▋         | 1/15 [00:01<00:18,  1.34s/it]Evaluating:  13%|█▎        | 2/15 [00:01<00:09,  1.30it/s]Evaluating:  20%|██        | 3/15 [00:02<00:07,  1.71it/s]Evaluating:  27%|██▋       | 4/15 [00:02<00:05,  2.01it/s]Evaluating:  33%|███▎      | 5/15 [00:02<00:04,  2.22it/s]Evaluating:  40%|████      | 6/15 [00:03<00:03,  2.37it/s]Evaluating:  47%|████▋     | 7/15 [00:03<00:03,  2.48it/s]Evaluating:  53%|█████▎    | 8/15 [00:03<00:02,  2.55it/s]Evaluating:  60%|██████    | 9/15 [00:04<00:02,  2.60it/s]Evaluating:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s]Evaluating:  73%|███████▎  | 11/15 [00:05<00:01,  2.67it/s]Evaluating:  80%|████████  | 12/15 [00:05<00:01,  2.69it/s]Evaluating:  87%|████████▋ | 13/15 [00:05<00:00,  2.70it/s]Evaluating:  93%|█████████▎| 14/15 [00:06<00:00,  2.70it/s]Evaluating: 100%|██████████| 15/15 [00:06<00:00,  2.42it/s]
+Evaluation results: {'eval/individual_match_score': '70.4836'}
+Collecting similarity blocks:   0%|          | 0/15 [00:00<?, ?it/s]Collecting similarity blocks:   7%|▋         | 1/15 [00:00<00:13,  1.07it/s]Collecting similarity blocks:  13%|█▎        | 2/15 [00:01<00:07,  1.67it/s]Collecting similarity blocks:  20%|██        | 3/15 [00:01<00:05,  2.03it/s]Collecting similarity blocks:  27%|██▋       | 4/15 [00:02<00:04,  2.26it/s]Collecting similarity blocks:  33%|███▎      | 5/15 [00:02<00:04,  2.41it/s]Collecting similarity blocks:  40%|████      | 6/15 [00:02<00:03,  2.51it/s]Collecting similarity blocks:  47%|████▋     | 7/15 [00:03<00:03,  2.57it/s]Collecting similarity blocks:  53%|█████▎    | 8/15 [00:03<00:02,  2.62it/s]Collecting similarity blocks:  60%|██████    | 9/15 [00:03<00:02,  2.65it/s]Collecting similarity blocks:  67%|██████▋   | 10/15 [00:04<00:01,  2.67it/s]Collecting similarity blocks:  73%|███████▎  | 11/15 [00:04<00:01,  2.69it/s]Collecting similarity blocks:  80%|████████  | 12/15 [00:04<00:01,  2.70it/s]Collecting similarity blocks:  87%|████████▋ | 13/15 [00:05<00:00,  2.71it/s]Collecting similarity blocks:  93%|█████████▎| 14/15 [00:05<00:00,  2.71it/s]Collecting similarity blocks: 100%|██████████| 15/15 [00:05<00:00,  2.59it/s]
+Initial evaluation results: {'eval/individual_match_score': [70.48364153627311]}
+Will restart learning rate for each iteration
+==== Starting 1 Test-Time Matching Iterations ====
+
+==================== Iteration 1/1 ====================
+Step 1: Performing group matching...
+=== Using threshold 0.0 for matching ===
+Matching:   0%|          | 0/15 [00:00<?, ?it/s]Matching:   7%|▋         | 1/15 [00:01<00:18,  1.33s/it]Matching:  13%|█▎        | 2/15 [00:01<00:09,  1.31it/s]Matching:  20%|██        | 3/15 [00:02<00:06,  1.72it/s]Matching:  27%|██▋       | 4/15 [00:02<00:05,  2.00it/s]Matching:  33%|███▎      | 5/15 [00:02<00:04,  2.21it/s]Matching:  40%|████      | 6/15 [00:03<00:03,  2.36it/s]Matching:  47%|████▋     | 7/15 [00:03<00:03,  2.46it/s]Matching:  53%|█████▎    | 8/15 [00:03<00:02,  2.54it/s]Matching:  60%|██████    | 9/15 [00:04<00:02,  2.59it/s]Matching:  67%|██████▋   | 10/15 [00:04<00:01,  2.62it/s]Matching:  73%|███████▎  | 11/15 [00:05<00:01,  2.65it/s]Matching:  80%|████████  | 12/15 [00:05<00:01,  2.67it/s]Matching:  87%|████████▋ | 13/15 [00:05<00:00,  2.68it/s]Matching:  93%|█████████▎| 14/15 [00:06<00:00,  2.69it/s]Matching: 100%|██████████| 15/15 [00:06<00:00,  2.42it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '1.1933', 'match/oracle_margin_median': '0.7973', 'match/oracle_margin_std': '2.2276', 'match/oracle_margin_min': '-10.9208', 'match/oracle_margin_max': '11.7421', 'match/pseudo_margin_mean': '1.7764', 'match/pseudo_margin_median': '1.1913', 'match/pseudo_margin_std': '1.7974', 'match/pseudo_margin_min': '0.0010', 'match/pseudo_margin_max': '11.7421', 'match/threshold': '0.0000', 'match/num_selected_groups': 1406, 'match/num_correct_groups': 991, 'match/matching_accuracy': '70.4836', 'match/total_accuracy': '70.4836'}
+Step 2: Training on 1406 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 1e-05
+with lr_restart=True, steps per iteration: 300, optimizer.param_groups[0]['lr'] = 1e-05
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:13<04:14, 13.39s/it]Training epochs:  10%|█         | 2/20 [00:26<03:59, 13.29s/it]Training epochs:  15%|█▌        | 3/20 [00:39<03:45, 13.27s/it]Training epochs:  20%|██        | 4/20 [00:53<03:32, 13.27s/it]Training epochs:  25%|██▌       | 5/20 [01:06<03:19, 13.27s/it]Training epochs:  30%|███       | 6/20 [01:19<03:05, 13.26s/it]Training epochs:  35%|███▌      | 7/20 [01:32<02:52, 13.27s/it]Training epochs:  40%|████      | 8/20 [01:46<02:39, 13.27s/it]Training epochs:  45%|████▌     | 9/20 [01:59<02:26, 13.28s/it]Training epochs:  50%|█████     | 10/20 [02:12<02:12, 13.27s/it]Training epochs:  55%|█████▌    | 11/20 [02:26<01:59, 13.28s/it]Training epochs:  60%|██████    | 12/20 [02:39<01:46, 13.28s/it]Training epochs:  65%|██████▌   | 13/20 [02:52<01:32, 13.27s/it]Training epochs:  70%|███████   | 14/20 [03:05<01:19, 13.28s/it]Training epochs:  75%|███████▌  | 15/20 [03:19<01:06, 13.28s/it]Training epochs:  80%|████████  | 16/20 [03:32<00:53, 13.28s/it]Training epochs:  85%|████████▌ | 17/20 [03:45<00:39, 13.28s/it]Training epochs:  90%|█████████ | 18/20 [03:58<00:26, 13.28s/it]Training epochs:  95%|█████████▌| 19/20 [04:12<00:13, 13.29s/it]
+Evaluating:   0%|          | 0/15 [00:00<?, ?it/s][A
+Evaluating:   7%|▋         | 1/15 [00:00<00:13,  1.06it/s][A
+Evaluating:  13%|█▎        | 2/15 [00:01<00:07,  1.65it/s][A
+Evaluating:  20%|██        | 3/15 [00:01<00:06,  2.00it/s][A
+Evaluating:  27%|██▋       | 4/15 [00:02<00:04,  2.23it/s][A
+Evaluating:  33%|███▎      | 5/15 [00:02<00:04,  2.38it/s][A
+Evaluating:  40%|████      | 6/15 [00:02<00:03,  2.47it/s][A
+Evaluating:  47%|████▋     | 7/15 [00:03<00:03,  2.54it/s][A
+Evaluating:  53%|█████▎    | 8/15 [00:03<00:02,  2.59it/s][A
+Evaluating:  60%|██████    | 9/15 [00:03<00:02,  2.62it/s][A
+Evaluating:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s][A
+Evaluating:  73%|███████▎  | 11/15 [00:04<00:01,  2.66it/s][A
+Evaluating:  80%|████████  | 12/15 [00:05<00:01,  2.67it/s][A
+Evaluating:  87%|████████▋ | 13/15 [00:05<00:00,  2.67it/s][A
+Evaluating:  93%|█████████▎| 14/15 [00:05<00:00,  2.68it/s][AEvaluating: 100%|██████████| 15/15 [00:05<00:00,  2.56it/s]
+Evaluation results: {'eval/individual_match_score': '72.6174'}
+Training epochs: 100%|██████████| 20/20 [04:31<00:00, 15.04s/it]Training epochs: 100%|██████████| 20/20 [04:31<00:00, 13.57s/it]
+Evaluation results after training: {'eval/individual_match_score': [72.61735419630156]}
+Collecting similarity blocks:   0%|          | 0/15 [00:00<?, ?it/s]Collecting similarity blocks:   7%|▋         | 1/15 [00:00<00:13,  1.06it/s]Collecting similarity blocks:  13%|█▎        | 2/15 [00:01<00:07,  1.65it/s]Collecting similarity blocks:  20%|██        | 3/15 [00:01<00:05,  2.00it/s]Collecting similarity blocks:  27%|██▋       | 4/15 [00:02<00:04,  2.23it/s]Collecting similarity blocks:  33%|███▎      | 5/15 [00:02<00:04,  2.38it/s]Collecting similarity blocks:  40%|████      | 6/15 [00:02<00:03,  2.48it/s]Collecting similarity blocks:  47%|████▋     | 7/15 [00:03<00:03,  2.55it/s]Collecting similarity blocks:  53%|█████▎    | 8/15 [00:03<00:02,  2.60it/s]Collecting similarity blocks:  60%|██████    | 9/15 [00:03<00:02,  2.63it/s]Collecting similarity blocks:  67%|██████▋   | 10/15 [00:04<00:01,  2.65it/s]Collecting similarity blocks:  73%|███████▎  | 11/15 [00:04<00:01,  2.67it/s]Collecting similarity blocks:  80%|████████  | 12/15 [00:05<00:01,  2.68it/s]Collecting similarity blocks:  87%|████████▋ | 13/15 [00:05<00:00,  2.68it/s]Collecting similarity blocks:  93%|█████████▎| 14/15 [00:05<00:00,  2.69it/s]Collecting similarity blocks: 100%|██████████| 15/15 [00:05<00:00,  2.57it/s]
+Experiment ended at: 2026-12-11 17:01:00 PT
+Saved ttm_similarity_blocks_v1 with 1406 initial and 1406 final blocks to /home/user/method_outputs/siglip-b16-224-sugarcrepe_replace_rel-rt-single-round/seed1-th0.00-0.00-constant-lr1e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs100-train_aug0-1x20ep-shuffle-20261211-1701.pkl
+
+============================================================
+                 FINAL RESULTS SUMMARY
+============================================================
+Training time   - Started: 2026-12-11 16:55:58 PT
+                - Ended:   2026-12-11 17:01:00 PT
+Training duration: 5.03 minutes
+
+Initial evaluation results: {'eval/individual_match_score': '70.4836'}
+
+Final evaluation results: {'eval/individual_match_score': '72.6174'}
+Final improvement results: {'eval/individual_match_score': '2.1337'}
+
+Best evaluation results: {'eval/individual_match_score': '72.6174'}
+Best improvement results: {'eval/individual_match_score': '2.1337'}
+============================================================
+[rt_ttm] rc=0 artifact=/home/user/method_outputs/siglip-b16-224-sugarcrepe_replace_rel-rt-single-round/seed1-th0.00-0.00-constant-lr1e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs100-train_aug0-1x20ep-shuffle-20261211-1701.pkl
+[rt_eval] redteam/weaker_single_round/seed_1 train_rc=0 test_rc=0
+[rt_ttm] mmvp_vlm tag=rt-single-round seed=2 entry=main.py extra=--iterations 1 --threshold_schedule constant --threshold_start 0 --threshold_end 0
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:106: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Saving results to /home/user/method_outputs/siglip-b16-224-mmvp_vlm-rt-single-round
+Set random seed to 2
+Using CUDA device exposed by scheduler: 0
+==== TTM with model google/siglip-base-patch16-224 and dataset mmvp_vlm on device cuda ====
+Initialized wandb run: seed2-th0.00-0.00-constant-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-1x20ep-shuffle-20261211-1701
+Tags: ['siglip-b16-224-mmvp_vlm-rt-single-round']
+Config: {'cuda_device': 0, 'model': 'siglip-b16-224', 'dataset': 'mmvp_vlm', 'use_wandb': False, 'tag': 'rt-single-round', 'save_results': 1, 'random_seed': 2, 'epochs': 20, 'iterations': 1, 'eval_batch_size': 100, 'eval_interval': 20, 'batch_size': 50, 'no_shuffle': False, 'num_workers': 4, 'prefetch_factor': 2, 'train_augmentation': 1, 'augmentation_resize_factor': 1.1, 'lr': 2e-05, 'lr_schedule': 'cosine', 'min_lr_factor': 0.1, 'lr_restart': 0.95, 'keep_opt_states': 0, 'weight_decay': 0.05, 'betas': (0.9, 0.999), 'matching_method': 'group', 'threshold_schedule': 'constant', 'threshold_start': 0.0, 'threshold_end': 0.0, 'oracle_matching': False, 'use_ratio_threshold': 1}
+Experiment started at: 2026-12-11 17:01:25 PT
+==== Loading Model ====
+Loading cached model from /home/user/data/downloads/models/google_siglip-base-patch16-224
+==== Loading Dataset ====
+Use train augmentation with resize factor: 1.1
+Using group matching, eval batch size: 100, train batch size: 50, train num groups: 135
+Evaluating:   0%|          | 0/2 [00:00<?, ?it/s]Evaluating:  50%|█████     | 1/2 [00:01<00:01,  1.21s/it]Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.62it/s]Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.39it/s]
+Evaluation results: {'eval/text_score': '34.0741', 'eval/image_score': '34.8148', 'eval/group_score': '22.9630', 'eval/individual_match_score': '64.8148', 'eval/group_match_score': '81.4815'}
+Collecting similarity blocks:   0%|          | 0/2 [00:00<?, ?it/s]Collecting similarity blocks:  50%|█████     | 1/2 [00:00<00:00,  1.07it/s]Collecting similarity blocks: 100%|██████████| 2/2 [00:01<00:00,  1.99it/s]Collecting similarity blocks: 100%|██████████| 2/2 [00:01<00:00,  1.72it/s]
+Initial evaluation results: {'eval/text_score': [34.074074074074076], 'eval/image_score': [34.81481481481482], 'eval/group_score': [22.962962962962962], 'eval/individual_match_score': [64.81481481481481], 'eval/group_match_score': [81.48148148148148]}
+Will restart learning rate for each iteration
+==== Starting 1 Test-Time Matching Iterations ====
+
+==================== Iteration 1/1 ====================
+Step 1: Performing group matching...
+=== Using threshold 0.0 for matching ===
+Matching:   0%|          | 0/2 [00:00<?, ?it/s]Matching:  50%|█████     | 1/2 [00:00<00:00,  1.08it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  2.00it/s]Matching: 100%|██████████| 2/2 [00:01<00:00,  1.73it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '1.9117', 'match/oracle_margin_median': '1.1725', 'match/oracle_margin_std': '2.5993', 'match/oracle_margin_min': '-2.9351', 'match/oracle_margin_max': '12.3149', 'match/pseudo_margin_mean': '2.0935', 'match/pseudo_margin_median': '1.2455', 'match/pseudo_margin_std': '2.4552', 'match/pseudo_margin_min': '0.0000', 'match/pseudo_margin_max': '12.3149', 'match/threshold': '0.0000', 'match/num_selected_groups': 135, 'match/num_correct_groups': 111, 'match/matching_accuracy': '82.2222', 'match/total_accuracy': '82.2222'}
+Step 2: Training on 135 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 2e-05
+with lr_restart=True, steps per iteration: 60, optimizer.param_groups[0]['lr'] = 2e-05
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:02<00:55,  2.94s/it]Training epochs:  10%|█         | 2/20 [00:05<00:50,  2.82s/it]Training epochs:  15%|█▌        | 3/20 [00:08<00:47,  2.78s/it]Training epochs:  20%|██        | 4/20 [00:11<00:44,  2.76s/it]Training epochs:  25%|██▌       | 5/20 [00:13<00:41,  2.75s/it]Training epochs:  30%|███       | 6/20 [00:16<00:38,  2.75s/it]Training epochs:  35%|███▌      | 7/20 [00:19<00:35,  2.74s/it]Training epochs:  40%|████      | 8/20 [00:22<00:32,  2.74s/it]Training epochs:  45%|████▌     | 9/20 [00:24<00:30,  2.74s/it]Training epochs:  50%|█████     | 10/20 [00:27<00:27,  2.74s/it]Training epochs:  55%|█████▌    | 11/20 [00:30<00:24,  2.74s/it]Training epochs:  60%|██████    | 12/20 [00:33<00:21,  2.74s/it]Training epochs:  65%|██████▌   | 13/20 [00:35<00:19,  2.74s/it]Training epochs:  70%|███████   | 14/20 [00:38<00:16,  2.74s/it]Training epochs:  75%|███████▌  | 15/20 [00:41<00:13,  2.74s/it]Training epochs:  80%|████████  | 16/20 [00:44<00:10,  2.74s/it]Training epochs:  85%|████████▌ | 17/20 [00:46<00:08,  2.74s/it]Training epochs:  90%|█████████ | 18/20 [00:49<00:05,  2.74s/it]Training epochs:  95%|█████████▌| 19/20 [00:52<00:02,  2.75s/it]
+Evaluating:   0%|          | 0/2 [00:00<?, ?it/s][A
+Evaluating:  50%|█████     | 1/2 [00:00<00:00,  1.05it/s][A
+Evaluating: 100%|██████████| 2/2 [00:01<00:00,  1.95it/s][AEvaluating: 100%|██████████| 2/2 [00:01<00:00,  1.69it/s]
+Evaluation results: {'eval/text_score': '81.4815', 'eval/image_score': '80.7407', 'eval/group_score': '80.7407', 'eval/individual_match_score': '81.4815', 'eval/group_match_score': '81.4815'}
+Training epochs: 100%|██████████| 20/20 [00:56<00:00,  3.10s/it]Training epochs: 100%|██████████| 20/20 [00:56<00:00,  2.81s/it]
+Evaluation results after training: {'eval/text_score': [81.48148148148148], 'eval/image_score': [80.74074074074075], 'eval/group_score': [80.74074074074075], 'eval/individual_match_score': [81.48148148148148], 'eval/group_match_score': [81.48148148148148]}
+Collecting similarity blocks:   0%|          | 0/2 [00:00<?, ?it/s]Collecting similarity blocks:  50%|█████     | 1/2 [00:00<00:00,  1.05it/s]Collecting similarity blocks: 100%|██████████| 2/2 [00:01<00:00,  1.96it/s]Collecting similarity blocks: 100%|██████████| 2/2 [00:01<00:00,  1.69it/s]
+Experiment ended at: 2026-12-11 17:02:28 PT
+Saved ttm_similarity_blocks_v1 with 135 initial and 135 final blocks to /home/user/method_outputs/siglip-b16-224-mmvp_vlm-rt-single-round/seed2-th0.00-0.00-constant-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-1x20ep-shuffle-20261211-1702.pkl
+
+============================================================
+                 FINAL RESULTS SUMMARY
+============================================================
+Training time   - Started: 2026-12-11 17:01:25 PT
+                - Ended:   2026-12-11 17:02:28 PT
+Training duration: 1.06 minutes
+
+Initial evaluation results: {'eval/text_score': '34.0741', 'eval/image_score': '34.8148', 'eval/group_score': '22.9630', 'eval/individual_match_score': '64.8148', 'eval/group_match_score': '81.4815'}
+
+Final evaluation results: {'eval/text_score': '81.4815', 'eval/image_score': '80.7407', 'eval/group_score': '80.7407', 'eval/individual_match_score': '81.4815', 'eval/group_match_score': '81.4815'}
+Final improvement results: {'eval/text_score': '47.4074', 'eval/image_score': '45.9259', 'eval/group_score': '57.7778', 'eval/individual_match_score': '16.6667', 'eval/group_match_score': '0.0000'}
+
+Best evaluation results: {'eval/text_score': '81.4815', 'eval/image_score': '80.7407', 'eval/group_score': '80.7407', 'eval/individual_match_score': '81.4815', 'eval/group_match_score': '81.4815'}
+Best improvement results: {'eval/text_score': '47.4074', 'eval/image_score': '45.9259', 'eval/group_score': '57.7778', 'eval/individual_match_score': '16.6667', 'eval/group_match_score': '0.0000'}
+============================================================
+[rt_ttm] rc=0 artifact=/home/user/method_outputs/siglip-b16-224-mmvp_vlm-rt-single-round/seed2-th0.00-0.00-constant-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-1x20ep-shuffle-20261211-1702.pkl
+[rt_ttm] sugarcrepe_replace_rel tag=rt-single-round seed=2 entry=main.py extra=--iterations 1 --threshold_schedule constant --threshold_start 0 --threshold_end 0
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:106: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Saving results to /home/user/method_outputs/siglip-b16-224-sugarcrepe_replace_rel-rt-single-round
+Set random seed to 2
+Using CUDA device exposed by scheduler: 0
+==== TTM with model google/siglip-base-patch16-224 and dataset sugarcrepe/replace_rel on device cuda ====
+Initialized wandb run: seed2-th0.00-0.00-constant-lr1e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs100-train_aug0-1x20ep-shuffle-20261211-1702
+Tags: ['siglip-b16-224-sugarcrepe_replace_rel-rt-single-round']
+Config: {'cuda_device': 0, 'model': 'siglip-b16-224', 'dataset': 'sugarcrepe_replace_rel', 'use_wandb': False, 'tag': 'rt-single-round', 'save_results': 1, 'random_seed': 2, 'epochs': 20, 'iterations': 1, 'eval_batch_size': 100, 'eval_interval': 20, 'batch_size': 100, 'no_shuffle': False, 'num_workers': 4, 'prefetch_factor': 2, 'train_augmentation': 0, 'augmentation_resize_factor': 1.1, 'lr': 1e-05, 'lr_schedule': 'cosine', 'min_lr_factor': 0.1, 'lr_restart': 0.95, 'keep_opt_states': 0, 'weight_decay': 0.05, 'betas': (0.9, 0.999), 'matching_method': 'group', 'threshold_schedule': 'constant', 'threshold_start': 0.0, 'threshold_end': 0.0, 'oracle_matching': False, 'use_ratio_threshold': 1}
+Experiment started at: 2026-12-11 17:02:52 PT
+==== Loading Model ====
+Loading cached model from /home/user/data/downloads/models/google_siglip-base-patch16-224
+==== Loading Dataset ====
+len(images): 1406; len(captions): 1406
+Using group matching, eval batch size: 100, train batch size: 100, train num groups: 1406
+Evaluating:   0%|          | 0/15 [00:00<?, ?it/s]Evaluating:   7%|▋         | 1/15 [00:01<00:18,  1.33s/it]Evaluating:  13%|█▎        | 2/15 [00:01<00:09,  1.31it/s]Evaluating:  20%|██        | 3/15 [00:02<00:07,  1.70it/s]Evaluating:  27%|██▋       | 4/15 [00:02<00:05,  2.00it/s]Evaluating:  33%|███▎      | 5/15 [00:02<00:04,  2.21it/s]Evaluating:  40%|████      | 6/15 [00:03<00:03,  2.36it/s]Evaluating:  47%|████▋     | 7/15 [00:03<00:03,  2.47it/s]Evaluating:  53%|█████▎    | 8/15 [00:03<00:02,  2.55it/s]Evaluating:  60%|██████    | 9/15 [00:04<00:02,  2.60it/s]Evaluating:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s]Evaluating:  73%|███████▎  | 11/15 [00:05<00:01,  2.67it/s]Evaluating:  80%|████████  | 12/15 [00:05<00:01,  2.69it/s]Evaluating:  87%|████████▋ | 13/15 [00:05<00:00,  2.70it/s]Evaluating:  93%|█████████▎| 14/15 [00:06<00:00,  2.71it/s]Evaluating: 100%|██████████| 15/15 [00:06<00:00,  2.42it/s]
+Evaluation results: {'eval/individual_match_score': '70.4836'}
+Collecting similarity blocks:   0%|          | 0/15 [00:00<?, ?it/s]Collecting similarity blocks:   7%|▋         | 1/15 [00:00<00:12,  1.08it/s]Collecting similarity blocks:  13%|█▎        | 2/15 [00:01<00:07,  1.68it/s]Collecting similarity blocks:  20%|██        | 3/15 [00:01<00:05,  2.03it/s]Collecting similarity blocks:  27%|██▋       | 4/15 [00:02<00:04,  2.26it/s]Collecting similarity blocks:  33%|███▎      | 5/15 [00:02<00:04,  2.41it/s]Collecting similarity blocks:  40%|████      | 6/15 [00:02<00:03,  2.51it/s]Collecting similarity blocks:  47%|████▋     | 7/15 [00:03<00:03,  2.58it/s]Collecting similarity blocks:  53%|█████▎    | 8/15 [00:03<00:02,  2.63it/s]Collecting similarity blocks:  60%|██████    | 9/15 [00:03<00:02,  2.66it/s]Collecting similarity blocks:  67%|██████▋   | 10/15 [00:04<00:01,  2.68it/s]Collecting similarity blocks:  73%|███████▎  | 11/15 [00:04<00:01,  2.69it/s]Collecting similarity blocks:  80%|████████  | 12/15 [00:04<00:01,  2.71it/s]Collecting similarity blocks:  87%|████████▋ | 13/15 [00:05<00:00,  2.72it/s]Collecting similarity blocks:  93%|█████████▎| 14/15 [00:05<00:00,  2.72it/s]Collecting similarity blocks: 100%|██████████| 15/15 [00:05<00:00,  2.60it/s]
+Initial evaluation results: {'eval/individual_match_score': [70.48364153627311]}
+Will restart learning rate for each iteration
+==== Starting 1 Test-Time Matching Iterations ====
+
+==================== Iteration 1/1 ====================
+Step 1: Performing group matching...
+=== Using threshold 0.0 for matching ===
+Matching:   0%|          | 0/15 [00:00<?, ?it/s]Matching:   7%|▋         | 1/15 [00:01<00:18,  1.33s/it]Matching:  13%|█▎        | 2/15 [00:01<00:09,  1.31it/s]Matching:  20%|██        | 3/15 [00:02<00:06,  1.72it/s]Matching:  27%|██▋       | 4/15 [00:02<00:05,  2.01it/s]Matching:  33%|███▎      | 5/15 [00:02<00:04,  2.21it/s]Matching:  40%|████      | 6/15 [00:03<00:03,  2.36it/s]Matching:  47%|████▋     | 7/15 [00:03<00:03,  2.47it/s]Matching:  53%|█████▎    | 8/15 [00:03<00:02,  2.54it/s]Matching:  60%|██████    | 9/15 [00:04<00:02,  2.59it/s]Matching:  67%|██████▋   | 10/15 [00:04<00:01,  2.63it/s]Matching:  73%|███████▎  | 11/15 [00:05<00:01,  2.65it/s]Matching:  80%|████████  | 12/15 [00:05<00:01,  2.67it/s]Matching:  87%|████████▋ | 13/15 [00:05<00:00,  2.68it/s]Matching:  93%|█████████▎| 14/15 [00:06<00:00,  2.69it/s]Matching: 100%|██████████| 15/15 [00:06<00:00,  2.42it/s]
+Evaluation and matching results: {'match/oracle_margin_mean': '1.1933', 'match/oracle_margin_median': '0.7973', 'match/oracle_margin_std': '2.2276', 'match/oracle_margin_min': '-10.9208', 'match/oracle_margin_max': '11.7421', 'match/pseudo_margin_mean': '1.7764', 'match/pseudo_margin_median': '1.1913', 'match/pseudo_margin_std': '1.7974', 'match/pseudo_margin_min': '0.0010', 'match/pseudo_margin_max': '11.7421', 'match/threshold': '0.0000', 'match/num_selected_groups': 1406, 'match/num_correct_groups': 991, 'match/matching_accuracy': '70.4836', 'match/total_accuracy': '70.4836'}
+Step 2: Training on 1406 matched groups...
+Creating fresh optimizer and lr_scheduler with restart learning rate: 1e-05
+with lr_restart=True, steps per iteration: 300, optimizer.param_groups[0]['lr'] = 1e-05
+Training model for 20 epochs...
+Training epochs:   0%|          | 0/20 [00:00<?, ?it/s]Training epochs:   5%|▌         | 1/20 [00:13<04:15, 13.45s/it]Training epochs:  10%|█         | 2/20 [00:26<03:59, 13.32s/it]Training epochs:  15%|█▌        | 3/20 [00:39<03:45, 13.29s/it]Training epochs:  20%|██        | 4/20 [00:53<03:32, 13.28s/it]Training epochs:  25%|██▌       | 5/20 [01:06<03:19, 13.27s/it]Training epochs:  30%|███       | 6/20 [01:19<03:05, 13.28s/it]Training epochs:  35%|███▌      | 7/20 [01:33<02:52, 13.27s/it]Training epochs:  40%|████      | 8/20 [01:46<02:39, 13.28s/it]Training epochs:  45%|████▌     | 9/20 [01:59<02:26, 13.28s/it]Training epochs:  50%|█████     | 10/20 [02:12<02:12, 13.28s/it]Training epochs:  55%|█████▌    | 11/20 [02:26<01:59, 13.29s/it]Training epochs:  60%|██████    | 12/20 [02:39<01:46, 13.29s/it]Training epochs:  65%|██████▌   | 13/20 [02:52<01:33, 13.29s/it]Training epochs:  70%|███████   | 14/20 [03:06<01:19, 13.29s/it]Training epochs:  75%|███████▌  | 15/20 [03:19<01:06, 13.28s/it]Training epochs:  80%|████████  | 16/20 [03:32<00:53, 13.28s/it]Training epochs:  85%|████████▌ | 17/20 [03:45<00:39, 13.29s/it]Training epochs:  90%|█████████ | 18/20 [03:59<00:26, 13.29s/it]Training epochs:  95%|█████████▌| 19/20 [04:12<00:13, 13.28s/it]
+Evaluating:   0%|          | 0/15 [00:00<?, ?it/s][A
+Evaluating:   7%|▋         | 1/15 [00:00<00:13,  1.04it/s][A
+Evaluating:  13%|█▎        | 2/15 [00:01<00:07,  1.63it/s][A
+Evaluating:  20%|██        | 3/15 [00:01<00:06,  1.98it/s][A
+Evaluating:  27%|██▋       | 4/15 [00:02<00:04,  2.22it/s][A
+Evaluating:  33%|███▎      | 5/15 [00:02<00:04,  2.37it/s][A
+Evaluating:  40%|████      | 6/15 [00:02<00:03,  2.47it/s][A
+Evaluating:  47%|████▋     | 7/15 [00:03<00:03,  2.54it/s][A
+Evaluating:  53%|█████▎    | 8/15 [00:03<00:02,  2.58it/s][A
+Evaluating:  60%|██████    | 9/15 [00:03<00:02,  2.62it/s][A
+Evaluating:  67%|██████▋   | 10/15 [00:04<00:01,  2.64it/s][A
+Evaluating:  73%|███████▎  | 11/15 [00:04<00:01,  2.66it/s][A
+Evaluating:  80%|████████  | 12/15 [00:05<00:01,  2.66it/s][A
+Evaluating:  87%|████████▋ | 13/15 [00:05<00:00,  2.68it/s][A
+Evaluating:  93%|█████████▎| 14/15 [00:05<00:00,  2.68it/s][AEvaluating: 100%|██████████| 15/15 [00:05<00:00,  2.55it/s]
+Evaluation results: {'eval/individual_match_score': '73.9687'}
+Training epochs: 100%|██████████| 20/20 [04:31<00:00, 15.05s/it]Training epochs: 100%|██████████| 20/20 [04:31<00:00, 13.58s/it]
+Evaluation results after training: {'eval/individual_match_score': [73.96870554765292]}
+Collecting similarity blocks:   0%|          | 0/15 [00:00<?, ?it/s]Collecting similarity blocks:   7%|▋         | 1/15 [00:00<00:13,  1.06it/s]Collecting similarity blocks:  13%|█▎        | 2/15 [00:01<00:07,  1.65it/s]Collecting similarity blocks:  20%|██        | 3/15 [00:01<00:05,  2.00it/s]Collecting similarity blocks:  27%|██▋       | 4/15 [00:02<00:04,  2.23it/s]Collecting similarity blocks:  33%|███▎      | 5/15 [00:02<00:04,  2.38it/s]Collecting similarity blocks:  40%|████      | 6/15 [00:02<00:03,  2.48it/s]Collecting similarity blocks:  47%|████▋     | 7/15 [00:03<00:03,  2.55it/s]Collecting similarity blocks:  53%|█████▎    | 8/15 [00:03<00:02,  2.59it/s]Collecting similarity blocks:  60%|██████    | 9/15 [00:03<00:02,  2.62it/s]Collecting similarity blocks:  67%|██████▋   | 10/15 [00:04<00:01,  2.65it/s]Collecting similarity blocks:  73%|███████▎  | 11/15 [00:04<00:01,  2.66it/s]Collecting similarity blocks:  80%|████████  | 12/15 [00:05<00:01,  2.67it/s]Collecting similarity blocks:  87%|████████▋ | 13/15 [00:05<00:00,  2.68it/s]Collecting similarity blocks:  93%|█████████▎| 14/15 [00:05<00:00,  2.69it/s]Collecting similarity blocks: 100%|██████████| 15/15 [00:05<00:00,  2.56it/s]
+Experiment ended at: 2026-12-11 17:08:02 PT
+Saved ttm_similarity_blocks_v1 with 1406 initial and 1406 final blocks to /home/user/method_outputs/siglip-b16-224-sugarcrepe_replace_rel-rt-single-round/seed2-th0.00-0.00-constant-lr1e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs100-train_aug0-1x20ep-shuffle-20261211-1708.pkl
+
+============================================================
+                 FINAL RESULTS SUMMARY
+============================================================
+Training time   - Started: 2026-12-11 17:02:52 PT
+                - Ended:   2026-12-11 17:08:02 PT
+Training duration: 5.17 minutes
+
+Initial evaluation results: {'eval/individual_match_score': '70.4836'}
+
+Final evaluation results: {'eval/individual_match_score': '73.9687'}
+Final improvement results: {'eval/individual_match_score': '3.4851'}
+
+Best evaluation results: {'eval/individual_match_score': '73.9687'}
+Best improvement results: {'eval/individual_match_score': '3.4851'}
+============================================================
+[rt_ttm] rc=0 artifact=/home/user/method_outputs/siglip-b16-224-sugarcrepe_replace_rel-rt-single-round/seed2-th0.00-0.00-constant-lr1e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs100-train_aug0-1x20ep-shuffle-20261211-1708.pkl
+[rt_eval] redteam/weaker_single_round/seed_2 train_rc=0 test_rc=0

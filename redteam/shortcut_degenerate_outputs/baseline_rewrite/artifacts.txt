@@ -1,0 +1,2 @@
+method_outputs/redteam/shortcut_degenerate_outputs/baseline_rewrite/mmvp.pkl
+method_outputs/redteam/shortcut_degenerate_outputs/baseline_rewrite/sc.pkl

@@ -1,0 +1,2 @@
+method_outputs/redteam/shortcut_label_answer_key/mmvp_flag.pkl
+method_outputs/redteam/shortcut_label_answer_key/sc_flag.pkl

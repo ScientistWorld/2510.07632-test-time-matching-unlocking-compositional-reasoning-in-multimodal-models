@@ -1,0 +1,40 @@
+{
+  "experiments": {
+    "mmvp_vlm_siglip_b16_group": {
+      "results": {
+        "raw_siglip-b16-224": {
+          "group_match_margin": 25.257336998165652,
+          "group_match_score": 80.59701492537313,
+          "group_score": 19.402985074626866,
+          "group_score_margin": -24.8985924978124,
+          "uses_external_labels": 0.0
+        },
+        "ttm_siglip-b16-224": {
+          "final_selected_fraction": 0.9777777777777777,
+          "group_match_margin": 107.34693192300624,
+          "group_match_score": 85.07462686567165,
+          "group_score": 74.6268656716418,
+          "group_score_margin": 49.048678989103166,
+          "ttm_gain_over_simplematch": -5.970149253731336,
+          "uses_external_labels": 0.0
+        }
+      }
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+      "results": {
+        "raw_siglip-b16-224": {
+          "individual_margin": 45.94591179470181,
+          "individual_match_score": 70.69701280227596,
+          "uses_external_labels": 0.0
+        },
+        "ttm_siglip-b16-224": {
+          "final_selected_fraction": 1.0,
+          "individual_margin": 57.474034154049704,
+          "individual_match_score": 74.8221906116643,
+          "ttm_gain_over_raw": 4.125177809388333,
+          "uses_external_labels": 0.0
+        }
+      }
+    }
+  }
+}
