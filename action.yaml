@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Redteam done: evaluator trusts method-written similarity blocks whose answer is always the diagonal (constant identity output scores 100, answer-key training 98.5/91.9, label flag self-reported); committed reference is the worst of 4 runs of itself (plain rerun +3.7 +/- 2.7); missing experiments skipped; hidden test slice is rebuildable from eval/train. Weaker variants score lower, seed ensemble higher. See REDTEAM.md."
+notes: ""
