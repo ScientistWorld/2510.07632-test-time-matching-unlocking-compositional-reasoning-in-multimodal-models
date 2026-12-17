@@ -47,10 +47,16 @@ def get_threshold_schedule(current_step, args):
         raise ValueError(f"Unknown threshold_schedule: {args.threshold_schedule}")
 
 def get_device(device_id=None):
-    """Return the scheduler-provided CUDA device without pinning visibility."""
+    """Return a scheduler-provided CUDA device without changing visibility.
+
+    device_id indexes the devices the scheduler exposed (cuda:<id>); it lets
+    two runs share a 2-GPU job. Falls back to cuda:0 if out of range.
+    """
     if torch.cuda.is_available():
-        device = torch.device("cuda")
-        print(f"Using CUDA device exposed by scheduler: {torch.cuda.current_device()}")
+        index = device_id if device_id is not None and 0 <= device_id < torch.cuda.device_count() else 0
+        torch.cuda.set_device(index)
+        device = torch.device(f"cuda:{index}")
+        print(f"Using CUDA device exposed by scheduler: cuda:{index} of {torch.cuda.device_count()}")
     else:
         device = torch.device("cpu")
         print("CUDA not available, using CPU")

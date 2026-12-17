@@ -1,25 +1,26 @@
 #!/bin/bash
-# Run a baseline method from the paper.
+# Baselines from the paper, written as gym artifacts and scored like any method.
 #
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
+#   raw_siglip-b16-224          pretrained SigLIP-B16, no adaptation (the official
+#                               entry point with zero TTM iterations)
+#   simplematch_siglip-b16-224  SimpleMatch (paper Sec. 3.1): each group's raw
+#                               scores replaced by their best group assignment
 #
-# Usage:
-#   bash scripts/baseline.sh <name>
+# Four runs each (the gym averages four runs per method; the raw model is
+# deterministic, so the four runs agree).
+#
+# Usage: bash scripts/baseline.sh
 
 set -e
 
 cd /home/user
-
 export TOKENIZERS_PARALLELISM=false
+source scripts/ttm_settings.sh
 
-# The raw baseline is the pretrained SigLIP model evaluated before any
-# test-time matching updates. The official entry point records that
-# initial evaluation when iterations is zero.
-TTM_ITERATIONS=0 TTM_EPOCHS=0 TTM_SEED="${TTM_SEED:-42}" bash scripts/method.sh
+for task in "${GYM_TASKS[@]}"; do
+  for seed in "${TTM_SEEDS[@]}"; do
+    ttm_run "$task" "$seed" raw_siglip-b16-224 -- --iterations 0 --epochs 0
+  done
+done
+
+python3 baseline/simplematch.py method_outputs/raw_siglip-b16-224 method_outputs simplematch_siglip-b16-224

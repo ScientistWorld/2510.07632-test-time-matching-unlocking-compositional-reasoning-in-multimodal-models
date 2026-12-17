@@ -1,12 +1,13 @@
 #!/bin/bash
-# Job script used by the scheduler. The final verified job path reruns the
-# completed core-claim-plus reproduction and writes scoring/scores.json.
+# Job script used by the scheduler.
+#
+# This job (hardening iteration): reruns the reference end to end on the
+# final code and checks variants and shortcuts through the hidden test
+# (redteam/hardened/run_all.sh). The plain reproduction is
+#   bash scripts/reproduce.sh && bash scripts/evaluate_test.sh
 
-set -euo pipefail
+set -uo pipefail
 
 cd /home/user
 
-bash scripts/reproduce.sh
-mapfile -t result_paths < tmp/reproduce_results.txt
-bash scripts/evaluate_train.sh "${result_paths[@]}"
-bash scripts/evaluate_test.sh "${result_paths[@]}"
+bash redteam/hardened/run_all.sh

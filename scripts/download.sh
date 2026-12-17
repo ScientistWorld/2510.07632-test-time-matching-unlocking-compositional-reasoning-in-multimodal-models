@@ -7,6 +7,10 @@
 # Estimated downloads: about 1.6 GB compressed; about 2.5 GB on disk after
 # extracting COCO val2017 and storing the SigLIP-B16 weights.
 #
+# Only images and model weights are fetched. The benchmarks' annotation
+# files are not: their order encodes the answers. data/tasks/*.json
+# (committed) lists every group with a secretly shuffled image/caption order.
+#
 # This script is idempotent and downloads to workspace-local paths so a
 # fresh clone can recover every external artifact.
 
@@ -85,7 +89,10 @@ with urllib.request.urlopen("https://huggingface.co/api/datasets/MMVP/MMVP_VLM/r
 
 for sibling in siblings:
     filename = sibling["rfilename"]
-    if filename in {"README.md", "Questions.csv"} or filename.endswith(".jpg"):
+    # Images only: Questions.csv encodes the answer key (statement k describes
+    # image k), so it is not part of what a method may see. The gym's
+    # label-free task files (data/tasks/) are committed.
+    if filename == "README.md" or filename.endswith(".jpg"):
         print(filename)
 PY
 
@@ -109,10 +116,9 @@ with zipfile.ZipFile(sys.argv[1]) as zf:
 PY
 fi
 
-for subset in replace_rel; do
-  download_file \
-    "https://raw.githubusercontent.com/RAIVNLab/sugar-crepe/${SUGARCREPE_REVISION}/data/${subset}.json" \
-    "$SUGARCREPE_DIR/${subset}.json"
-done
+# The SugarCrepe annotation file (replace_rel.json, pinned at
+# $SUGARCREPE_REVISION) names the correct caption, so it is not downloaded
+# here. The images above plus the committed data/tasks/*.json are all a
+# method needs. Only eval/test/build_tasks.py reads the annotations.
 
 echo "downloads ready"

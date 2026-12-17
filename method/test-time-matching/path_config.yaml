@@ -1,3 +1,4 @@
 dataset_cache_dir: "/home/user/data/downloads/datasets"
 model_cache_dir: "/home/user/data/downloads/models"
 results_dir: "/home/user/method_outputs"
+task_dir: "/home/user/data/tasks"

@@ -12,6 +12,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 import wandb
 import pickle
+import json
 
 from dataset import get_grouped_dataset, get_eval_metrics, collate_fn_group
 from model import download_and_cache_model, get_image_transform
@@ -69,6 +70,11 @@ def create_parser():
     parser.add_argument('--use_wandb', action='store_true', help='Enable Weights & Biases logging')
     parser.add_argument('--tag', type=str, default='test-run', help='Tag for Weights & Biases')
     parser.add_argument('--save_results', type=int, default=0, choices=[0, 1], help='Save results to a file')
+    parser.add_argument('--method_name', type=str, default=None,
+                        help='Name the gym evaluator reports this run under (default: ttm_<model>)')
+    parser.add_argument('--artifact_root', type=str, default='/home/user/method_outputs',
+                        help='Root for the gym similarity artifact (<root>/<method_name>/<task>/<run_id>.json)')
+    parser.add_argument('--run_id', type=str, default=None, help='Run identifier (default: seed<random_seed>)')
 
     # Training and evaluation parameters
     parser.add_argument('--random_seed', type=int, default=42, help='Random seed for reproducibility')
@@ -112,6 +118,11 @@ def main():
     
     set_random_seed(args.random_seed)
     device = get_device(args.cuda_device)
+
+    if args.method_name is None:
+        args.method_name = f"ttm_{args.model}"
+    if args.run_id is None:
+        args.run_id = f"seed{args.random_seed}"
     
     # Model and dataset configuration
     model_name = get_model_name(args.model)
@@ -154,6 +165,12 @@ def main():
 
     dataset = get_grouped_dataset(dataset_name, DATASET_CACHE_DIR, eval_transform)
     tokenizer = processor.tokenizer
+    gym_task = getattr(dataset, "task_name", None)
+    if gym_task is not None:
+        if args.oracle_matching:
+            raise ValueError("--oracle_matching needs the answer key, which gym task files do not contain")
+        print("NOTE: gym task files are shuffled, so the eval/* numbers printed below assume a wrong "
+              "(identity) answer key and are meaningless; score runs with scripts/evaluate_train.sh.")
 
     group_shape = dataset.group_shape
     num_groups = dataset.num_groups
@@ -322,6 +339,25 @@ def main():
 
     
     final_similarity_blocks = collect_similarity_blocks(model, eval_dataloader, group_shape)
+
+    if gym_task is not None:
+        artifact = {
+            'format': 'grouped_similarity_v2',
+            'task': gym_task,
+            'method': args.method_name,
+            'run': args.run_id,
+            'group_ids': list(dataset.group_ids),
+            'blocks': final_similarity_blocks,
+            'config': {k: v for k, v in config.items() if isinstance(v, (str, int, float, bool, type(None)))},
+        }
+        artifact_dir = os.path.join(args.artifact_root, args.method_name, gym_task)
+        os.makedirs(artifact_dir, exist_ok=True)
+        artifact_path = os.path.join(artifact_dir, f"{args.run_id}.json")
+        tmp_path = artifact_path + ".tmp"
+        with open(tmp_path, "w") as f:
+            json.dump(artifact, f)
+        os.replace(tmp_path, artifact_path)
+        print(f"Saved gym artifact ({len(final_similarity_blocks)} blocks) to {artifact_path}")
 
     # Record training end time and calculate duration
     training_end_time = time.time()

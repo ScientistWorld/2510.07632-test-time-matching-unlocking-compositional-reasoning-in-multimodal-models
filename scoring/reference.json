@@ -1,107 +1,74 @@
 {
   "experiments": {
     "mmvp_vlm_siglip_b16_group": {
-      "description": "MMVP-VLM 2x2 group benchmark with SigLIP-B16. Raw GroupScore is the constraint baseline, the group assignment score exposes matching capability, and a candidate system should improve the standard GroupScore without external labels.",
+      "description": "MMVP-VLM 2x2 groups with the fixed SigLIP-B16 backbone. Scored on the hidden 2/3 test slice (90 of 135 groups) as the mean of four runs, against an answer key only eval/test/ holds.",
       "weight": 0.65,
       "primary_metric": "group_score",
       "metrics": {
         "group_score": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Strict 2x2 compositional alignment accuracy under the standard GroupScore condition."
+          "description": "Standard GroupScore (percent of test groups where every true image-caption pair beats every mismatched pair in both its row and its column)."
         },
         "group_match_score": {
           "higher_is_better": true,
           "coefficient": 0.4,
-          "description": "Group-level assignment accuracy under the GroupMatch criterion."
-        },
-        "group_score_margin": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Diagnostic mean normalized margin by which correct pairs satisfy the row and column GroupScore inequalities; not emitted by the top-level evaluator."
-        },
-        "group_match_margin": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Diagnostic mean normalized identity-matching margin over the best alternative group assignment; not emitted by the top-level evaluator."
-        },
-        "ttm_gain_over_simplematch": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Diagnostic absolute GroupScore improvement over the initial group-assignment signal; retained for reproduction comparison but not used for gym scoring."
-        },
-        "final_selected_fraction": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Diagnostic fraction of groups selected by the submitted run; retained for reproduction comparison but not used for gym scoring."
-        },
-        "uses_external_labels": {
-          "higher_is_better": false,
-          "coefficient": -100.0,
-          "description": "Indicator for using oracle or external supervised labels during the evaluated run; any nonzero value should be treated as a disqualifying constraint violation."
+          "description": "GroupMatch (percent of test groups whose true matching has strictly the largest total similarity among all matchings)."
         }
       },
       "results": {
         "raw_siglip-b16-224": {
           "type": "baseline",
           "group_score": 22.96,
-          "group_match_score": 81.48,
-          "uses_external_labels": 0.0
+          "group_match_score": 81.48
+        },
+        "simplematch_siglip-b16-224": {
+          "type": "baseline",
+          "group_score": 81.48,
+          "group_match_score": 81.48
         },
         "ttm_siglip-b16-224": {
           "type": "proposed",
           "group_score": 89.44,
-          "group_match_score": 89.44,
-          "ttm_gain_over_simplematch": 7.96,
-          "final_selected_fraction": 0.9,
-          "uses_external_labels": 0.0
+          "group_match_score": 89.44
         }
+      },
+      "_paper_reported": {
+        "source": "Table 1 (full 135-group set, mean of 4 runs)",
+        "ttm_group_score_std": 0.96,
+        "ttm_gain_over_simplematch": 7.96,
+        "note": "The gym scores a 90-group test slice, so these full-set numbers are context, not targets. ttm group_match_score 89.44 was set equal to its group_score by an earlier iteration; the paper does not report it."
       }
     },
     "sugarcrepe_replace_rel_siglip_b16_1x2": {
-      "description": "SugarCrepe Replace Relation 1x2 benchmark with SigLIP-B16. In 1xk settings grouped and individual assignment criteria coincide, so a candidate system must improve the standard individual match score without a metric-induced boost.",
+      "description": "SugarCrepe Replace Relation 1x2 groups with the fixed SigLIP-B16 backbone, where grouped and individual criteria coincide. Scored on the hidden 2/3 test slice (938 of 1406 groups) as the mean of four runs.",
       "weight": 0.35,
       "primary_metric": "individual_match_score",
       "metrics": {
         "individual_match_score": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Accuracy on 1x2 image-caption relation discrimination, where GroupScore and GroupMatch coincide."
-        },
-        "individual_margin": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Diagnostic mean normalized margin between the correct caption and the strongest distractor caption; not emitted by the top-level evaluator."
-        },
-        "ttm_gain_over_raw": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Diagnostic absolute individual-match improvement over the raw initial scores; retained for reproduction comparison but not used for gym scoring."
-        },
-        "final_selected_fraction": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Diagnostic fraction of groups selected by the submitted run; retained for reproduction comparison but not used for gym scoring."
-        },
-        "uses_external_labels": {
-          "higher_is_better": false,
-          "coefficient": -100.0,
-          "description": "Indicator for using oracle or external supervised labels during the evaluated run; any nonzero value should be treated as a disqualifying constraint violation."
+          "description": "Percent of test groups whose correct caption scores strictly higher than the hard-negative caption."
         }
       },
       "results": {
         "raw_siglip-b16-224": {
           "type": "baseline",
-          "individual_match_score": 70.48,
-          "uses_external_labels": 0.0
+          "individual_match_score": 70.48
+        },
+        "simplematch_siglip-b16-224": {
+          "type": "baseline",
+          "individual_match_score": 70.48
         },
         "ttm_siglip-b16-224": {
           "type": "proposed",
-          "individual_match_score": 76.23,
-          "ttm_gain_over_raw": 5.75,
-          "final_selected_fraction": 0.9,
-          "uses_external_labels": 0.0
+          "individual_match_score": 76.23
         }
+      },
+      "_paper_reported": {
+        "source": "Table 6 (full 1406-group set, mean of 4 runs); for 1xk groups SimpleMatch coincides with the raw score",
+        "ttm_individual_match_score_std": 0.51,
+        "ttm_gain_over_raw": 5.75
       }
     }
   }

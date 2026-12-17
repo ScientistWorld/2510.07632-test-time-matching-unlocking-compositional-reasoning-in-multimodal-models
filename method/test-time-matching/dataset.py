@@ -25,6 +25,36 @@ with open("path_config.yaml", "r") as f:
     path_config = yaml.safe_load(f)
     MODEL_CACHE_DIR = path_config["model_cache_dir"]
     DATASET_CACHE_DIR = path_config["dataset_cache_dir"]
+    TASK_DIR = path_config.get("task_dir", "/home/user/data/tasks")
+
+# Gym benchmarks are read from label-free task files (data/tasks/<task>.json).
+# Their group, image and caption order is shuffled, so the ground-truth
+# matching is NOT the identity: it is hidden from the method entirely.
+TASK_FILES = {
+    "mmvp_vlm": "mmvp_vlm",
+    "sugarcrepe/replace_rel": "sugarcrepe_replace_rel",
+}
+
+
+def load_task_file(task_name):
+    path = os.path.join(TASK_DIR, f"{task_name}.json")
+    with open(path, "r") as f:
+        return json.load(f)
+
+
+def get_task_dataset(task_name, transform, dataset_name):
+    """GroupedDataset over a label-free gym task file (order as presented)."""
+    task = load_task_file(task_name)
+    image_root = os.path.join("/home/user", task["image_root"])
+    images, captions = [], []
+    for group in task["groups"]:
+        images.append(tuple(Image.open(os.path.join(image_root, rel)).convert("RGB").copy() for rel in group["images"]))
+        captions.append(tuple(group["captions"]))
+    print(f"Loaded task file {task_name}: {len(images)} groups of shape {tuple(task['group_shape'])}")
+    grouped = GroupedDataset(images, captions, transform, dataset_name)
+    grouped.group_ids = [group["id"] for group in task["groups"]]
+    grouped.task_name = task_name
+    return grouped
 
 
 def get_eval_metrics(group_shape, matching_method="group"):
@@ -124,6 +154,9 @@ def download_and_cache_dataset(dataset_name, datasets_cache_dir):
 
 @profile
 def get_grouped_dataset(dataset_name, datasets_cache_dir, transform):
+
+    if dataset_name in TASK_FILES:
+        return get_task_dataset(TASK_FILES[dataset_name], transform, dataset_name)
 
     if dataset_name == "stanfordnlp/colorswap":
         dataset = download_and_cache_dataset(dataset_name, datasets_cache_dir)

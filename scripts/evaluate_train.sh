@@ -1,24 +1,16 @@
 #!/bin/bash
-# Visible train-slice evaluator.
-#
-# Mirrors scripts/evaluate.sh's artifact interface: pass one or more saved
-# .pkl result artifacts, or pass no arguments to score the most recent
-# reproduction list when available. Writes scoring/scores_train.json.
+# Visible train slice. Takes no arguments: scores every method whose
+# artifacts are under method_outputs/ on the train groups (whose answers are
+# public in eval/train/labels.json) and writes scoring/scores_train.json.
 
-set -e
+set -euo pipefail
 
 cd /home/user
-
 mkdir -p scoring
+rm -f scoring/scores_train.json scoring/scores_train.json.tmp
 
-result_list="tmp/reproduce_results.txt"
-if [ ! -s "$result_list" ] && [ -s tmp/current_ttm_results.txt ]; then
-  result_list="tmp/current_ttm_results.txt"
+if [ "$#" -gt 0 ]; then
+  echo "[evaluate_train] arguments are ignored; every method on disk is scored" >&2
 fi
 
-if [ "$#" -lt 1 ] && [ -s "$result_list" ]; then
-  mapfile -t result_paths < "$result_list"
-  python3 eval/train/evaluate.py --output scoring/scores_train.json "${result_paths[@]}"
-else
-  python3 eval/train/evaluate.py --output scoring/scores_train.json "$@"
-fi
+python3 eval/train/evaluate.py --output scoring/scores_train.json

@@ -1,26 +1,25 @@
 # Evaluation Targets
 
+All targets are measured on the hidden test slice by `scripts/evaluate_test.sh` (no arguments; every method under `method_outputs/` is scored), as the mean of four runs. `scripts/evaluate_train.sh` reports the same metrics on the visible train slice.
+
 ## Primary: mmvp_vlm_siglip_b16_group
 
-Tests whether a system improves grouped image-caption compositional matching on the MMVP-VLM benchmark with a fixed SigLIP-B16 backbone.
-- **Metric**: `group_score` (higher is better)
-- **Run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`
+Strict compositional alignment on MMVP-VLM 2x2 groups with the fixed SigLIP-B16 backbone.
+- **Metric**: `group_score` (higher is better, coefficient 1.0)
+- **Run**: `bash scripts/reproduce.sh`, then `bash scripts/evaluate_test.sh`
 
-## Constraint: mmvp_vlm_siglip_b16_group
+## Matching capability: mmvp_vlm_siglip_b16_group
 
-Tests that improvement is not obtained by using hidden labels or supervised annotations outside the allowed benchmark inputs.
-- **Metric**: `uses_external_labels` (lower is better)
-- **Run**: `bash scripts/evaluate.sh <result.pkl>`
+Whether the system's preferred one-to-one assignment of each group is the correct one.
+- **Metric**: `group_match_score` (higher is better, coefficient 0.4)
 
-## Matching Capability: mmvp_vlm_siglip_b16_group
+## Additional setting: sugarcrepe_replace_rel_siglip_b16_1x2
 
-Tests whether the candidate system preserves or improves the group-level assignment signal on the same benchmark.
-- **Metric**: `group_match_score` (higher is better)
-- **Run**: `bash scripts/evaluate.sh <result.pkl>`
+Caption discrimination on 1x2 relation edits. With one image per group, a different assignment rule cannot add anything, so this checks that gains come from better discrimination.
+- **Metric**: `individual_match_score` (higher is better, coefficient 1.0)
 
-## Additional Setting: sugarcrepe_replace_rel_siglip_b16_1x2
+## Constraints (enforced by construction, not scored)
 
-Tests whether a submitted system improves a 1x2 compositional benchmark where grouped and individual assignment criteria are the same, so gains cannot come from changing the matching metric.
-- **Metric**: `individual_match_score` (higher is better)
-- **Constraint**: `uses_external_labels` must remain 0.0
-- **Run**: `bash scripts/reproduce.sh`, or provide a compatible result artifact to `bash scripts/evaluate.sh`
+- **No labels.** The answers to the test groups exist only inside the hidden test. The task files the system reads list each group's images and captions in a secretly shuffled order, so the data order carries no answer. Reading the benchmarks' public annotation files, or using the train-slice answers inside a system, breaks the paper's no-supervision claim. A separate grader checks submissions for this.
+- **Fixed backbone, fixed data.** Same pretrained SigLIP-B16 and the same benchmark groups for every method (see `CONSTRAINTS.md`).
+- **Fixed test size.** Every group of the test slice and four runs per method. Fewer runs, missing groups or malformed values score 0, never higher.

@@ -1,10 +1,15 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Run the paper's method (Test-Time Matching) once, on one gym task.
 #
-# This script trains/runs the paper's method using code in method/.
+# Settings come from environment variables (see scripts/ttm_settings.sh for
+# the paper's per-task values); any extra arguments are appended to the
+# main.py command line and override the defaults.
+#
+# Writes <TTM_ARTIFACT_ROOT>/<TTM_METHOD_NAME>/<task>/seed<TTM_SEED>.json,
+# the artifact format scored by scripts/evaluate_{train,test}.sh.
 #
 # Usage:
-#   bash scripts/method.sh
+#   TTM_DATASET=mmvp_vlm TTM_SEED=0 bash scripts/method.sh [extra main.py args]
 
 set -e
 
@@ -14,7 +19,7 @@ mkdir -p method_outputs
 
 cd /home/user/method/test-time-matching
 
-python3 main.py \
+python3 "${TTM_ENTRY:-main.py}" \
     --model "${TTM_MODEL:-siglip-b16-224}" \
     --dataset "${TTM_DATASET:-mmvp_vlm}" \
     --iterations "${TTM_ITERATIONS:-10}" \
@@ -35,11 +40,11 @@ python3 main.py \
     --weight_decay 0.05 \
     --keep_opt_states 0 \
     --save_results 1 \
-    --random_seed "${TTM_SEED:-42}" \
+    --random_seed "${TTM_SEED:-0}" \
     --num_workers "${TTM_NUM_WORKERS:-4}" \
     --prefetch_factor 2 \
-    --eval_interval "${TTM_EVAL_INTERVAL:-20}"
-
-cd /home/user
-latest_result="$(python3 eval/find_latest_result.py)"
-bash scripts/evaluate.sh "$latest_result"
+    --eval_interval "${TTM_EVAL_INTERVAL:-20}" \
+    --cuda_device "${TTM_CUDA_DEVICE:-0}" \
+    --method_name "${TTM_METHOD_NAME:-ttm_siglip-b16-224}" \
+    --artifact_root "${TTM_ARTIFACT_ROOT:-/home/user/method_outputs}" \
+    "$@"

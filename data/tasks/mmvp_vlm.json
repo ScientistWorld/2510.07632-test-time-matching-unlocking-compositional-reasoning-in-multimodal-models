@@ -1,0 +1,1497 @@
+{
+ "task": "mmvp_vlm",
+ "group_shape": [
+  2,
+  2
+ ],
+ "image_root": "data/downloads/datasets",
+ "num_groups": 135,
+ "note": "Image and caption order inside each group is arbitrary. Similarity blocks must be written in this file's group order, with rows = images and columns = captions in the order listed here.",
+ "groups": [
+  {
+   "id": "mm0000",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Color/157.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Color/158.jpg"
+   ],
+   "captions": [
+    "black keyboard",
+    "white keyboard"
+   ]
+  },
+  {
+   "id": "mm0001",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/262.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/261.jpg"
+   ],
+   "captions": [
+    "side view of a person",
+    "back view of a person"
+   ]
+  },
+  {
+   "id": "mm0002",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Orientation/19.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Orientation/20.jpg"
+   ],
+   "captions": [
+    "house in front",
+    "house at the end"
+   ]
+  },
+  {
+   "id": "mm0003",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/State/83.jpg",
+    "mmvp_vlm/MLLM_VLM Images/State/84.jpg"
+   ],
+   "captions": [
+    "ground dry",
+    "ground wet"
+   ]
+  },
+  {
+   "id": "mm0004",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Spatial/147.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Spatial/148.jpg"
+   ],
+   "captions": [
+    "knife stand up",
+    "knife lay flat"
+   ]
+  },
+  {
+   "id": "mm0005",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/253.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/254.jpg"
+   ],
+   "captions": [
+    "wine glass from top-down view",
+    "wine glass from bottom-up view"
+   ]
+  },
+  {
+   "id": "mm0006",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Text/228.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Text/227.jpg"
+   ],
+   "captions": [
+    "\"11:59\"",
+    "\"11:54\""
+   ]
+  },
+  {
+   "id": "mm0007",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Color/163.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Color/164.jpg"
+   ],
+   "captions": [
+    "black remote control",
+    "white remote control"
+   ]
+  },
+  {
+   "id": "mm0008",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Text/219.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Text/220.jpg"
+   ],
+   "captions": [
+    "bottoms are \"1239816889\"",
+    "bottoms are \"1108764527\""
+   ]
+  },
+  {
+   "id": "mm0009",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Orientation/24.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Orientation/23.jpg"
+   ],
+   "captions": [
+    "a snake facing up",
+    "a snake facing forward"
+   ]
+  },
+  {
+   "id": "mm0010",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Color/172.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Color/171.jpg"
+   ],
+   "captions": [
+    "light blue sky",
+    "dark blue sky"
+   ]
+  },
+  {
+   "id": "mm0011",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Presence/58.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Presence/57.jpg"
+   ],
+   "captions": [
+    "a minion smiling without tongue out",
+    "a minion smiling with tongue out"
+   ]
+  },
+  {
+   "id": "mm0012",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Orientation/30.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Orientation/29.jpg"
+   ],
+   "captions": [
+    "a duck facing left",
+    "a duck facing right"
+   ]
+  },
+  {
+   "id": "mm0013",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Text/216.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Text/215.jpg"
+   ],
+   "captions": [
+    "points at \"80\"",
+    "points at \"0\""
+   ]
+  },
+  {
+   "id": "mm0014",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Spatial/127.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Spatial/128.jpg"
+   ],
+   "captions": [
+    "kiwi on upper part of the image",
+    "kiwi on lower part of the image"
+   ]
+  },
+  {
+   "id": "mm0015",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/255.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/256.jpg"
+   ],
+   "captions": [
+    "long-shot of a spider",
+    "medium-shot of a spider"
+   ]
+  },
+  {
+   "id": "mm0016",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Presence/40.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Presence/39.jpg"
+   ],
+   "captions": [
+    "no decorations on the egg",
+    "decorations on the egg"
+   ]
+  },
+  {
+   "id": "mm0017",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Quantity/104.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Quantity/103.jpg"
+   ],
+   "captions": [
+    "2 drinks",
+    "1 drink"
+   ]
+  },
+  {
+   "id": "mm0018",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Color/177.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Color/178.jpg"
+   ],
+   "captions": [
+    "hearts with white edges",
+    "hearts with dark-color edges"
+   ]
+  },
+  {
+   "id": "mm0019",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Color/175.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Color/176.jpg"
+   ],
+   "captions": [
+    "only one color of grape",
+    "different colors of grapes"
+   ]
+  },
+  {
+   "id": "mm0020",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Text/233.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Text/234.jpg"
+   ],
+   "captions": [
+    "minute hand closer to \"1\"",
+    "minute hand closer to \"12\""
+   ]
+  },
+  {
+   "id": "mm0021",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Orientation/17.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Orientation/18.jpg"
+   ],
+   "captions": [
+    "flowers on the right",
+    "flowers on the left"
+   ]
+  },
+  {
+   "id": "mm0022",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Quantity/98.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Quantity/97.jpg"
+   ],
+   "captions": [
+    "3 people",
+    "4 people"
+   ]
+  },
+  {
+   "id": "mm0023",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/181.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/182.jpg"
+   ],
+   "captions": [
+    "christmas-tree shaped gingerbread",
+    "people shaped gingerbread"
+   ]
+  },
+  {
+   "id": "mm0024",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Spatial/150.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Spatial/149.jpg"
+   ],
+   "captions": [
+    "shoes placed one on top of another",
+    "shoes placed side by side"
+   ]
+  },
+  {
+   "id": "mm0025",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Quantity/105.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Quantity/106.jpg"
+   ],
+   "captions": [
+    "1 wheel",
+    "2 wheels"
+   ]
+  },
+  {
+   "id": "mm0026",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Quantity/111.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Quantity/112.jpg"
+   ],
+   "captions": [
+    "both eyes of the cat",
+    "one eye of the cat"
+   ]
+  },
+  {
+   "id": "mm0027",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/State/80.jpg",
+    "mmvp_vlm/MLLM_VLM Images/State/79.jpg"
+   ],
+   "captions": [
+    "pouring olive oil",
+    "still olive oil"
+   ]
+  },
+  {
+   "id": "mm0028",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Color/154.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Color/153.jpg"
+   ],
+   "captions": [
+    "pink shoes",
+    "black shoes"
+   ]
+  },
+  {
+   "id": "mm0029",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Text/237.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Text/238.jpg"
+   ],
+   "captions": [
+    "key \"3\"",
+    "key \"b\""
+   ]
+  },
+  {
+   "id": "mm0030",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Spatial/137.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Spatial/138.jpg"
+   ],
+   "captions": [
+    "animal outside the basket",
+    "animal inside the basket"
+   ]
+  },
+  {
+   "id": "mm0031",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/270.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/269.jpg"
+   ],
+   "captions": [
+    "child facing the camera",
+    "child in profile to the camera"
+   ]
+  },
+  {
+   "id": "mm0032",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Orientation/28.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Orientation/27.jpg"
+   ],
+   "captions": [
+    "a bird flapping upward",
+    "a bird flapping downward"
+   ]
+  },
+  {
+   "id": "mm0033",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Text/218.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Text/217.jpg"
+   ],
+   "captions": [
+    "a sign says \"Closed\"",
+    "a sign says \"We're Closed\""
+   ]
+  },
+  {
+   "id": "mm0034",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Text/229.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Text/230.jpg"
+   ],
+   "captions": [
+    "letter \"M\" in the bottom left",
+    "letter \"N\" in the bottom left"
+   ]
+  },
+  {
+   "id": "mm0035",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/State/63.jpg",
+    "mmvp_vlm/MLLM_VLM Images/State/64.jpg"
+   ],
+   "captions": [
+    "eggs placed on the ground",
+    "eggs placed in a basket"
+   ]
+  },
+  {
+   "id": "mm0036",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/190.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/189.jpg"
+   ],
+   "captions": [
+    "a slices of bread",
+    "a whole loaf of bread"
+   ]
+  },
+  {
+   "id": "mm0037",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Text/226.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Text/225.jpg"
+   ],
+   "captions": [
+    "\"SUGAR\"",
+    "\"UGA\""
+   ]
+  },
+  {
+   "id": "mm0038",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Orientation/7.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Orientation/8.jpg"
+   ],
+   "captions": [
+    "a butterfly facing right",
+    "a butterfly facing left"
+   ]
+  },
+  {
+   "id": "mm0039",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Spatial/145.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Spatial/146.jpg"
+   ],
+   "captions": [
+    "eggs in the bottom right corner",
+    "eggs in the bottom left corner"
+   ]
+  },
+  {
+   "id": "mm0040",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/State/69.jpg",
+    "mmvp_vlm/MLLM_VLM Images/State/70.jpg"
+   ],
+   "captions": [
+    "sun shining",
+    "many clouds"
+   ]
+  },
+  {
+   "id": "mm0041",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Presence/44.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Presence/43.jpg"
+   ],
+   "captions": [
+    "no broccoli in the image",
+    "a broccoli in the image"
+   ]
+  },
+  {
+   "id": "mm0042",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Text/240.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Text/239.jpg"
+   ],
+   "captions": [
+    "letters above the space are \"XCVBN\"",
+    "letters above the space are \"VBN\""
+   ]
+  },
+  {
+   "id": "mm0043",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Quantity/118.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Quantity/117.jpg"
+   ],
+   "captions": [
+    "more than one tree",
+    "one tree"
+   ]
+  },
+  {
+   "id": "mm0044",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/State/68.jpg",
+    "mmvp_vlm/MLLM_VLM Images/State/67.jpg"
+   ],
+   "captions": [
+    "family walking with bikes",
+    "family riding bikes"
+   ]
+  },
+  {
+   "id": "mm0045",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Text/223.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Text/224.jpg"
+   ],
+   "captions": [
+    "hour hand points at 8",
+    "hour hand points at 10"
+   ]
+  },
+  {
+   "id": "mm0046",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Spatial/133.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Spatial/134.jpg"
+   ],
+   "captions": [
+    "light directly above the bed",
+    "light adjacently above the bed"
+   ]
+  },
+  {
+   "id": "mm0047",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Presence/51.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Presence/52.jpg"
+   ],
+   "captions": [
+    "people holding something",
+    "people not holding something"
+   ]
+  },
+  {
+   "id": "mm0048",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Color/180.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Color/179.jpg"
+   ],
+   "captions": [
+    "chicken with black body",
+    "chicken with red body"
+   ]
+  },
+  {
+   "id": "mm0049",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Presence/49.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Presence/50.jpg"
+   ],
+   "captions": [
+    "no blueberry in the image",
+    "blueberry in the image"
+   ]
+  },
+  {
+   "id": "mm0050",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/243.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/244.jpg"
+   ],
+   "captions": [
+    "top view of corn",
+    "close-up view of corn"
+   ]
+  },
+  {
+   "id": "mm0051",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/State/65.jpg",
+    "mmvp_vlm/MLLM_VLM Images/State/66.jpg"
+   ],
+   "captions": [
+    "buildings during sunset",
+    "buildings during the day"
+   ]
+  },
+  {
+   "id": "mm0052",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Spatial/130.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Spatial/129.jpg"
+   ],
+   "captions": [
+    "female on top of male",
+    "female on the left of male"
+   ]
+  },
+  {
+   "id": "mm0053",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Orientation/12.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Orientation/11.jpg"
+   ],
+   "captions": [
+    "shoes on the right",
+    "shoes on the left"
+   ]
+  },
+  {
+   "id": "mm0054",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Orientation/3.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Orientation/4.jpg"
+   ],
+   "captions": [
+    "a car facing back",
+    "a car facing front"
+   ]
+  },
+  {
+   "id": "mm0055",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Color/169.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Color/170.jpg"
+   ],
+   "captions": [
+    "snowman with silver hat",
+    "snowman with black hat"
+   ]
+  },
+  {
+   "id": "mm0056",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Text/211.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Text/212.jpg"
+   ],
+   "captions": [
+    "A poster says \"Happy Easter\"",
+    "A poster says \"Happy Easter!\""
+   ]
+  },
+  {
+   "id": "mm0057",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Presence/48.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Presence/47.jpg"
+   ],
+   "captions": [
+    "coffee beans around",
+    "no coffee beans around"
+   ]
+  },
+  {
+   "id": "mm0058",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/191.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/192.jpg"
+   ],
+   "captions": [
+    "easter egg with flat pattern",
+    "easter egg with raised pattern"
+   ]
+  },
+  {
+   "id": "mm0059",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/State/73.jpg",
+    "mmvp_vlm/MLLM_VLM Images/State/74.jpg"
+   ],
+   "captions": [
+    "duck standing",
+    "duck floating"
+   ]
+  },
+  {
+   "id": "mm0060",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Presence/36.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Presence/35.jpg"
+   ],
+   "captions": [
+    "apples in the image",
+    "no apples in the image"
+   ]
+  },
+  {
+   "id": "mm0061",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/198.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/197.jpg"
+   ],
+   "captions": [
+    "egg with bunny painted",
+    "egg with dots painted"
+   ]
+  },
+  {
+   "id": "mm0062",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Color/173.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Color/174.jpg"
+   ],
+   "captions": [
+    "people sitting on black chairs",
+    "people sitting on white chairs"
+   ]
+  },
+  {
+   "id": "mm0063",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/State/89.jpg",
+    "mmvp_vlm/MLLM_VLM Images/State/90.jpg"
+   ],
+   "captions": [
+    "snake head coiled",
+    "snake head extended"
+   ]
+  },
+  {
+   "id": "mm0064",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/246.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/245.jpg"
+   ],
+   "captions": [
+    "side view of the duck",
+    "front view of the duck"
+   ]
+  },
+  {
+   "id": "mm0065",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Color/159.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Color/160.jpg"
+   ],
+   "captions": [
+    "butterfly on the purple flower",
+    "butterfly on the pink flower"
+   ]
+  },
+  {
+   "id": "mm0066",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Quantity/102.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Quantity/101.jpg"
+   ],
+   "captions": [
+    "3 eggs",
+    "4 eggs"
+   ]
+  },
+  {
+   "id": "mm0067",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Presence/32.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Presence/31.jpg"
+   ],
+   "captions": [
+    "a helmet",
+    "no helmet"
+   ]
+  },
+  {
+   "id": "mm0068",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/State/78.jpg",
+    "mmvp_vlm/MLLM_VLM Images/State/77.jpg"
+   ],
+   "captions": [
+    "light on the keyboard",
+    "no light on the keyboard"
+   ]
+  },
+  {
+   "id": "mm0069",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Orientation/21.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Orientation/22.jpg"
+   ],
+   "captions": [
+    "a dog facing right",
+    "a dog facing left"
+   ]
+  },
+  {
+   "id": "mm0070",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Presence/46.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Presence/45.jpg"
+   ],
+   "captions": [
+    "doors in the back",
+    "no doors in the back"
+   ]
+  },
+  {
+   "id": "mm0071",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Quantity/94.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Quantity/93.jpg"
+   ],
+   "captions": [
+    "3 drinks",
+    "4 drinks"
+   ]
+  },
+  {
+   "id": "mm0072",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Spatial/132.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Spatial/131.jpg"
+   ],
+   "captions": [
+    "a house on the right of the tree",
+    "a house between two trees"
+   ]
+  },
+  {
+   "id": "mm0073",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Orientation/16.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Orientation/15.jpg"
+   ],
+   "captions": [
+    "a car away from the camera",
+    "a car towards the camera"
+   ]
+  },
+  {
+   "id": "mm0074",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/State/88.jpg",
+    "mmvp_vlm/MLLM_VLM Images/State/87.jpg"
+   ],
+   "captions": [
+    "woman about to bump the volleyball",
+    "woman about to set the volleyball"
+   ]
+  },
+  {
+   "id": "mm0075",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Orientation/13.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Orientation/14.jpg"
+   ],
+   "captions": [
+    "person facing right",
+    "person facing left"
+   ]
+  },
+  {
+   "id": "mm0076",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Presence/60.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Presence/59.jpg"
+   ],
+   "captions": [
+    "easter eggs with pattern",
+    "easter eggs without pattern"
+   ]
+  },
+  {
+   "id": "mm0077",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Presence/33.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Presence/34.jpg"
+   ],
+   "captions": [
+    "snowman without clothes",
+    "snowman with clothes"
+   ]
+  },
+  {
+   "id": "mm0078",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/266.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/265.jpg"
+   ],
+   "captions": [
+    "photo of coffee from side",
+    "photo of coffee from top"
+   ]
+  },
+  {
+   "id": "mm0079",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/184.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/183.jpg"
+   ],
+   "captions": [
+    "uneven road surface",
+    "smooth road surface"
+   ]
+  },
+  {
+   "id": "mm0080",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/202.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/201.jpg"
+   ],
+   "captions": [
+    "elephant with curved trunks",
+    "elephant with straight trunks"
+   ]
+  },
+  {
+   "id": "mm0081",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Quantity/99.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Quantity/100.jpg"
+   ],
+   "captions": [
+    "1 drink",
+    "2 drinks"
+   ]
+  },
+  {
+   "id": "mm0082",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Quantity/113.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Quantity/114.jpg"
+   ],
+   "captions": [
+    "both eyes of the eagle",
+    "one eye of the eagle"
+   ]
+  },
+  {
+   "id": "mm0083",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Spatial/126.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Spatial/125.jpg"
+   ],
+   "captions": [
+    "moon on the upper left of the castle",
+    "moon on top of the castle"
+   ]
+  },
+  {
+   "id": "mm0084",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Spatial/141.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Spatial/142.jpg"
+   ],
+   "captions": [
+    "Christmas tree in front of a window",
+    "Christmas tree between two windows"
+   ]
+  },
+  {
+   "id": "mm0085",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Text/213.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Text/214.jpg"
+   ],
+   "captions": [
+    "letter \"Q\" in it",
+    "letter \"X\" in it"
+   ]
+  },
+  {
+   "id": "mm0086",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/State/82.jpg",
+    "mmvp_vlm/MLLM_VLM Images/State/81.jpg"
+   ],
+   "captions": [
+    "lock unlocked",
+    "lock locked"
+   ]
+  },
+  {
+   "id": "mm0087",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Text/221.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Text/222.jpg"
+   ],
+   "captions": [
+    "A poster says \"APPY EASTE\"",
+    "A poster says \"Happy Easter!\""
+   ]
+  },
+  {
+   "id": "mm0088",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/187.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/188.jpg"
+   ],
+   "captions": [
+    "a mechanical weight",
+    "a electric weight"
+   ]
+  },
+  {
+   "id": "mm0089",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Quantity/109.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Quantity/110.jpg"
+   ],
+   "captions": [
+    "containing 5 tomatoes",
+    "containing 4 tomatoes"
+   ]
+  },
+  {
+   "id": "mm0090",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/210.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/209.jpg"
+   ],
+   "captions": [
+    "a jar of drink",
+    "a glass of drink"
+   ]
+  },
+  {
+   "id": "mm0091",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/247.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/248.jpg"
+   ],
+   "captions": [
+    "words shown directly to the camera",
+    "words shown at an angle to the camera"
+   ]
+  },
+  {
+   "id": "mm0092",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/259.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/260.jpg"
+   ],
+   "captions": [
+    "flowers seen from above",
+    "flowers seen from the side"
+   ]
+  },
+  {
+   "id": "mm0093",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/199.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/200.jpg"
+   ],
+   "captions": [
+    "some fruits cut in half",
+    "uncut fruits"
+   ]
+  },
+  {
+   "id": "mm0094",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/196.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/195.jpg"
+   ],
+   "captions": [
+    "a butterfly with wings open",
+    "a butterfly with wings closed"
+   ]
+  },
+  {
+   "id": "mm0095",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/258.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/257.jpg"
+   ],
+   "captions": [
+    "front view of the rabbit",
+    "side view of the rabbit"
+   ]
+  },
+  {
+   "id": "mm0096",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/251.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/252.jpg"
+   ],
+   "captions": [
+    "a long shot of the elephant",
+    "a close-up shot of the elephant"
+   ]
+  },
+  {
+   "id": "mm0097",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/241.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/242.jpg"
+   ],
+   "captions": [
+    "eagle from front view",
+    "eagle from side view"
+   ]
+  },
+  {
+   "id": "mm0098",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/263.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/264.jpg"
+   ],
+   "captions": [
+    "back view of a family",
+    "front view of a family"
+   ]
+  },
+  {
+   "id": "mm0099",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Text/235.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Text/236.jpg"
+   ],
+   "captions": [
+    "numbers \"226\" on the bus",
+    "numbers \"224\" on the bus"
+   ]
+  },
+  {
+   "id": "mm0100",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Spatial/123.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Spatial/124.jpg"
+   ],
+   "captions": [
+    "female on the left of male",
+    "male on the left of female"
+   ]
+  },
+  {
+   "id": "mm0101",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Quantity/116.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Quantity/115.jpg"
+   ],
+   "captions": [
+    "more than one red apple",
+    "one red apple"
+   ]
+  },
+  {
+   "id": "mm0102",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Quantity/108.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Quantity/107.jpg"
+   ],
+   "captions": [
+    "4 eggs",
+    "5 eggs"
+   ]
+  },
+  {
+   "id": "mm0103",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Spatial/121.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Spatial/122.jpg"
+   ],
+   "captions": [
+    "a rabbit in the middle of the eggs",
+    "a rabbit on the left of the eggs"
+   ]
+  },
+  {
+   "id": "mm0104",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/186.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/185.jpg"
+   ],
+   "captions": [
+    "glasses of juice",
+    "jars of juice"
+   ]
+  },
+  {
+   "id": "mm0105",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/State/72.jpg",
+    "mmvp_vlm/MLLM_VLM Images/State/71.jpg"
+   ],
+   "captions": [
+    "people standing",
+    "people running"
+   ]
+  },
+  {
+   "id": "mm0106",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/State/86.jpg",
+    "mmvp_vlm/MLLM_VLM Images/State/85.jpg"
+   ],
+   "captions": [
+    "door on the truck open",
+    "door on the truck closed"
+   ]
+  },
+  {
+   "id": "mm0107",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Quantity/92.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Quantity/91.jpg"
+   ],
+   "captions": [
+    "4 eggs",
+    "2 eggs"
+   ]
+  },
+  {
+   "id": "mm0108",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/193.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/194.jpg"
+   ],
+   "captions": [
+    "a slice of cake",
+    "a cake with a slice missing"
+   ]
+  },
+  {
+   "id": "mm0109",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Quantity/96.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Quantity/95.jpg"
+   ],
+   "captions": [
+    "7 eggs",
+    "4 eggs"
+   ]
+  },
+  {
+   "id": "mm0110",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Color/155.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Color/156.jpg"
+   ],
+   "captions": [
+    "yellow lock",
+    "black lock"
+   ]
+  },
+  {
+   "id": "mm0111",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Orientation/2.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Orientation/1.jpg"
+   ],
+   "captions": [
+    "a rabbit facing right",
+    "a rabbit facing left"
+   ]
+  },
+  {
+   "id": "mm0112",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/268.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/267.jpg"
+   ],
+   "captions": [
+    "top view of an apple",
+    "eye level view of an apple"
+   ]
+  },
+  {
+   "id": "mm0113",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Color/161.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Color/162.jpg"
+   ],
+   "captions": [
+    "corn with white and yellow kernels",
+    "corn with only yellow kernels"
+   ]
+  },
+  {
+   "id": "mm0114",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Color/151.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Color/152.jpg"
+   ],
+   "captions": [
+    "a sign with red background",
+    "a sign with black background"
+   ]
+  },
+  {
+   "id": "mm0115",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Presence/56.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Presence/55.jpg"
+   ],
+   "captions": [
+    "no drinks on the table",
+    "drinks on the table"
+   ]
+  },
+  {
+   "id": "mm0116",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Spatial/136.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Spatial/135.jpg"
+   ],
+   "captions": [
+    "butterfly on top of the flower",
+    "butterfly under the flower"
+   ]
+  },
+  {
+   "id": "mm0117",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/208.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/207.jpg"
+   ],
+   "captions": [
+    "center of the flower indenting",
+    "center of the flower protruding"
+   ]
+  },
+  {
+   "id": "mm0118",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Spatial/140.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Spatial/139.jpg"
+   ],
+   "captions": [
+    "glasses on the right of the slipper",
+    "glasses on the left of the slipper"
+   ]
+  },
+  {
+   "id": "mm0119",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Presence/42.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Presence/41.jpg"
+   ],
+   "captions": [
+    "tulips",
+    "no tulips"
+   ]
+  },
+  {
+   "id": "mm0120",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Quantity/119.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Quantity/120.jpg"
+   ],
+   "captions": [
+    "animal with 6 legs",
+    "animal with 8 legs"
+   ]
+  },
+  {
+   "id": "mm0121",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/249.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Camera Perspective/250.jpg"
+   ],
+   "captions": [
+    "a bottom-up view of the ambulance",
+    "a front view of the ambulance"
+   ]
+  },
+  {
+   "id": "mm0122",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Orientation/10.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Orientation/9.jpg"
+   ],
+   "captions": [
+    "a toy rabbit in the middle",
+    "a toy rabbit on the left"
+   ]
+  },
+  {
+   "id": "mm0123",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Orientation/5.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Orientation/6.jpg"
+   ],
+   "captions": [
+    "a rabbit facing front",
+    "a rabbit facing right"
+   ]
+  },
+  {
+   "id": "mm0124",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/State/62.jpg",
+    "mmvp_vlm/MLLM_VLM Images/State/61.jpg"
+   ],
+   "captions": [
+    "butterfly with wings open",
+    "butterfly with wings closed"
+   ]
+  },
+  {
+   "id": "mm0125",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Spatial/144.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Spatial/143.jpg"
+   ],
+   "captions": [
+    "juice and carrots on the same level of a surface",
+    "juice and carrots on different levels of the surface"
+   ]
+  },
+  {
+   "id": "mm0126",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Color/167.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Color/168.jpg"
+   ],
+   "captions": [
+    "blue motorcycle",
+    "grey motorcycle"
+   ]
+  },
+  {
+   "id": "mm0127",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Orientation/25.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Orientation/26.jpg"
+   ],
+   "captions": [
+    "a needle facing up",
+    "a needle facing down"
+   ]
+  },
+  {
+   "id": "mm0128",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/204.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/203.jpg"
+   ],
+   "captions": [
+    "dog's ears are drooping",
+    "dog's ears are erect"
+   ]
+  },
+  {
+   "id": "mm0129",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Color/165.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Color/166.jpg"
+   ],
+   "captions": [
+    "person in blue clothes",
+    "person in white clothes"
+   ]
+  },
+  {
+   "id": "mm0130",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/State/75.jpg",
+    "mmvp_vlm/MLLM_VLM Images/State/76.jpg"
+   ],
+   "captions": [
+    "violin in still",
+    "violin being played"
+   ]
+  },
+  {
+   "id": "mm0131",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Text/231.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Text/232.jpg"
+   ],
+   "captions": [
+    "center says \"OK/SELECT\"",
+    "center says \"OK\""
+   ]
+  },
+  {
+   "id": "mm0132",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Presence/54.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Presence/53.jpg"
+   ],
+   "captions": [
+    "empty on the wall behind the bed",
+    "a painting on the wall behind the bed"
+   ]
+  },
+  {
+   "id": "mm0133",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/206.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Structural Character/205.jpg"
+   ],
+   "captions": [
+    "sparse webs",
+    "dense webs"
+   ]
+  },
+  {
+   "id": "mm0134",
+   "images": [
+    "mmvp_vlm/MLLM_VLM Images/Presence/37.jpg",
+    "mmvp_vlm/MLLM_VLM Images/Presence/38.jpg"
+   ],
+   "captions": [
+    "no bars of chocolates",
+    "bars of chocolates"
+   ]
+  }
+ ]
+}

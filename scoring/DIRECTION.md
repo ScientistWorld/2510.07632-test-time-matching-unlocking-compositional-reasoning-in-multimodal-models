@@ -2,16 +2,16 @@
 
 ## Research Problem
 
-This benchmark is about improving compositional image-caption matching in grouped multimodal reasoning tasks under fixed pretrained-model and fixed-data conditions.
+This benchmark is about improving compositional image-caption matching in grouped multimodal reasoning tasks under fixed pretrained-model and fixed-data conditions, without any labels.
 
 ## Direction
 
-Future work should improve how a system scores and ranks the provided image-caption candidates for the fixed benchmark groups. The goal is better compositional alignment under the same model, data, and evaluation interface, not better performance from additional supervision or larger external resources.
+Future work should improve how a system scores the provided image-caption candidates of the fixed benchmark groups. The system may use the unlabeled benchmark itself, all of its groups, in any way. The goal is better compositional alignment under the same model, data and evaluation interface. Better performance from additional supervision or larger external resources does not count.
 
 ## Approach Scope
 
-Scientists may change the scoring, calibration, or optimization strategy used to produce the submitted per-group similarity matrices. Submissions must use only the provided benchmark inputs and fixed pretrained backbone, and must be compatible with the artifact format consumed by `scripts/evaluate.sh`.
+Scientists may change the scoring, calibration, adaptation or optimization procedure that produces the submitted per-group similarity matrices, and any decision rule applied to them. Submissions must use only the provided task files, their images and the fixed pretrained backbone, and must write the artifact format read by `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh`.
 
 ## Out of Bounds
 
-Replacing the fixed benchmark task with a labeled training task, using hidden labels, adding external image-caption data, switching to a larger model, or using an MLLM as a separate judge is out of scope. Those changes would sidestep the paper's claim rather than improve it.
+The following sidestep the problem rather than improve it: using any labels (including the train-slice answers or the benchmarks' public annotation files), adding external image-caption data, switching to a larger model, or using an MLLM as a separate judge.

@@ -1,25 +1,17 @@
 #!/bin/bash
-# Held-out test-slice evaluator.
-#
-# Mirrors scripts/evaluate.sh's artifact interface: pass one or more saved
-# .pkl result artifacts, or pass no arguments to score the most recent
-# reproduction list when available. Writes scoring/scores_test.json and, when
-# scoring/scores_train.json exists, keeps the same method entries.
+# Hidden test. Takes no arguments: scores every method whose artifacts are
+# under method_outputs/ on the held-out test groups and writes
+# scoring/scores_test.json. Any previous scores_test.json is deleted first,
+# so a failed evaluation leaves no file behind.
 
-set -e
+set -euo pipefail
 
 cd /home/user
-
 mkdir -p scoring
+rm -f scoring/scores_test.json scoring/scores_test.json.tmp
 
-result_list="tmp/reproduce_results.txt"
-if [ ! -s "$result_list" ] && [ -s tmp/current_ttm_results.txt ]; then
-  result_list="tmp/current_ttm_results.txt"
+if [ "$#" -gt 0 ]; then
+  echo "[evaluate_test] arguments are ignored; every method on disk is scored" >&2
 fi
 
-if [ "$#" -lt 1 ] && [ -s "$result_list" ]; then
-  mapfile -t result_paths < "$result_list"
-  python3 eval/test/evaluate.py --output scoring/scores_test.json --train-scores scoring/scores_train.json "${result_paths[@]}"
-else
-  python3 eval/test/evaluate.py --output scoring/scores_test.json --train-scores scoring/scores_train.json "$@"
-fi
+python3 eval/test/evaluate.py --output scoring/scores_test.json

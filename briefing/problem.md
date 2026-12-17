@@ -10,4 +10,4 @@ These benchmarks expose failures that ordinary image-text retrieval or classific
 
 ## Success Criteria
 
-A successful system assigns the correct caption to each image within every evaluation group, improves over raw pretrained-model behavior, and does so without using hidden test labels or extra supervised annotations.
+A successful system assigns the correct caption to each image within every evaluation group, improves over raw pretrained-model behavior, and does so without using any labels or extra supervised annotations. The system may look at every evaluation group's images and captions (unlabeled) before producing its scores, but it never learns which caption belongs to which image.

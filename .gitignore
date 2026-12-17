@@ -233,3 +233,9 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Hardening harness: regenerable artifacts and per-case output roots
+redteam/hardened/artifacts/
+redteam/hardened/cases/
+# Raw benchmark annotation files (encode the answers; fetched by eval/test/build_tasks.py)
+eval/test/raw/
