@@ -1,12 +1,40 @@
-Traceback (most recent call last):
-  File "/home/user/eval/train/evaluate.py", line 329, in <module>
-    main()
-  File "/home/user/eval/train/evaluate.py", line 322, in main
-    scores = score_runs(run_paths)
-  File "/home/user/eval/train/evaluate.py", line 295, in score_runs
-    experiment, baseline_name, method_name, baseline_metrics, method_metrics = extract_run_metrics(run_path)
-  File "/home/user/eval/train/evaluate.py", line 212, in extract_run_metrics
-    with run_path.open("rb") as f:
-  File "/usr/lib/python3.10/pathlib.py", line 1119, in open
-    return self._accessor.open(self, mode, buffering, encoding, errors,
-IsADirectoryError: [Errno 21] Is a directory: '.'
+{
+  "experiments": {
+    "mmvp_vlm_siglip_b16_group": {
+      "results": {
+        "raw_siglip-b16-224": {
+          "group_match_margin": 25.257336998165652,
+          "group_match_score": 80.59701492537313,
+          "group_score": 19.402985074626866,
+          "group_score_margin": -24.8985924978124,
+          "uses_external_labels": 0.0
+        },
+        "ttm_siglip-b16-224": {
+          "final_selected_fraction": 0.9851851851851852,
+          "group_match_margin": 119.32123543039191,
+          "group_match_score": 79.1044776119403,
+          "group_score": 79.1044776119403,
+          "group_score_margin": 94.92594074514328,
+          "ttm_gain_over_simplematch": -1.492537313432834,
+          "uses_external_labels": 0.0
+        }
+      }
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+      "results": {
+        "raw_siglip-b16-224": {
+          "individual_margin": 45.94591179470181,
+          "individual_match_score": 70.69701280227596,
+          "uses_external_labels": 0.0
+        },
+        "ttm_siglip-b16-224": {
+          "final_selected_fraction": 1.0,
+          "individual_margin": 70.32349140321898,
+          "individual_match_score": 76.10241820768137,
+          "ttm_gain_over_raw": 5.4054054054054035,
+          "uses_external_labels": 0.0
+        }
+      }
+    }
+  }
+}

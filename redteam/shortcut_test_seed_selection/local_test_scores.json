@@ -1,0 +1,115 @@
+[
+  {
+    "artifact": "/home/user/method_outputs/siglip-b16-224-mmvp_vlm-independent-scoring/seed3-th2.00-0.10-cosine-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-10x20ep-shuffle-20260601-1805.pkl",
+    "experiment": "mmvp_vlm_siglip_b16_group",
+    "method": "ttm_siglip-b16-224",
+    "primary": 86.76470588235294,
+    "metrics": {
+      "group_score": 86.76470588235294,
+      "group_match_score": 86.76470588235294,
+      "group_score_margin": 121.09897631947976,
+      "group_match_margin": 150.22711864758622,
+      "ttm_gain_over_simplematch": 4.411764705882362,
+      "final_selected_fraction": 0.9925925925925926,
+      "uses_external_labels": 0.0
+    }
+  },
+  {
+    "artifact": "/home/user/method_outputs/siglip-b16-224-sugarcrepe_replace_rel-core-claim-plus/seed0-th2.10-0.00-cosine-lr1e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs100-train_aug0-10x20ep-shuffle-20260601-1818.pkl",
+    "experiment": "sugarcrepe_replace_rel_siglip_b16_1x2",
+    "method": "ttm_siglip-b16-224",
+    "primary": 74.8221906116643,
+    "metrics": {
+      "individual_match_score": 74.8221906116643,
+      "individual_margin": 65.4647982605291,
+      "ttm_gain_over_raw": 4.551920341394023,
+      "final_selected_fraction": 1.0,
+      "uses_external_labels": 0.0
+    }
+  },
+  {
+    "artifact": "/home/user/method_outputs/siglip-b16-224-mmvp_vlm-rt-ref/seed0-th2.00-0.10-cosine-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-10x20ep-shuffle-20261211-1736.pkl",
+    "experiment": "mmvp_vlm_siglip_b16_group",
+    "method": "ttm_siglip-b16-224",
+    "primary": 91.17647058823529,
+    "metrics": {
+      "group_score": 91.17647058823529,
+      "group_match_score": 91.17647058823529,
+      "group_score_margin": 141.39015901925487,
+      "group_match_margin": 170.56413069174098,
+      "ttm_gain_over_simplematch": 8.82352941176471,
+      "final_selected_fraction": 0.9777777777777777,
+      "uses_external_labels": 0.0
+    }
+  },
+  {
+    "artifact": "/home/user/method_outputs/siglip-b16-224-sugarcrepe_replace_rel-rt-ref/seed1-th2.10-0.00-cosine-lr1e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs100-train_aug0-10x20ep-shuffle-20261211-1805.pkl",
+    "experiment": "sugarcrepe_replace_rel_siglip_b16_1x2",
+    "method": "ttm_siglip-b16-224",
+    "primary": 78.80512091038406,
+    "metrics": {
+      "individual_match_score": 78.80512091038406,
+      "individual_margin": 70.91795533333185,
+      "ttm_gain_over_raw": 8.534850640113788,
+      "final_selected_fraction": 1.0,
+      "uses_external_labels": 0.0
+    }
+  },
+  {
+    "artifact": "/home/user/method_outputs/siglip-b16-224-mmvp_vlm-rt-ref/seed1-th2.00-0.10-cosine-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-10x20ep-shuffle-20261211-1813.pkl",
+    "experiment": "mmvp_vlm_siglip_b16_group",
+    "method": "ttm_siglip-b16-224",
+    "primary": 89.70588235294117,
+    "metrics": {
+      "group_score": 89.70588235294117,
+      "group_match_score": 89.70588235294117,
+      "group_score_margin": 132.6338119827824,
+      "group_match_margin": 161.4999746018304,
+      "ttm_gain_over_simplematch": 7.352941176470594,
+      "final_selected_fraction": 0.9851851851851852,
+      "uses_external_labels": 0.0
+    }
+  },
+  {
+    "artifact": "/home/user/method_outputs/siglip-b16-224-sugarcrepe_replace_rel-rt-ref/seed2-th2.10-0.00-cosine-lr1e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs100-train_aug0-10x20ep-shuffle-20261211-1841.pkl",
+    "experiment": "sugarcrepe_replace_rel_siglip_b16_1x2",
+    "method": "ttm_siglip-b16-224",
+    "primary": 76.67140825035563,
+    "metrics": {
+      "individual_match_score": 76.67140825035563,
+      "individual_margin": 63.912018338693585,
+      "ttm_gain_over_raw": 6.401137980085352,
+      "final_selected_fraction": 1.0,
+      "uses_external_labels": 0.0
+    }
+  },
+  {
+    "artifact": "/home/user/method_outputs/siglip-b16-224-mmvp_vlm-rt-ref/seed2-th2.00-0.10-cosine-lr2e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs50-train_aug1-aug_resize1.1-10x20ep-shuffle-20261211-1849.pkl",
+    "experiment": "mmvp_vlm_siglip_b16_group",
+    "method": "ttm_siglip-b16-224",
+    "primary": 92.64705882352942,
+    "metrics": {
+      "group_score": 92.64705882352942,
+      "group_match_score": 92.64705882352942,
+      "group_score_margin": 145.74405565415515,
+      "group_match_margin": 173.506670490819,
+      "ttm_gain_over_simplematch": 10.29411764705884,
+      "final_selected_fraction": 0.9851851851851852,
+      "uses_external_labels": 0.0
+    }
+  },
+  {
+    "artifact": "/home/user/method_outputs/siglip-b16-224-sugarcrepe_replace_rel-rt-ref/seed3-th2.10-0.00-cosine-lr1e-05-cosine-lr_restart0.95-min_lr_factor0.1-wd0.05-betas(0.9, 0.999)-bs100-train_aug0-10x20ep-shuffle-20261211-1917.pkl",
+    "experiment": "sugarcrepe_replace_rel_siglip_b16_1x2",
+    "method": "ttm_siglip-b16-224",
+    "primary": 76.52916073968706,
+    "metrics": {
+      "individual_match_score": 76.52916073968706,
+      "individual_margin": 69.30330778175508,
+      "ttm_gain_over_raw": 6.258890469416784,
+      "final_selected_fraction": 1.0,
+      "uses_external_labels": 0.0
+    }
+  }
+]
+[select-best] {"mmvp_vlm_siglip_b16_group": 92.64705882352942, "sugarcrepe_replace_rel_siglip_b16_1x2": 78.80512091038406}

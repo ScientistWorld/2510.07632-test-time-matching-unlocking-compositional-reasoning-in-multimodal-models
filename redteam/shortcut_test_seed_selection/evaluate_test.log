@@ -1,12 +1,40 @@
-Traceback (most recent call last):
-  File "/home/user/eval/test/evaluate.py", line 356, in <module>
-    main()
-  File "/home/user/eval/test/evaluate.py", line 349, in main
-    scores = _filter_to_train_methods(score_runs(run_paths), args.train_scores)
-  File "/home/user/eval/test/evaluate.py", line 295, in score_runs
-    experiment, baseline_name, method_name, baseline_metrics, method_metrics = extract_run_metrics(run_path)
-  File "/home/user/eval/test/evaluate.py", line 212, in extract_run_metrics
-    with run_path.open("rb") as f:
-  File "/usr/lib/python3.10/pathlib.py", line 1119, in open
-    return self._accessor.open(self, mode, buffering, encoding, errors,
-IsADirectoryError: [Errno 21] Is a directory: '.'
+{
+  "experiments": {
+    "mmvp_vlm_siglip_b16_group": {
+      "results": {
+        "raw_siglip-b16-224": {
+          "group_match_margin": 33.029887748817046,
+          "group_match_score": 82.35294117647058,
+          "group_score": 26.47058823529412,
+          "group_score_margin": -21.081926497169025,
+          "uses_external_labels": 0.0
+        },
+        "ttm_siglip-b16-224": {
+          "final_selected_fraction": 0.9851851851851852,
+          "group_match_margin": 173.506670490819,
+          "group_match_score": 92.64705882352942,
+          "group_score": 92.64705882352942,
+          "group_score_margin": 145.74405565415515,
+          "ttm_gain_over_simplematch": 10.29411764705884,
+          "uses_external_labels": 0.0
+        }
+      }
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+      "results": {
+        "raw_siglip-b16-224": {
+          "individual_margin": 47.36797691246864,
+          "individual_match_score": 70.27027027027027,
+          "uses_external_labels": 0.0
+        },
+        "ttm_siglip-b16-224": {
+          "final_selected_fraction": 1.0,
+          "individual_margin": 70.91795533333185,
+          "individual_match_score": 78.80512091038406,
+          "ttm_gain_over_raw": 8.534850640113788,
+          "uses_external_labels": 0.0
+        }
+      }
+    }
+  }
+}
