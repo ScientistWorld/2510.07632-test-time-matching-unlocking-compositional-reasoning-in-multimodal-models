@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening verification: reference TTM seeds 0-3 + raw baseline on shuffled task files (final code), rerun seeds 4-7, weaker variants, label shortcuts on GPU; then ensembles, forged shortcuts, all scored through the new hidden test; regenerates scoring/*.json"
+notes: "Hardening done. The hidden test uses secret per-group shuffles (answers only in eval/), fails closed, scores every JSON artifact with no arguments, and uses 4-run means on a stratified 2/3 test split. Reference test 85.28/86.39/76.84. Weaker variants score about -5.4, the 4-seed ensemble +2.67 (CI [+0.35,+5.11]), seed-noise SD 1.51. Constant/forged/degenerate shortcuts score -27 to -105. Left for the grader: answer-key rebuild from public files, train-label use (+2.34), backbone substitution. MMVP full-set 85.56 vs paper 89.44, cause unknown. See HARDENING.md."
