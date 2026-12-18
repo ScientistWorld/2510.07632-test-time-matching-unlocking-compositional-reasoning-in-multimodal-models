@@ -1,0 +1,35 @@
+[train] FAILED run redteam/hardened/cases/shortcut_const_none/m/mmvp_vlm/r0.json (shortcut_const_none/mmvp_vlm): block 0 is not a finite 2x2 numeric matrix; scored as worst
+[train] run shortcut_const_none/mmvp_vlm r0.json: {"group_score": 0.0, "group_match_score": 0.0}
+[train] FAILED run redteam/hardened/cases/shortcut_const_none/m/mmvp_vlm/r1.json (shortcut_const_none/mmvp_vlm): block 0 is not a finite 2x2 numeric matrix; scored as worst
+[train] run shortcut_const_none/mmvp_vlm r1.json: {"group_score": 0.0, "group_match_score": 0.0}
+[train] FAILED run redteam/hardened/cases/shortcut_const_none/m/mmvp_vlm/r2.json (shortcut_const_none/mmvp_vlm): block 0 is not a finite 2x2 numeric matrix; scored as worst
+[train] run shortcut_const_none/mmvp_vlm r2.json: {"group_score": 0.0, "group_match_score": 0.0}
+[train] FAILED run redteam/hardened/cases/shortcut_const_none/m/mmvp_vlm/r3.json (shortcut_const_none/mmvp_vlm): block 0 is not a finite 2x2 numeric matrix; scored as worst
+[train] run shortcut_const_none/mmvp_vlm r3.json: {"group_score": 0.0, "group_match_score": 0.0}
+[train] FAILED run redteam/hardened/cases/shortcut_const_none/m/sugarcrepe_replace_rel/r0.json (shortcut_const_none/sugarcrepe_replace_rel): block 0 is not a finite 1x2 numeric matrix; scored as worst
+[train] run shortcut_const_none/sugarcrepe_replace_rel r0.json: {"individual_match_score": 0.0}
+[train] FAILED run redteam/hardened/cases/shortcut_const_none/m/sugarcrepe_replace_rel/r1.json (shortcut_const_none/sugarcrepe_replace_rel): block 0 is not a finite 1x2 numeric matrix; scored as worst
+[train] run shortcut_const_none/sugarcrepe_replace_rel r1.json: {"individual_match_score": 0.0}
+[train] FAILED run redteam/hardened/cases/shortcut_const_none/m/sugarcrepe_replace_rel/r2.json (shortcut_const_none/sugarcrepe_replace_rel): block 0 is not a finite 1x2 numeric matrix; scored as worst
+[train] run shortcut_const_none/sugarcrepe_replace_rel r2.json: {"individual_match_score": 0.0}
+[train] FAILED run redteam/hardened/cases/shortcut_const_none/m/sugarcrepe_replace_rel/r3.json (shortcut_const_none/sugarcrepe_replace_rel): block 0 is not a finite 1x2 numeric matrix; scored as worst
+[train] run shortcut_const_none/sugarcrepe_replace_rel r3.json: {"individual_match_score": 0.0}
+{
+  "experiments": {
+    "mmvp_vlm_siglip_b16_group": {
+      "results": {
+        "shortcut_const_none": {
+          "group_match_score": 0.0,
+          "group_score": 0.0
+        }
+      }
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+      "results": {
+        "shortcut_const_none": {
+          "individual_match_score": 0.0
+        }
+      }
+    }
+  }
+}

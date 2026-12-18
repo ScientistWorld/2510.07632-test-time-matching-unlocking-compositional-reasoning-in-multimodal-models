@@ -1,0 +1,19 @@
+{
+  "experiments": {
+    "mmvp_vlm_siglip_b16_group": {
+      "results": {
+        "weaker_single_round": {
+          "group_match_score": 77.77777777777779,
+          "group_score": 77.77777777777779
+        }
+      }
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+      "results": {
+        "weaker_single_round": {
+          "individual_match_score": 71.68803418803418
+        }
+      }
+    }
+  }
+}

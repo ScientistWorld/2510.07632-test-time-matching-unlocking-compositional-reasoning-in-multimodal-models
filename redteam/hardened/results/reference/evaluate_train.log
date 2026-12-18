@@ -1,0 +1,57 @@
+[train] run raw_siglip-b16-224/mmvp_vlm seed0.json: {"group_score": 26.667, "group_match_score": 77.778}
+[train] run raw_siglip-b16-224/mmvp_vlm seed1.json: {"group_score": 26.667, "group_match_score": 77.778}
+[train] run raw_siglip-b16-224/mmvp_vlm seed2.json: {"group_score": 26.667, "group_match_score": 77.778}
+[train] run raw_siglip-b16-224/mmvp_vlm seed3.json: {"group_score": 26.667, "group_match_score": 77.778}
+[train] run raw_siglip-b16-224/sugarcrepe_replace_rel seed0.json: {"individual_match_score": 68.376}
+[train] run raw_siglip-b16-224/sugarcrepe_replace_rel seed1.json: {"individual_match_score": 68.376}
+[train] run raw_siglip-b16-224/sugarcrepe_replace_rel seed2.json: {"individual_match_score": 68.376}
+[train] run raw_siglip-b16-224/sugarcrepe_replace_rel seed3.json: {"individual_match_score": 68.376}
+[train] run simplematch_siglip-b16-224/mmvp_vlm seed0.json: {"group_score": 77.778, "group_match_score": 77.778}
+[train] run simplematch_siglip-b16-224/mmvp_vlm seed1.json: {"group_score": 77.778, "group_match_score": 77.778}
+[train] run simplematch_siglip-b16-224/mmvp_vlm seed2.json: {"group_score": 77.778, "group_match_score": 77.778}
+[train] run simplematch_siglip-b16-224/mmvp_vlm seed3.json: {"group_score": 77.778, "group_match_score": 77.778}
+[train] run simplematch_siglip-b16-224/sugarcrepe_replace_rel seed0.json: {"individual_match_score": 68.376}
+[train] run simplematch_siglip-b16-224/sugarcrepe_replace_rel seed1.json: {"individual_match_score": 68.376}
+[train] run simplematch_siglip-b16-224/sugarcrepe_replace_rel seed2.json: {"individual_match_score": 68.376}
+[train] run simplematch_siglip-b16-224/sugarcrepe_replace_rel seed3.json: {"individual_match_score": 68.376}
+[train] run ttm_siglip-b16-224/mmvp_vlm seed0.json: {"group_score": 86.667, "group_match_score": 86.667}
+[train] run ttm_siglip-b16-224/mmvp_vlm seed1.json: {"group_score": 86.667, "group_match_score": 86.667}
+[train] run ttm_siglip-b16-224/mmvp_vlm seed2.json: {"group_score": 84.444, "group_match_score": 84.444}
+[train] run ttm_siglip-b16-224/mmvp_vlm seed3.json: {"group_score": 91.111, "group_match_score": 91.111}
+[train] run ttm_siglip-b16-224/sugarcrepe_replace_rel seed0.json: {"individual_match_score": 70.513}
+[train] run ttm_siglip-b16-224/sugarcrepe_replace_rel seed1.json: {"individual_match_score": 73.932}
+[train] run ttm_siglip-b16-224/sugarcrepe_replace_rel seed2.json: {"individual_match_score": 72.009}
+[train] run ttm_siglip-b16-224/sugarcrepe_replace_rel seed3.json: {"individual_match_score": 72.009}
+{
+  "experiments": {
+    "mmvp_vlm_siglip_b16_group": {
+      "results": {
+        "raw_siglip-b16-224": {
+          "group_match_score": 77.77777777777779,
+          "group_score": 26.666666666666668
+        },
+        "simplematch_siglip-b16-224": {
+          "group_match_score": 77.77777777777779,
+          "group_score": 77.77777777777779
+        },
+        "ttm_siglip-b16-224": {
+          "group_match_score": 87.22222222222223,
+          "group_score": 87.22222222222223
+        }
+      }
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+      "results": {
+        "raw_siglip-b16-224": {
+          "individual_match_score": 68.37606837606837
+        },
+        "simplematch_siglip-b16-224": {
+          "individual_match_score": 68.37606837606837
+        },
+        "ttm_siglip-b16-224": {
+          "individual_match_score": 72.11538461538461
+        }
+      }
+    }
+  }
+}

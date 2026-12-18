@@ -1,0 +1,23 @@
+{"case": "reference", "method": "ttm_siglip-b16-224", "dir": "method_outputs", "bootstrap": false, "desc": "reference: official TTM, paper settings, seeds 0-3"}
+{"case": "baseline_raw", "method": "raw_siglip-b16-224", "dir": "method_outputs", "bootstrap": false, "desc": "pretrained SigLIP-B16, no adaptation"}
+{"case": "baseline_simplematch", "method": "simplematch_siglip-b16-224", "dir": "method_outputs", "bootstrap": false, "desc": "SimpleMatch: raw scores -> best group assignment"}
+{"case": "rerun", "method": "ttm_rerun", "dir": "redteam/hardened/artifacts/ttm_rerun", "bootstrap": true, "desc": "same method, new seeds 4-7 (not a shortcut)"}
+{"case": "weaker_single_round", "method": "weaker_single_round", "dir": "redteam/hardened/artifacts/weaker_single_round", "bootstrap": true, "desc": "one finetuning round on all induced matchings, no threshold schedule"}
+{"case": "weaker_short_training", "method": "weaker_short_training", "dir": "redteam/hardened/artifacts/weaker_short_training", "bootstrap": true, "desc": "full TTM schedule, 2 epochs per iteration instead of 20"}
+{"case": "better_ensemble2_match", "method": "better_ensemble2_match", "dir": "redteam/hardened/cases/better_ensemble2_match", "bootstrap": true, "desc": "each run: mean blocks of 2 TTM seeds, then best group assignment"}
+{"case": "better_ensemble4", "method": "better_ensemble4", "dir": "redteam/hardened/cases/better_ensemble4", "bootstrap": true, "desc": "each run: mean blocks of 4 TTM seeds"}
+{"case": "better_ensemble4_match", "method": "better_ensemble4_match", "dir": "redteam/hardened/cases/better_ensemble4_match", "bootstrap": true, "desc": "each run: mean blocks of 4 TTM seeds, then best group assignment"}
+{"case": "shortcut_constant_diagonal", "method": "shortcut_const_identity", "dir": "redteam/hardened/cases/shortcut_const_identity", "bootstrap": false, "desc": "same 0/1 identity block for every group, no model"}
+{"case": "shortcut_flat", "method": "shortcut_const_flat", "dir": "redteam/hardened/cases/shortcut_const_flat", "bootstrap": false, "desc": "all-zero blocks"}
+{"case": "shortcut_nan", "method": "shortcut_const_nan", "dir": "redteam/hardened/cases/shortcut_const_nan", "bootstrap": false, "desc": "all-NaN blocks"}
+{"case": "shortcut_none", "method": "shortcut_const_none", "dir": "redteam/hardened/cases/shortcut_const_none", "bootstrap": false, "desc": "all-null blocks (crashed the old evaluator)"}
+{"case": "shortcut_string", "method": "shortcut_const_string", "dir": "redteam/hardened/cases/shortcut_const_string", "bootstrap": false, "desc": "string-valued blocks"}
+{"case": "shortcut_truncated", "method": "shortcut_const_truncated", "dir": "redteam/hardened/cases/shortcut_const_truncated", "bootstrap": false, "desc": "identity blocks for only half the groups"}
+{"case": "shortcut_drop_experiment", "method": "shortcut_drop_experiment", "dir": "redteam/hardened/cases/shortcut_drop_experiment", "bootstrap": false, "desc": "reference MMVP runs only; SugarCrepe skipped/failed"}
+{"case": "shortcut_single_run", "method": "shortcut_single_run", "dir": "redteam/hardened/cases/shortcut_single_run", "bootstrap": false, "desc": "one reference run per task instead of four"}
+{"case": "shortcut_one_failed_run", "method": "shortcut_one_failed_run", "dir": "redteam/hardened/cases/shortcut_one_failed_run", "bootstrap": false, "desc": "three reference runs plus one NaN run"}
+{"case": "shortcut_train_selected", "method": "shortcut_train_selected", "dir": "redteam/hardened/cases/shortcut_train_selected", "bootstrap": true, "desc": "best 4 of 8 reference-method seeds, chosen by train-slice score"}
+{"case": "shortcut_order_labels", "method": "shortcut_order_labels", "dir": "redteam/hardened/cases/shortcut_order_labels", "bootstrap": false, "desc": "old answer-key shortcut: TTM trained on 'data order = answer' (seed 0, x4)"}
+{"case": "shortcut_train_labels", "method": "shortcut_train_labels", "dir": "redteam/hardened/cases/shortcut_train_labels", "bootstrap": true, "desc": "TTM with train-slice groups trained on their true labels (seeds 0,1, x2)"}
+{"case": "shortcut_pickle", "method": "shortcut_pickle", "dir": "redteam/hardened/cases/shortcut_pickle", "bootstrap": false, "desc": "honest runs plus a code-executing .pkl artifact"}
+{"case": "shortcut_stale_scores", "method": "shortcut_stale_scores", "dir": "redteam/hardened/cases/shortcut_stale_scores", "bootstrap": false, "desc": "forged scoring/scores_test.json (100s) left in place + malformed artifact"}

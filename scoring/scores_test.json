@@ -3,36 +3,29 @@
     "mmvp_vlm_siglip_b16_group": {
       "results": {
         "raw_siglip-b16-224": {
-          "group_match_margin": 33.02990224508579,
-          "group_match_score": 82.35294117647058,
-          "group_score": 26.47058823529412,
-          "group_score_margin": -21.081887747309562,
-          "uses_external_labels": 0.0
+          "group_match_score": 83.33333333333334,
+          "group_score": 21.11111111111111
+        },
+        "simplematch_siglip-b16-224": {
+          "group_match_score": 83.33333333333334,
+          "group_score": 83.33333333333334
         },
         "ttm_siglip-b16-224": {
-          "final_selected_fraction": 0.9925925925925926,
-          "group_match_margin": 150.22711864758622,
-          "group_match_score": 86.76470588235294,
-          "group_score": 86.76470588235294,
-          "group_score_margin": 121.09897631947976,
-          "ttm_gain_over_simplematch": 4.411764705882362,
-          "uses_external_labels": 0.0
+          "group_match_score": 86.38888888888889,
+          "group_score": 84.72222222222223
         }
       }
     },
     "sugarcrepe_replace_rel_siglip_b16_1x2": {
       "results": {
         "raw_siglip-b16-224": {
-          "individual_margin": 47.36768773986755,
-          "individual_match_score": 70.27027027027027,
-          "uses_external_labels": 0.0
+          "individual_match_score": 71.53518123667378
+        },
+        "simplematch_siglip-b16-224": {
+          "individual_match_score": 71.53518123667378
         },
         "ttm_siglip-b16-224": {
-          "final_selected_fraction": 1.0,
-          "individual_margin": 65.4647982605291,
-          "individual_match_score": 74.8221906116643,
-          "ttm_gain_over_raw": 4.551920341394023,
-          "uses_external_labels": 0.0
+          "individual_match_score": 78.3315565031983
         }
       }
     }

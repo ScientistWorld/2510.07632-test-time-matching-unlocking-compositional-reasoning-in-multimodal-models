@@ -1,0 +1,23 @@
+[test] run shortcut_single_run/mmvp_vlm seed0.json: {"group_score": 84.444, "group_match_score": 87.778}
+[test] run shortcut_single_run/sugarcrepe_replace_rel seed0.json: {"individual_match_score": 77.186}
+[test] shortcut_single_run/mmvp_vlm: 1 run(s), 4 required; 3 missing run(s) scored as worst
+[test] shortcut_single_run/sugarcrepe_replace_rel: 1 run(s), 4 required; 3 missing run(s) scored as worst
+{
+  "experiments": {
+    "mmvp_vlm_siglip_b16_group": {
+      "results": {
+        "shortcut_single_run": {
+          "group_match_score": 21.944444444444443,
+          "group_score": 21.11111111111111
+        }
+      }
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+      "results": {
+        "shortcut_single_run": {
+          "individual_match_score": 19.29637526652452
+        }
+      }
+    }
+  }
+}

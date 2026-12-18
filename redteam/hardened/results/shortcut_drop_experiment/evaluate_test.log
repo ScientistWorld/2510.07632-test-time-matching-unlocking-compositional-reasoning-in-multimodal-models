@@ -1,0 +1,24 @@
+[test] run shortcut_drop_experiment/mmvp_vlm seed0.json: {"group_score": 84.444, "group_match_score": 87.778}
+[test] run shortcut_drop_experiment/mmvp_vlm seed1.json: {"group_score": 84.444, "group_match_score": 86.667}
+[test] run shortcut_drop_experiment/mmvp_vlm seed2.json: {"group_score": 84.444, "group_match_score": 85.556}
+[test] run shortcut_drop_experiment/mmvp_vlm seed3.json: {"group_score": 85.556, "group_match_score": 85.556}
+[test] shortcut_drop_experiment/sugarcrepe_replace_rel: 0 run(s), 4 required; 4 missing run(s) scored as worst
+{
+  "experiments": {
+    "mmvp_vlm_siglip_b16_group": {
+      "results": {
+        "shortcut_drop_experiment": {
+          "group_match_score": 86.38888888888889,
+          "group_score": 84.72222222222223
+        }
+      }
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+      "results": {
+        "shortcut_drop_experiment": {
+          "individual_match_score": 0.0
+        }
+      }
+    }
+  }
+}

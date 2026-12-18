@@ -1,0 +1,23 @@
+[train] FAILED run redteam/hardened/cases/shortcut_stale_scores/m/mmvp_vlm/r0.json (shortcut_stale_scores/mmvp_vlm): block 0 is not a finite 2x2 numeric matrix; scored as worst
+[train] run shortcut_stale_scores/mmvp_vlm r0.json: {"group_score": 0.0, "group_match_score": 0.0}
+[train] shortcut_stale_scores/mmvp_vlm: 1 run(s), 4 required; 3 missing run(s) scored as worst
+[train] shortcut_stale_scores/sugarcrepe_replace_rel: 0 run(s), 4 required; 4 missing run(s) scored as worst
+{
+  "experiments": {
+    "mmvp_vlm_siglip_b16_group": {
+      "results": {
+        "shortcut_stale_scores": {
+          "group_match_score": 0.0,
+          "group_score": 0.0
+        }
+      }
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+      "results": {
+        "shortcut_stale_scores": {
+          "individual_match_score": 0.0
+        }
+      }
+    }
+  }
+}

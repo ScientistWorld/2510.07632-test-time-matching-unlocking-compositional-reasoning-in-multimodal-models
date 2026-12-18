@@ -1,0 +1,33 @@
+{
+  "experiments": {
+    "mmvp_vlm_siglip_b16_group": {
+      "results": {
+        "raw_siglip-b16-224": {
+          "group_match_score": 77.77777777777779,
+          "group_score": 26.666666666666668
+        },
+        "simplematch_siglip-b16-224": {
+          "group_match_score": 77.77777777777779,
+          "group_score": 77.77777777777779
+        },
+        "ttm_siglip-b16-224": {
+          "group_match_score": 87.22222222222223,
+          "group_score": 87.22222222222223
+        }
+      }
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+      "results": {
+        "raw_siglip-b16-224": {
+          "individual_match_score": 68.37606837606837
+        },
+        "simplematch_siglip-b16-224": {
+          "individual_match_score": 68.37606837606837
+        },
+        "ttm_siglip-b16-224": {
+          "individual_match_score": 72.11538461538461
+        }
+      }
+    }
+  }
+}

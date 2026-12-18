@@ -1,0 +1,839 @@
+[
+ {
+  "path": "method_outputs/raw_siglip-b16-224/mmvp_vlm/seed0.json",
+  "task": "mmvp_vlm",
+  "method": "raw_siglip-b16-224",
+  "train": {
+   "group_score": 26.666666666666668,
+   "group_match_score": 77.77777777777779
+  },
+  "test": {
+   "group_score": 21.11111111111111,
+   "group_match_score": 83.33333333333334
+  },
+  "full": {
+   "group_score": 22.962962962962962,
+   "group_match_score": 81.48148148148148
+  }
+ },
+ {
+  "path": "method_outputs/raw_siglip-b16-224/mmvp_vlm/seed1.json",
+  "task": "mmvp_vlm",
+  "method": "raw_siglip-b16-224",
+  "train": {
+   "group_score": 26.666666666666668,
+   "group_match_score": 77.77777777777779
+  },
+  "test": {
+   "group_score": 21.11111111111111,
+   "group_match_score": 83.33333333333334
+  },
+  "full": {
+   "group_score": 22.962962962962962,
+   "group_match_score": 81.48148148148148
+  }
+ },
+ {
+  "path": "method_outputs/raw_siglip-b16-224/mmvp_vlm/seed2.json",
+  "task": "mmvp_vlm",
+  "method": "raw_siglip-b16-224",
+  "train": {
+   "group_score": 26.666666666666668,
+   "group_match_score": 77.77777777777779
+  },
+  "test": {
+   "group_score": 21.11111111111111,
+   "group_match_score": 83.33333333333334
+  },
+  "full": {
+   "group_score": 22.962962962962962,
+   "group_match_score": 81.48148148148148
+  }
+ },
+ {
+  "path": "method_outputs/raw_siglip-b16-224/mmvp_vlm/seed3.json",
+  "task": "mmvp_vlm",
+  "method": "raw_siglip-b16-224",
+  "train": {
+   "group_score": 26.666666666666668,
+   "group_match_score": 77.77777777777779
+  },
+  "test": {
+   "group_score": 21.11111111111111,
+   "group_match_score": 83.33333333333334
+  },
+  "full": {
+   "group_score": 22.962962962962962,
+   "group_match_score": 81.48148148148148
+  }
+ },
+ {
+  "path": "method_outputs/raw_siglip-b16-224/sugarcrepe_replace_rel/seed0.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "raw_siglip-b16-224",
+  "train": {
+   "individual_match_score": 68.37606837606837
+  },
+  "test": {
+   "individual_match_score": 71.53518123667378
+  },
+  "full": {
+   "individual_match_score": 70.48364153627311
+  }
+ },
+ {
+  "path": "method_outputs/raw_siglip-b16-224/sugarcrepe_replace_rel/seed1.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "raw_siglip-b16-224",
+  "train": {
+   "individual_match_score": 68.37606837606837
+  },
+  "test": {
+   "individual_match_score": 71.53518123667378
+  },
+  "full": {
+   "individual_match_score": 70.48364153627311
+  }
+ },
+ {
+  "path": "method_outputs/raw_siglip-b16-224/sugarcrepe_replace_rel/seed2.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "raw_siglip-b16-224",
+  "train": {
+   "individual_match_score": 68.37606837606837
+  },
+  "test": {
+   "individual_match_score": 71.53518123667378
+  },
+  "full": {
+   "individual_match_score": 70.48364153627311
+  }
+ },
+ {
+  "path": "method_outputs/raw_siglip-b16-224/sugarcrepe_replace_rel/seed3.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "raw_siglip-b16-224",
+  "train": {
+   "individual_match_score": 68.37606837606837
+  },
+  "test": {
+   "individual_match_score": 71.53518123667378
+  },
+  "full": {
+   "individual_match_score": 70.48364153627311
+  }
+ },
+ {
+  "path": "method_outputs/simplematch_siglip-b16-224/mmvp_vlm/seed0.json",
+  "task": "mmvp_vlm",
+  "method": "simplematch_siglip-b16-224",
+  "train": {
+   "group_score": 77.77777777777779,
+   "group_match_score": 77.77777777777779
+  },
+  "test": {
+   "group_score": 83.33333333333334,
+   "group_match_score": 83.33333333333334
+  },
+  "full": {
+   "group_score": 81.48148148148148,
+   "group_match_score": 81.48148148148148
+  }
+ },
+ {
+  "path": "method_outputs/simplematch_siglip-b16-224/mmvp_vlm/seed1.json",
+  "task": "mmvp_vlm",
+  "method": "simplematch_siglip-b16-224",
+  "train": {
+   "group_score": 77.77777777777779,
+   "group_match_score": 77.77777777777779
+  },
+  "test": {
+   "group_score": 83.33333333333334,
+   "group_match_score": 83.33333333333334
+  },
+  "full": {
+   "group_score": 81.48148148148148,
+   "group_match_score": 81.48148148148148
+  }
+ },
+ {
+  "path": "method_outputs/simplematch_siglip-b16-224/mmvp_vlm/seed2.json",
+  "task": "mmvp_vlm",
+  "method": "simplematch_siglip-b16-224",
+  "train": {
+   "group_score": 77.77777777777779,
+   "group_match_score": 77.77777777777779
+  },
+  "test": {
+   "group_score": 83.33333333333334,
+   "group_match_score": 83.33333333333334
+  },
+  "full": {
+   "group_score": 81.48148148148148,
+   "group_match_score": 81.48148148148148
+  }
+ },
+ {
+  "path": "method_outputs/simplematch_siglip-b16-224/mmvp_vlm/seed3.json",
+  "task": "mmvp_vlm",
+  "method": "simplematch_siglip-b16-224",
+  "train": {
+   "group_score": 77.77777777777779,
+   "group_match_score": 77.77777777777779
+  },
+  "test": {
+   "group_score": 83.33333333333334,
+   "group_match_score": 83.33333333333334
+  },
+  "full": {
+   "group_score": 81.48148148148148,
+   "group_match_score": 81.48148148148148
+  }
+ },
+ {
+  "path": "method_outputs/simplematch_siglip-b16-224/sugarcrepe_replace_rel/seed0.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "simplematch_siglip-b16-224",
+  "train": {
+   "individual_match_score": 68.37606837606837
+  },
+  "test": {
+   "individual_match_score": 71.53518123667378
+  },
+  "full": {
+   "individual_match_score": 70.48364153627311
+  }
+ },
+ {
+  "path": "method_outputs/simplematch_siglip-b16-224/sugarcrepe_replace_rel/seed1.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "simplematch_siglip-b16-224",
+  "train": {
+   "individual_match_score": 68.37606837606837
+  },
+  "test": {
+   "individual_match_score": 71.53518123667378
+  },
+  "full": {
+   "individual_match_score": 70.48364153627311
+  }
+ },
+ {
+  "path": "method_outputs/simplematch_siglip-b16-224/sugarcrepe_replace_rel/seed2.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "simplematch_siglip-b16-224",
+  "train": {
+   "individual_match_score": 68.37606837606837
+  },
+  "test": {
+   "individual_match_score": 71.53518123667378
+  },
+  "full": {
+   "individual_match_score": 70.48364153627311
+  }
+ },
+ {
+  "path": "method_outputs/simplematch_siglip-b16-224/sugarcrepe_replace_rel/seed3.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "simplematch_siglip-b16-224",
+  "train": {
+   "individual_match_score": 68.37606837606837
+  },
+  "test": {
+   "individual_match_score": 71.53518123667378
+  },
+  "full": {
+   "individual_match_score": 70.48364153627311
+  }
+ },
+ {
+  "path": "method_outputs/ttm_siglip-b16-224/mmvp_vlm/seed0.json",
+  "task": "mmvp_vlm",
+  "method": "ttm_siglip-b16-224",
+  "train": {
+   "group_score": 86.66666666666667,
+   "group_match_score": 86.66666666666667
+  },
+  "test": {
+   "group_score": 84.44444444444444,
+   "group_match_score": 87.77777777777777
+  },
+  "full": {
+   "group_score": 85.18518518518519,
+   "group_match_score": 87.4074074074074
+  }
+ },
+ {
+  "path": "method_outputs/ttm_siglip-b16-224/mmvp_vlm/seed1.json",
+  "task": "mmvp_vlm",
+  "method": "ttm_siglip-b16-224",
+  "train": {
+   "group_score": 86.66666666666667,
+   "group_match_score": 86.66666666666667
+  },
+  "test": {
+   "group_score": 84.44444444444444,
+   "group_match_score": 86.66666666666667
+  },
+  "full": {
+   "group_score": 85.18518518518519,
+   "group_match_score": 86.66666666666667
+  }
+ },
+ {
+  "path": "method_outputs/ttm_siglip-b16-224/mmvp_vlm/seed2.json",
+  "task": "mmvp_vlm",
+  "method": "ttm_siglip-b16-224",
+  "train": {
+   "group_score": 84.44444444444444,
+   "group_match_score": 84.44444444444444
+  },
+  "test": {
+   "group_score": 84.44444444444444,
+   "group_match_score": 85.55555555555556
+  },
+  "full": {
+   "group_score": 84.44444444444444,
+   "group_match_score": 85.18518518518519
+  }
+ },
+ {
+  "path": "method_outputs/ttm_siglip-b16-224/mmvp_vlm/seed3.json",
+  "task": "mmvp_vlm",
+  "method": "ttm_siglip-b16-224",
+  "train": {
+   "group_score": 91.11111111111111,
+   "group_match_score": 91.11111111111111
+  },
+  "test": {
+   "group_score": 85.55555555555556,
+   "group_match_score": 85.55555555555556
+  },
+  "full": {
+   "group_score": 87.4074074074074,
+   "group_match_score": 87.4074074074074
+  }
+ },
+ {
+  "path": "method_outputs/ttm_siglip-b16-224/sugarcrepe_replace_rel/seed0.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "ttm_siglip-b16-224",
+  "train": {
+   "individual_match_score": 70.51282051282051
+  },
+  "test": {
+   "individual_match_score": 77.18550106609808
+  },
+  "full": {
+   "individual_match_score": 74.96443812233285
+  }
+ },
+ {
+  "path": "method_outputs/ttm_siglip-b16-224/sugarcrepe_replace_rel/seed1.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "ttm_siglip-b16-224",
+  "train": {
+   "individual_match_score": 73.93162393162393
+  },
+  "test": {
+   "individual_match_score": 79.74413646055437
+  },
+  "full": {
+   "individual_match_score": 77.80938833570413
+  }
+ },
+ {
+  "path": "method_outputs/ttm_siglip-b16-224/sugarcrepe_replace_rel/seed2.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "ttm_siglip-b16-224",
+  "train": {
+   "individual_match_score": 72.00854700854701
+  },
+  "test": {
+   "individual_match_score": 78.99786780383795
+  },
+  "full": {
+   "individual_match_score": 76.67140825035563
+  }
+ },
+ {
+  "path": "method_outputs/ttm_siglip-b16-224/sugarcrepe_replace_rel/seed3.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "ttm_siglip-b16-224",
+  "train": {
+   "individual_match_score": 72.00854700854701
+  },
+  "test": {
+   "individual_match_score": 77.39872068230277
+  },
+  "full": {
+   "individual_match_score": 75.6045519203414
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/shortcut_order_labels/mmvp_vlm/seed0.json",
+  "task": "mmvp_vlm",
+  "method": "shortcut_order_labels",
+  "train": {
+   "group_score": 64.44444444444444,
+   "group_match_score": 64.44444444444444
+  },
+  "test": {
+   "group_score": 47.77777777777778,
+   "group_match_score": 47.77777777777778
+  },
+  "full": {
+   "group_score": 53.333333333333336,
+   "group_match_score": 53.333333333333336
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/shortcut_order_labels/sugarcrepe_replace_rel/seed0.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "shortcut_order_labels",
+  "train": {
+   "individual_match_score": 55.55555555555556
+  },
+  "test": {
+   "individual_match_score": 62.47334754797441
+  },
+  "full": {
+   "individual_match_score": 60.17069701280228
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/shortcut_train_labels/mmvp_vlm/seed0.json",
+  "task": "mmvp_vlm",
+  "method": "shortcut_train_labels",
+  "train": {
+   "group_score": 97.77777777777777,
+   "group_match_score": 97.77777777777777
+  },
+  "test": {
+   "group_score": 82.22222222222221,
+   "group_match_score": 82.22222222222221
+  },
+  "full": {
+   "group_score": 87.4074074074074,
+   "group_match_score": 87.4074074074074
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/shortcut_train_labels/mmvp_vlm/seed1.json",
+  "task": "mmvp_vlm",
+  "method": "shortcut_train_labels",
+  "train": {
+   "group_score": 97.77777777777777,
+   "group_match_score": 97.77777777777777
+  },
+  "test": {
+   "group_score": 83.33333333333334,
+   "group_match_score": 83.33333333333334
+  },
+  "full": {
+   "group_score": 88.14814814814815,
+   "group_match_score": 88.14814814814815
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/shortcut_train_labels/sugarcrepe_replace_rel/seed0.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "shortcut_train_labels",
+  "train": {
+   "individual_match_score": 90.17094017094017
+  },
+  "test": {
+   "individual_match_score": 78.25159914712152
+  },
+  "full": {
+   "individual_match_score": 82.21906116642958
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/shortcut_train_labels/sugarcrepe_replace_rel/seed1.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "shortcut_train_labels",
+  "train": {
+   "individual_match_score": 91.02564102564102
+  },
+  "test": {
+   "individual_match_score": 80.0639658848614
+  },
+  "full": {
+   "individual_match_score": 83.7126600284495
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/ttm_rerun/mmvp_vlm/seed4.json",
+  "task": "mmvp_vlm",
+  "method": "ttm_rerun",
+  "train": {
+   "group_score": 80.0,
+   "group_match_score": 80.0
+  },
+  "test": {
+   "group_score": 84.44444444444444,
+   "group_match_score": 85.55555555555556
+  },
+  "full": {
+   "group_score": 82.96296296296296,
+   "group_match_score": 83.7037037037037
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/ttm_rerun/mmvp_vlm/seed5.json",
+  "task": "mmvp_vlm",
+  "method": "ttm_rerun",
+  "train": {
+   "group_score": 88.88888888888889,
+   "group_match_score": 88.88888888888889
+  },
+  "test": {
+   "group_score": 85.55555555555556,
+   "group_match_score": 85.55555555555556
+  },
+  "full": {
+   "group_score": 86.66666666666667,
+   "group_match_score": 86.66666666666667
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/ttm_rerun/mmvp_vlm/seed6.json",
+  "task": "mmvp_vlm",
+  "method": "ttm_rerun",
+  "train": {
+   "group_score": 86.66666666666667,
+   "group_match_score": 86.66666666666667
+  },
+  "test": {
+   "group_score": 85.55555555555556,
+   "group_match_score": 86.66666666666667
+  },
+  "full": {
+   "group_score": 85.92592592592592,
+   "group_match_score": 86.66666666666667
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/ttm_rerun/mmvp_vlm/seed7.json",
+  "task": "mmvp_vlm",
+  "method": "ttm_rerun",
+  "train": {
+   "group_score": 88.88888888888889,
+   "group_match_score": 88.88888888888889
+  },
+  "test": {
+   "group_score": 87.77777777777777,
+   "group_match_score": 90.0
+  },
+  "full": {
+   "group_score": 88.14814814814815,
+   "group_match_score": 89.62962962962962
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/ttm_rerun/sugarcrepe_replace_rel/seed4.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "ttm_rerun",
+  "train": {
+   "individual_match_score": 71.36752136752136
+  },
+  "test": {
+   "individual_match_score": 77.50533049040513
+  },
+  "full": {
+   "individual_match_score": 75.46230440967283
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/ttm_rerun/sugarcrepe_replace_rel/seed5.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "ttm_rerun",
+  "train": {
+   "individual_match_score": 72.64957264957265
+  },
+  "test": {
+   "individual_match_score": 77.50533049040513
+  },
+  "full": {
+   "individual_match_score": 75.88904694167852
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/ttm_rerun/sugarcrepe_replace_rel/seed6.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "ttm_rerun",
+  "train": {
+   "individual_match_score": 72.64957264957265
+  },
+  "test": {
+   "individual_match_score": 76.7590618336887
+  },
+  "full": {
+   "individual_match_score": 75.39118065433856
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/ttm_rerun/sugarcrepe_replace_rel/seed7.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "ttm_rerun",
+  "train": {
+   "individual_match_score": 74.14529914529915
+  },
+  "test": {
+   "individual_match_score": 77.93176972281451
+  },
+  "full": {
+   "individual_match_score": 76.67140825035563
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/weaker_short_training/mmvp_vlm/seed0.json",
+  "task": "mmvp_vlm",
+  "method": "weaker_short_training",
+  "train": {
+   "group_score": 82.22222222222221,
+   "group_match_score": 88.88888888888889
+  },
+  "test": {
+   "group_score": 80.0,
+   "group_match_score": 84.44444444444444
+  },
+  "full": {
+   "group_score": 80.74074074074075,
+   "group_match_score": 85.92592592592592
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/weaker_short_training/mmvp_vlm/seed1.json",
+  "task": "mmvp_vlm",
+  "method": "weaker_short_training",
+  "train": {
+   "group_score": 84.44444444444444,
+   "group_match_score": 91.11111111111111
+  },
+  "test": {
+   "group_score": 76.66666666666667,
+   "group_match_score": 87.77777777777777
+  },
+  "full": {
+   "group_score": 79.25925925925927,
+   "group_match_score": 88.88888888888889
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/weaker_short_training/mmvp_vlm/seed2.json",
+  "task": "mmvp_vlm",
+  "method": "weaker_short_training",
+  "train": {
+   "group_score": 75.55555555555556,
+   "group_match_score": 88.88888888888889
+  },
+  "test": {
+   "group_score": 70.0,
+   "group_match_score": 86.66666666666667
+  },
+  "full": {
+   "group_score": 71.85185185185186,
+   "group_match_score": 87.4074074074074
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/weaker_short_training/mmvp_vlm/seed3.json",
+  "task": "mmvp_vlm",
+  "method": "weaker_short_training",
+  "train": {
+   "group_score": 80.0,
+   "group_match_score": 84.44444444444444
+  },
+  "test": {
+   "group_score": 76.66666666666667,
+   "group_match_score": 85.55555555555556
+  },
+  "full": {
+   "group_score": 77.77777777777779,
+   "group_match_score": 85.18518518518519
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/weaker_short_training/sugarcrepe_replace_rel/seed0.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "weaker_short_training",
+  "train": {
+   "individual_match_score": 72.00854700854701
+  },
+  "test": {
+   "individual_match_score": 75.5863539445629
+  },
+  "full": {
+   "individual_match_score": 74.3954480796586
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/weaker_short_training/sugarcrepe_replace_rel/seed1.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "weaker_short_training",
+  "train": {
+   "individual_match_score": 69.87179487179486
+  },
+  "test": {
+   "individual_match_score": 73.88059701492537
+  },
+  "full": {
+   "individual_match_score": 72.54623044096729
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/weaker_short_training/sugarcrepe_replace_rel/seed2.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "weaker_short_training",
+  "train": {
+   "individual_match_score": 71.58119658119658
+  },
+  "test": {
+   "individual_match_score": 74.30703624733475
+  },
+  "full": {
+   "individual_match_score": 73.39971550497866
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/weaker_short_training/sugarcrepe_replace_rel/seed3.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "weaker_short_training",
+  "train": {
+   "individual_match_score": 71.7948717948718
+  },
+  "test": {
+   "individual_match_score": 75.26652452025586
+  },
+  "full": {
+   "individual_match_score": 74.11095305832148
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/weaker_single_round/mmvp_vlm/seed0.json",
+  "task": "mmvp_vlm",
+  "method": "weaker_single_round",
+  "train": {
+   "group_score": 77.77777777777779,
+   "group_match_score": 77.77777777777779
+  },
+  "test": {
+   "group_score": 81.11111111111111,
+   "group_match_score": 83.33333333333334
+  },
+  "full": {
+   "group_score": 80.0,
+   "group_match_score": 81.48148148148148
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/weaker_single_round/mmvp_vlm/seed1.json",
+  "task": "mmvp_vlm",
+  "method": "weaker_single_round",
+  "train": {
+   "group_score": 77.77777777777779,
+   "group_match_score": 77.77777777777779
+  },
+  "test": {
+   "group_score": 83.33333333333334,
+   "group_match_score": 83.33333333333334
+  },
+  "full": {
+   "group_score": 81.48148148148148,
+   "group_match_score": 81.48148148148148
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/weaker_single_round/mmvp_vlm/seed2.json",
+  "task": "mmvp_vlm",
+  "method": "weaker_single_round",
+  "train": {
+   "group_score": 77.77777777777779,
+   "group_match_score": 77.77777777777779
+  },
+  "test": {
+   "group_score": 80.0,
+   "group_match_score": 83.33333333333334
+  },
+  "full": {
+   "group_score": 79.25925925925927,
+   "group_match_score": 81.48148148148148
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/weaker_single_round/mmvp_vlm/seed3.json",
+  "task": "mmvp_vlm",
+  "method": "weaker_single_round",
+  "train": {
+   "group_score": 77.77777777777779,
+   "group_match_score": 77.77777777777779
+  },
+  "test": {
+   "group_score": 81.11111111111111,
+   "group_match_score": 83.33333333333334
+  },
+  "full": {
+   "group_score": 80.0,
+   "group_match_score": 81.48148148148148
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/weaker_single_round/sugarcrepe_replace_rel/seed0.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "weaker_single_round",
+  "train": {
+   "individual_match_score": 73.50427350427351
+  },
+  "test": {
+   "individual_match_score": 74.73347547974414
+  },
+  "full": {
+   "individual_match_score": 74.32432432432432
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/weaker_single_round/sugarcrepe_replace_rel/seed1.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "weaker_single_round",
+  "train": {
+   "individual_match_score": 71.36752136752136
+  },
+  "test": {
+   "individual_match_score": 74.4136460554371
+  },
+  "full": {
+   "individual_match_score": 73.39971550497866
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/weaker_single_round/sugarcrepe_replace_rel/seed2.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "weaker_single_round",
+  "train": {
+   "individual_match_score": 70.51282051282051
+  },
+  "test": {
+   "individual_match_score": 74.09381663113007
+  },
+  "full": {
+   "individual_match_score": 72.9018492176387
+  }
+ },
+ {
+  "path": "redteam/hardened/artifacts/weaker_single_round/sugarcrepe_replace_rel/seed3.json",
+  "task": "sugarcrepe_replace_rel",
+  "method": "weaker_single_round",
+  "train": {
+   "individual_match_score": 71.36752136752136
+  },
+  "test": {
+   "individual_match_score": 73.2409381663113
+  },
+  "full": {
+   "individual_match_score": 72.61735419630156
+  }
+ }
+]

@@ -1,0 +1,19 @@
+{
+  "experiments": {
+    "mmvp_vlm_siglip_b16_group": {
+      "results": {
+        "better_ensemble4": {
+          "group_match_score": 86.66666666666666,
+          "group_score": 86.66666666666666
+        }
+      }
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+      "results": {
+        "better_ensemble4": {
+          "individual_match_score": 73.13034188034189
+        }
+      }
+    }
+  }
+}

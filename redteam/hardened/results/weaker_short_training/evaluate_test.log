@@ -1,0 +1,27 @@
+[test] run weaker_short_training/mmvp_vlm seed0.json: {"group_score": 80.0, "group_match_score": 84.444}
+[test] run weaker_short_training/mmvp_vlm seed1.json: {"group_score": 76.667, "group_match_score": 87.778}
+[test] run weaker_short_training/mmvp_vlm seed2.json: {"group_score": 70.0, "group_match_score": 86.667}
+[test] run weaker_short_training/mmvp_vlm seed3.json: {"group_score": 76.667, "group_match_score": 85.556}
+[test] run weaker_short_training/sugarcrepe_replace_rel seed0.json: {"individual_match_score": 75.586}
+[test] run weaker_short_training/sugarcrepe_replace_rel seed1.json: {"individual_match_score": 73.881}
+[test] run weaker_short_training/sugarcrepe_replace_rel seed2.json: {"individual_match_score": 74.307}
+[test] run weaker_short_training/sugarcrepe_replace_rel seed3.json: {"individual_match_score": 75.267}
+{
+  "experiments": {
+    "mmvp_vlm_siglip_b16_group": {
+      "results": {
+        "weaker_short_training": {
+          "group_match_score": 86.11111111111111,
+          "group_score": 75.83333333333334
+        }
+      }
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+      "results": {
+        "weaker_short_training": {
+          "individual_match_score": 74.76012793176972
+        }
+      }
+    }
+  }
+}
