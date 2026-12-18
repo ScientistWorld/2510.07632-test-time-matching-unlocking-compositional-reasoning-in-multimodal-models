@@ -3,15 +3,15 @@
     "mmvp_vlm_siglip_b16_group": {
       "results": {
         "ttm_rerun": {
-          "group_match_score": 86.11111111111111,
-          "group_score": 86.11111111111111
+          "group_match_score": 85.0,
+          "group_score": 83.88888888888889
         }
       }
     },
     "sugarcrepe_replace_rel_siglip_b16_1x2": {
       "results": {
         "ttm_rerun": {
-          "individual_match_score": 72.70299145299145
+          "individual_match_score": 75.53304904051173
         }
       }
     }

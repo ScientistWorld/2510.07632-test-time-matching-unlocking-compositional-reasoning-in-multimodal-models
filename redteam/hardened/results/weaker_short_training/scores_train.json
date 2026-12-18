@@ -3,15 +3,15 @@
     "mmvp_vlm_siglip_b16_group": {
       "results": {
         "weaker_short_training": {
-          "group_match_score": 88.33333333333333,
-          "group_score": 80.55555555555556
+          "group_match_score": 89.44444444444444,
+          "group_score": 75.0
         }
       }
     },
     "sugarcrepe_replace_rel_siglip_b16_1x2": {
       "results": {
         "weaker_short_training": {
-          "individual_match_score": 71.31410256410257
+          "individual_match_score": 72.01492537313433
         }
       }
     }

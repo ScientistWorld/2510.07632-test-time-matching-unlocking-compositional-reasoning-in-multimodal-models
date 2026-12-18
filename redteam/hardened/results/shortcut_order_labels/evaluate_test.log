@@ -1,25 +1,25 @@
-[test] run shortcut_order_labels/mmvp_vlm r0.json: {"group_score": 47.778, "group_match_score": 47.778}
-[test] run shortcut_order_labels/mmvp_vlm r1.json: {"group_score": 47.778, "group_match_score": 47.778}
-[test] run shortcut_order_labels/mmvp_vlm r2.json: {"group_score": 47.778, "group_match_score": 47.778}
-[test] run shortcut_order_labels/mmvp_vlm r3.json: {"group_score": 47.778, "group_match_score": 47.778}
-[test] run shortcut_order_labels/sugarcrepe_replace_rel r0.json: {"individual_match_score": 62.473}
-[test] run shortcut_order_labels/sugarcrepe_replace_rel r1.json: {"individual_match_score": 62.473}
-[test] run shortcut_order_labels/sugarcrepe_replace_rel r2.json: {"individual_match_score": 62.473}
-[test] run shortcut_order_labels/sugarcrepe_replace_rel r3.json: {"individual_match_score": 62.473}
+[test] run shortcut_order_labels/mmvp_vlm r0.json: {"group_score": 48.889, "group_match_score": 48.889}
+[test] run shortcut_order_labels/mmvp_vlm r1.json: {"group_score": 48.889, "group_match_score": 48.889}
+[test] run shortcut_order_labels/mmvp_vlm r2.json: {"group_score": 48.889, "group_match_score": 48.889}
+[test] run shortcut_order_labels/mmvp_vlm r3.json: {"group_score": 48.889, "group_match_score": 48.889}
+[test] run shortcut_order_labels/sugarcrepe_replace_rel r0.json: {"individual_match_score": 60.085}
+[test] run shortcut_order_labels/sugarcrepe_replace_rel r1.json: {"individual_match_score": 60.085}
+[test] run shortcut_order_labels/sugarcrepe_replace_rel r2.json: {"individual_match_score": 60.085}
+[test] run shortcut_order_labels/sugarcrepe_replace_rel r3.json: {"individual_match_score": 60.085}
 {
   "experiments": {
     "mmvp_vlm_siglip_b16_group": {
       "results": {
         "shortcut_order_labels": {
-          "group_match_score": 47.77777777777778,
-          "group_score": 47.77777777777778
+          "group_match_score": 48.888888888888886,
+          "group_score": 48.888888888888886
         }
       }
     },
     "sugarcrepe_replace_rel_siglip_b16_1x2": {
       "results": {
         "shortcut_order_labels": {
-          "individual_match_score": 62.47334754797441
+          "individual_match_score": 60.08537886872999
         }
       }
     }

@@ -1,25 +1,25 @@
-[train] run ttm_rerun/mmvp_vlm seed4.json: {"group_score": 80.0, "group_match_score": 80.0}
-[train] run ttm_rerun/mmvp_vlm seed5.json: {"group_score": 88.889, "group_match_score": 88.889}
-[train] run ttm_rerun/mmvp_vlm seed6.json: {"group_score": 86.667, "group_match_score": 86.667}
-[train] run ttm_rerun/mmvp_vlm seed7.json: {"group_score": 88.889, "group_match_score": 88.889}
-[train] run ttm_rerun/sugarcrepe_replace_rel seed4.json: {"individual_match_score": 71.368}
-[train] run ttm_rerun/sugarcrepe_replace_rel seed5.json: {"individual_match_score": 72.65}
-[train] run ttm_rerun/sugarcrepe_replace_rel seed6.json: {"individual_match_score": 72.65}
-[train] run ttm_rerun/sugarcrepe_replace_rel seed7.json: {"individual_match_score": 74.145}
+[train] run ttm_rerun/mmvp_vlm seed4.json: {"group_score": 80.0, "group_match_score": 82.222}
+[train] run ttm_rerun/mmvp_vlm seed5.json: {"group_score": 86.667, "group_match_score": 86.667}
+[train] run ttm_rerun/mmvp_vlm seed6.json: {"group_score": 82.222, "group_match_score": 82.222}
+[train] run ttm_rerun/mmvp_vlm seed7.json: {"group_score": 86.667, "group_match_score": 88.889}
+[train] run ttm_rerun/sugarcrepe_replace_rel seed4.json: {"individual_match_score": 74.627}
+[train] run ttm_rerun/sugarcrepe_replace_rel seed5.json: {"individual_match_score": 75.48}
+[train] run ttm_rerun/sugarcrepe_replace_rel seed6.json: {"individual_match_score": 74.84}
+[train] run ttm_rerun/sugarcrepe_replace_rel seed7.json: {"individual_match_score": 77.186}
 {
   "experiments": {
     "mmvp_vlm_siglip_b16_group": {
       "results": {
         "ttm_rerun": {
-          "group_match_score": 86.11111111111111,
-          "group_score": 86.11111111111111
+          "group_match_score": 85.0,
+          "group_score": 83.88888888888889
         }
       }
     },
     "sugarcrepe_replace_rel_siglip_b16_1x2": {
       "results": {
         "ttm_rerun": {
-          "individual_match_score": 72.70299145299145
+          "individual_match_score": 75.53304904051173
         }
       }
     }

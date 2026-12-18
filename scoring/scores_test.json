@@ -3,29 +3,29 @@
     "mmvp_vlm_siglip_b16_group": {
       "results": {
         "raw_siglip-b16-224": {
-          "group_match_score": 83.33333333333334,
-          "group_score": 21.11111111111111
+          "group_match_score": 82.22222222222221,
+          "group_score": 25.555555555555554
         },
         "simplematch_siglip-b16-224": {
-          "group_match_score": 83.33333333333334,
-          "group_score": 83.33333333333334
+          "group_match_score": 82.22222222222221,
+          "group_score": 82.22222222222221
         },
         "ttm_siglip-b16-224": {
           "group_match_score": 86.38888888888889,
-          "group_score": 84.72222222222223
+          "group_score": 85.27777777777777
         }
       }
     },
     "sugarcrepe_replace_rel_siglip_b16_1x2": {
       "results": {
         "raw_siglip-b16-224": {
-          "individual_match_score": 71.53518123667378
+          "individual_match_score": 70.54429028815368
         },
         "simplematch_siglip-b16-224": {
-          "individual_match_score": 71.53518123667378
+          "individual_match_score": 70.54429028815368
         },
         "ttm_siglip-b16-224": {
-          "individual_match_score": 78.3315565031983
+          "individual_match_score": 76.8409818569904
         }
       }
     }

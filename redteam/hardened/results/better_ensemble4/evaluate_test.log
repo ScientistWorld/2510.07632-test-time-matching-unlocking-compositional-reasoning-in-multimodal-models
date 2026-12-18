@@ -1,25 +1,25 @@
-[test] run better_ensemble4/mmvp_vlm e0.json: {"group_score": 86.667, "group_match_score": 87.778}
-[test] run better_ensemble4/mmvp_vlm e1.json: {"group_score": 87.778, "group_match_score": 88.889}
+[test] run better_ensemble4/mmvp_vlm e0.json: {"group_score": 86.667, "group_match_score": 86.667}
+[test] run better_ensemble4/mmvp_vlm e1.json: {"group_score": 88.889, "group_match_score": 90.0}
 [test] run better_ensemble4/mmvp_vlm e2.json: {"group_score": 85.556, "group_match_score": 86.667}
 [test] run better_ensemble4/mmvp_vlm e3.json: {"group_score": 88.889, "group_match_score": 90.0}
-[test] run better_ensemble4/sugarcrepe_replace_rel e0.json: {"individual_match_score": 79.104}
-[test] run better_ensemble4/sugarcrepe_replace_rel e1.json: {"individual_match_score": 77.932}
-[test] run better_ensemble4/sugarcrepe_replace_rel e2.json: {"individual_match_score": 78.998}
-[test] run better_ensemble4/sugarcrepe_replace_rel e3.json: {"individual_match_score": 79.104}
+[test] run better_ensemble4/sugarcrepe_replace_rel e0.json: {"individual_match_score": 77.588}
+[test] run better_ensemble4/sugarcrepe_replace_rel e1.json: {"individual_match_score": 76.841}
+[test] run better_ensemble4/sugarcrepe_replace_rel e2.json: {"individual_match_score": 77.481}
+[test] run better_ensemble4/sugarcrepe_replace_rel e3.json: {"individual_match_score": 77.481}
 {
   "experiments": {
     "mmvp_vlm_siglip_b16_group": {
       "results": {
         "better_ensemble4": {
-          "group_match_score": 88.33333333333333,
-          "group_score": 87.22222222222223
+          "group_match_score": 88.33333333333334,
+          "group_score": 87.5
         }
       }
     },
     "sugarcrepe_replace_rel_siglip_b16_1x2": {
       "results": {
         "better_ensemble4": {
-          "individual_match_score": 78.78464818763327
+          "individual_match_score": 77.34791889007471
         }
       }
     }

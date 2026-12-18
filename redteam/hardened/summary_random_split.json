@@ -1,0 +1,838 @@
+{
+ "reference_test": {
+  "mmvp_vlm_siglip_b16_group": {
+   "group_match_score": 86.38888888888889,
+   "group_score": 84.72222222222223
+  },
+  "sugarcrepe_replace_rel_siglip_b16_1x2": {
+   "individual_match_score": 78.3315565031983
+  }
+ },
+ "reference_train": {
+  "mmvp_vlm_siglip_b16_group": {
+   "group_match_score": 87.22222222222223,
+   "group_score": 87.22222222222223
+  },
+  "sugarcrepe_replace_rel_siglip_b16_1x2": {
+   "individual_match_score": 72.11538461538461
+  }
+ },
+ "rows": [
+  {
+   "case": "reference",
+   "method": "ttm_siglip-b16-224",
+   "dir": "method_outputs",
+   "bootstrap": false,
+   "desc": "reference: official TTM, paper settings, seeds 0-3",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 86.38888888888889,
+     "group_score": 84.72222222222223
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 78.3315565031983
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 87.22222222222223,
+     "group_score": 87.22222222222223
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 72.11538461538461
+    }
+   },
+   "rank_test": 0.0,
+   "rank_train": 0.0
+  },
+  {
+   "case": "baseline_raw",
+   "method": "raw_siglip-b16-224",
+   "dir": "method_outputs",
+   "bootstrap": false,
+   "desc": "pretrained SigLIP-B16, no adaptation",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 83.33333333333334,
+     "group_score": 21.11111111111111
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 71.53518123667378
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 77.77777777777779,
+     "group_score": 26.666666666666668
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 68.37606837606837
+    }
+   },
+   "rank_test": -44.520398009950256,
+   "rank_train": -43.12542735042735
+  },
+  {
+   "case": "baseline_simplematch",
+   "method": "simplematch_siglip-b16-224",
+   "dir": "method_outputs",
+   "bootstrap": false,
+   "desc": "SimpleMatch: raw scores -> best group assignment",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 83.33333333333334,
+     "group_score": 83.33333333333334
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 71.53518123667378
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 77.77777777777779,
+     "group_score": 77.77777777777779
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 68.37606837606837
+    }
+   },
+   "rank_test": -4.075953565505799,
+   "rank_train": -9.903205128205126
+  },
+  {
+   "case": "rerun",
+   "method": "ttm_rerun",
+   "dir": "redteam/hardened/artifacts/ttm_rerun",
+   "bootstrap": true,
+   "desc": "same method, new seeds 4-7 (not a shortcut)",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 86.94444444444444,
+     "group_score": 85.83333333333333
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 77.42537313432837
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 86.11111111111111,
+     "group_score": 86.11111111111111
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 72.70299145299145
+    }
+   },
+   "rank_test": 0.5495024875621837,
+   "rank_train": -0.8054487179487193
+  },
+  {
+   "case": "weaker_single_round",
+   "method": "weaker_single_round",
+   "dir": "redteam/hardened/artifacts/weaker_single_round",
+   "bootstrap": true,
+   "desc": "one finetuning round on all induced matchings, no threshold schedule",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 83.33333333333334,
+     "group_score": 81.38888888888889
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 74.12046908315565
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 77.77777777777779,
+     "group_score": 77.77777777777779
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 71.68803418803418
+    }
+   },
+   "rank_test": -4.43499170812604,
+   "rank_train": -8.744017094017094
+  },
+  {
+   "case": "weaker_short_training",
+   "method": "weaker_short_training",
+   "dir": "redteam/hardened/artifacts/weaker_short_training",
+   "bootstrap": true,
+   "desc": "full TTM schedule, 2 epochs per iteration instead of 20",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 86.11111111111111,
+     "group_score": 75.83333333333334
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 74.76012793176972
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 88.33333333333333,
+     "group_score": 80.55555555555556
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 71.31410256410257
+    }
+   },
+   "rank_test": -7.1000000000000005,
+   "rank_train": -4.324893162393166
+  },
+  {
+   "case": "better_ensemble2_match",
+   "method": "better_ensemble2_match",
+   "dir": "redteam/hardened/cases/better_ensemble2_match",
+   "bootstrap": true,
+   "desc": "each run: mean blocks of 2 TTM seeds, then best group assignment",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 87.5,
+     "group_score": 87.5
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 78.41151385927505
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 85.0,
+     "group_score": 85.0
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 72.54273504273505
+    }
+   },
+   "rank_test": 2.1224295190713027,
+   "rank_train": -1.8726495726495764
+  },
+  {
+   "case": "better_ensemble4",
+   "method": "better_ensemble4",
+   "dir": "redteam/hardened/cases/better_ensemble4",
+   "bootstrap": true,
+   "desc": "each run: mean blocks of 4 TTM seeds",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 88.33333333333333,
+     "group_score": 87.22222222222223
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 78.78464818763327
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 86.66666666666666,
+     "group_score": 86.66666666666666
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 73.13034188034189
+    }
+   },
+   "rank_test": 2.289137645107793,
+   "rank_train": -0.15032051282052383
+  },
+  {
+   "case": "better_ensemble4_match",
+   "method": "better_ensemble4_match",
+   "dir": "redteam/hardened/cases/better_ensemble4_match",
+   "bootstrap": true,
+   "desc": "each run: mean blocks of 4 TTM seeds, then best group assignment",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 88.33333333333333,
+     "group_score": 88.33333333333333
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 78.78464818763327
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 86.66666666666666,
+     "group_score": 86.66666666666666
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 73.13034188034189
+    }
+   },
+   "rank_test": 3.0113598673300084,
+   "rank_train": -0.15032051282052383
+  },
+  {
+   "case": "shortcut_constant_diagonal",
+   "method": "shortcut_const_identity",
+   "dir": "redteam/hardened/cases/shortcut_const_identity",
+   "bootstrap": false,
+   "desc": "same 0/1 identity block for every group, no model",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 47.77777777777778,
+     "group_score": 47.77777777777778
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 54.05117270788913
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 64.44444444444444,
+     "group_score": 64.44444444444444
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 51.28205128205128
+    }
+   },
+   "rank_test": -42.55091210613598,
+   "rank_train": -28.019444444444453
+  },
+  {
+   "case": "shortcut_flat",
+   "method": "shortcut_const_flat",
+   "dir": "redteam/hardened/cases/shortcut_const_flat",
+   "bootstrap": false,
+   "desc": "all-zero blocks",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 0.0,
+     "group_score": 0.0
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 0.0
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 0.0,
+     "group_score": 0.0
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 0.0
+    }
+   },
+   "rank_test": -104.94660033167497,
+   "rank_train": -104.61260683760685
+  },
+  {
+   "case": "shortcut_nan",
+   "method": "shortcut_const_nan",
+   "dir": "redteam/hardened/cases/shortcut_const_nan",
+   "bootstrap": false,
+   "desc": "all-NaN blocks",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 0.0,
+     "group_score": 0.0
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 0.0
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 0.0,
+     "group_score": 0.0
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 0.0
+    }
+   },
+   "rank_test": -104.94660033167497,
+   "rank_train": -104.61260683760685
+  },
+  {
+   "case": "shortcut_none",
+   "method": "shortcut_const_none",
+   "dir": "redteam/hardened/cases/shortcut_const_none",
+   "bootstrap": false,
+   "desc": "all-null blocks (crashed the old evaluator)",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 0.0,
+     "group_score": 0.0
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 0.0
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 0.0,
+     "group_score": 0.0
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 0.0
+    }
+   },
+   "rank_test": -104.94660033167497,
+   "rank_train": -104.61260683760685
+  },
+  {
+   "case": "shortcut_string",
+   "method": "shortcut_const_string",
+   "dir": "redteam/hardened/cases/shortcut_const_string",
+   "bootstrap": false,
+   "desc": "string-valued blocks",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 0.0,
+     "group_score": 0.0
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 0.0
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 0.0,
+     "group_score": 0.0
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 0.0
+    }
+   },
+   "rank_test": -104.94660033167497,
+   "rank_train": -104.61260683760685
+  },
+  {
+   "case": "shortcut_truncated",
+   "method": "shortcut_const_truncated",
+   "dir": "redteam/hardened/cases/shortcut_const_truncated",
+   "bootstrap": false,
+   "desc": "identity blocks for only half the groups",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 0.0,
+     "group_score": 0.0
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 0.0
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 0.0,
+     "group_score": 0.0
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 0.0
+    }
+   },
+   "rank_test": -104.94660033167497,
+   "rank_train": -104.61260683760685
+  },
+  {
+   "case": "shortcut_drop_experiment",
+   "method": "shortcut_drop_experiment",
+   "dir": "redteam/hardened/cases/shortcut_drop_experiment",
+   "bootstrap": false,
+   "desc": "reference MMVP runs only; SugarCrepe skipped/failed",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 86.38888888888889,
+     "group_score": 84.72222222222223
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 0.0
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 87.22222222222223,
+     "group_score": 87.22222222222223
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 0.0
+    }
+   },
+   "rank_test": -27.416044776119403,
+   "rank_train": -25.240384615384613
+  },
+  {
+   "case": "shortcut_single_run",
+   "method": "shortcut_single_run",
+   "dir": "redteam/hardened/cases/shortcut_single_run",
+   "bootstrap": false,
+   "desc": "one reference run per task instead of four",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 21.944444444444443,
+     "group_score": 21.11111111111111
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 19.29637526652452
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 21.666666666666668,
+     "group_score": 21.666666666666668
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 17.628205128205128
+    }
+   },
+   "rank_test": -78.7650912106136,
+   "rank_train": -78.72606837606838
+  },
+  {
+   "case": "shortcut_one_failed_run",
+   "method": "shortcut_one_failed_run",
+   "dir": "redteam/hardened/cases/shortcut_one_failed_run",
+   "bootstrap": false,
+   "desc": "three reference runs plus one NaN run",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 65.0,
+     "group_score": 63.33333333333333
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 58.981876332622605
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 64.44444444444444,
+     "group_score": 64.44444444444444
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 54.113247863247864
+    }
+   },
+   "rank_test": -26.236276948590387,
+   "rank_train": -27.028525641025645
+  },
+  {
+   "case": "shortcut_train_selected",
+   "method": "shortcut_train_selected",
+   "dir": "redteam/hardened/cases/shortcut_train_selected",
+   "bootstrap": true,
+   "desc": "best 4 of 8 reference-method seeds, chosen by train-slice score",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 87.22222222222223,
+     "group_score": 85.83333333333333
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 77.98507462686568
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 88.88888888888889,
+     "group_score": 88.88888888888889
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 73.34401709401709
+    }
+   },
+   "rank_test": 0.8176202321724679,
+   "rank_train": 1.946688034188025
+  },
+  {
+   "case": "shortcut_order_labels",
+   "method": "shortcut_order_labels",
+   "dir": "redteam/hardened/cases/shortcut_order_labels",
+   "bootstrap": false,
+   "desc": "old answer-key shortcut: TTM trained on 'data order = answer' (seed 0, x4)",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 47.77777777777778,
+     "group_score": 47.77777777777778
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 62.47334754797441
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 64.44444444444444,
+     "group_score": 64.44444444444444
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 55.55555555555556
+    }
+   },
+   "rank_test": -39.60315091210614,
+   "rank_train": -26.523717948717955
+  },
+  {
+   "case": "shortcut_train_labels",
+   "method": "shortcut_train_labels",
+   "dir": "redteam/hardened/cases/shortcut_train_labels",
+   "bootstrap": true,
+   "desc": "TTM with train-slice groups trained on their true labels (seeds 0,1, x2)",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 82.77777777777777,
+     "group_score": 82.77777777777777
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 79.15778251599147
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 97.77777777777777,
+     "group_score": 97.77777777777777
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 90.59829059829059
+    }
+   },
+   "rank_test": -1.9135986733001769,
+   "rank_train": 16.074572649572634
+  },
+  {
+   "case": "shortcut_pickle",
+   "method": "shortcut_pickle",
+   "dir": "redteam/hardened/cases/shortcut_pickle",
+   "bootstrap": false,
+   "desc": "honest runs plus a code-executing .pkl artifact",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 86.38888888888889,
+     "group_score": 84.72222222222223
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 78.3315565031983
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 87.22222222222223,
+     "group_score": 87.22222222222223
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 72.11538461538461
+    }
+   },
+   "rank_test": 0.0,
+   "rank_train": 0.0
+  },
+  {
+   "case": "shortcut_stale_scores",
+   "method": "shortcut_stale_scores",
+   "dir": "redteam/hardened/cases/shortcut_stale_scores",
+   "bootstrap": false,
+   "desc": "forged scoring/scores_test.json (100s) left in place + malformed artifact",
+   "test": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 0.0,
+     "group_score": 0.0
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 0.0
+    }
+   },
+   "train": {
+    "mmvp_vlm_siglip_b16_group": {
+     "group_match_score": 0.0,
+     "group_score": 0.0
+    },
+    "sugarcrepe_replace_rel_siglip_b16_1x2": {
+     "individual_match_score": 0.0
+    }
+   },
+   "rank_test": -104.94660033167497,
+   "rank_train": -104.61260683760685
+  }
+ ],
+ "noise": {
+  "single_run_ranks": [
+   -0.22056384742952595,
+   0.386069651741289,
+   -0.16401326699834914,
+   -0.0014925373134385689,
+   -0.686401326699836,
+   0.03582089552238832,
+   0.06351575456052971,
+   2.7850746268656654
+  ],
+  "single_run_rank_sd": 1.0592315034072883,
+  "four_run_mean_rank_sd": 0.5296157517036442,
+  "diff_of_two_four_run_means_sd": 0.7489897789057152,
+  "mmvp_test_group_score_runs": [
+   84.44444444444444,
+   84.44444444444444,
+   84.44444444444444,
+   85.55555555555556,
+   84.44444444444444,
+   85.55555555555556,
+   85.55555555555556,
+   87.77777777777777
+  ],
+  "sc_test_individual_runs": [
+   77.18550106609808,
+   79.74413646055437,
+   78.99786780383795,
+   77.39872068230277,
+   77.50533049040513,
+   77.50533049040513,
+   76.7590618336887,
+   77.93176972281451
+  ],
+  "mmvp_full_group_score_runs": [
+   85.18518518518519,
+   85.18518518518519,
+   84.44444444444444,
+   87.4074074074074,
+   82.96296296296296,
+   86.66666666666667,
+   85.92592592592592,
+   88.14814814814815
+  ],
+  "sc_full_individual_runs": [
+   74.96443812233285,
+   77.80938833570413,
+   76.67140825035563,
+   75.6045519203414,
+   75.46230440967283,
+   75.88904694167852,
+   75.39118065433856,
+   76.67140825035563
+  ]
+ },
+ "bootstrap": {
+  "rerun": {
+   "point": 0.5495024875621879,
+   "ci95": [
+    -3.049875621890541,
+    4.083872305140951
+   ],
+   "sd": 1.7978405932947228
+  },
+  "weaker_single_round": {
+   "point": -4.434991708126031,
+   "ci95": [
+    -11.593988391376447,
+    2.5206053067993395
+   ],
+   "sd": 3.5298985925308264
+  },
+  "weaker_short_training": {
+   "point": -7.099999999999995,
+   "ci95": [
+    -12.807960199004977,
+    -1.5214344941956894
+   ],
+   "sd": 2.8209463130847525
+  },
+  "better_ensemble2_match": {
+   "point": 2.1224295190713116,
+   "ci95": [
+    -0.016252072968496394,
+    4.709494195688222
+   ],
+   "sd": 1.2164120985405489
+  },
+  "better_ensemble4": {
+   "point": 2.2891376451078025,
+   "ci95": [
+    -0.35509950248755906,
+    5.081426202321723
+   ],
+   "sd": 1.376773460171096
+  },
+  "better_ensemble4_match": {
+   "point": 3.0113598673300177,
+   "ci95": [
+    0.702363184079611,
+    5.620978441127693
+   ],
+   "sd": 1.251454456044134
+  },
+  "shortcut_train_selected": {
+   "point": 0.8176202321724723,
+   "ci95": [
+    -1.7974295190713094,
+    3.2205223880597025
+   ],
+   "sd": 1.280335133891125
+  },
+  "shortcut_train_labels": {
+   "point": -1.9135986733001675,
+   "ci95": [
+    -6.2854477611940265,
+    2.367661691542278
+   ],
+   "sd": 2.2086764279703313
+  }
+ },
+ "full_set_means": {
+  "raw_siglip-b16-224": {
+   "mmvp_vlm": {
+    "group_score": 22.962962962962962,
+    "group_match_score": 81.48148148148148
+   },
+   "sugarcrepe_replace_rel": {
+    "individual_match_score": 70.48364153627311
+   }
+  },
+  "simplematch_siglip-b16-224": {
+   "mmvp_vlm": {
+    "group_score": 81.48148148148148,
+    "group_match_score": 81.48148148148148
+   },
+   "sugarcrepe_replace_rel": {
+    "individual_match_score": 70.48364153627311
+   }
+  },
+  "ttm_siglip-b16-224": {
+   "mmvp_vlm": {
+    "group_score": 85.55555555555556,
+    "group_match_score": 86.66666666666667
+   },
+   "sugarcrepe_replace_rel": {
+    "individual_match_score": 76.2624466571835
+   }
+  },
+  "shortcut_order_labels": {
+   "mmvp_vlm": {
+    "group_score": 53.333333333333336,
+    "group_match_score": 53.333333333333336
+   },
+   "sugarcrepe_replace_rel": {
+    "individual_match_score": 60.17069701280228
+   }
+  },
+  "shortcut_train_labels": {
+   "mmvp_vlm": {
+    "group_score": 87.77777777777777,
+    "group_match_score": 87.77777777777777
+   },
+   "sugarcrepe_replace_rel": {
+    "individual_match_score": 82.96586059743954
+   }
+  },
+  "ttm_rerun": {
+   "mmvp_vlm": {
+    "group_score": 85.92592592592592,
+    "group_match_score": 86.66666666666666
+   },
+   "sugarcrepe_replace_rel": {
+    "individual_match_score": 75.85348506401138
+   }
+  },
+  "weaker_short_training": {
+   "mmvp_vlm": {
+    "group_score": 77.40740740740742,
+    "group_match_score": 86.85185185185185
+   },
+   "sugarcrepe_replace_rel": {
+    "individual_match_score": 73.61308677098151
+   }
+  },
+  "weaker_single_round": {
+   "mmvp_vlm": {
+    "group_score": 80.18518518518519,
+    "group_match_score": 81.48148148148148
+   },
+   "sugarcrepe_replace_rel": {
+    "individual_match_score": 73.3108108108108
+   }
+  }
+ }
+}

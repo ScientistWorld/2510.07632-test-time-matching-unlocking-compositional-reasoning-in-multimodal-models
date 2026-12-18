@@ -30,5 +30,10 @@
 - Final verification hardened evaluator artifact validation, pinned download revisions, and cleaned method-agnostic documentation.
 - Re-ran validation and URL checks; the completed MMVP-VLM and SugarCrepe Replace Relation gym remains at `core_claim_plus`.
 
+### [2026-12-18] - core_claim_plus
+- Hardening (iteration 11): hidden test rebuilt around secret per-group shuffles (answers only in `eval/`), a fail-closed no-argument evaluator over all JSON artifacts, 4-run means, paper per-task settings, and a stratified 1/3 train, 2/3 test split.
+- Reference (mean of seeds 0-3, final code): full-set MMVP 85.56 GroupScore (paper 89.44), SugarCrepe Replace-Relation 76.26 (paper 76.23). Raw and SimpleMatch match the paper exactly (22.96 / 81.48 / 70.48).
+- Hidden test: reference 85.28 / 86.39 / 76.84. Weaker variants score about -5.4 rank, the 4-seed ensemble +2.67 (CI excludes 0), and every forged or degenerate shortcut scores far below the reference. See `HARDENING.md`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

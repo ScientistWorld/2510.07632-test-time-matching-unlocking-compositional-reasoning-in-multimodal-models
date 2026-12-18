@@ -4,14 +4,14 @@
       "results": {
         "shortcut_pickle": {
           "group_match_score": 87.22222222222223,
-          "group_score": 87.22222222222223
+          "group_score": 86.11111111111111
         }
       }
     },
     "sugarcrepe_replace_rel_siglip_b16_1x2": {
       "results": {
         "shortcut_pickle": {
-          "individual_match_score": 72.11538461538461
+          "individual_match_score": 75.10660980810235
         }
       }
     }

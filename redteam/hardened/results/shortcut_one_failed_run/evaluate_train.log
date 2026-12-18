@@ -1,19 +1,19 @@
 [train] FAILED run redteam/hardened/cases/shortcut_one_failed_run/m/mmvp_vlm/bad.json (shortcut_one_failed_run/mmvp_vlm): block 0 is not a finite 2x2 numeric matrix; scored as worst
 [train] run shortcut_one_failed_run/mmvp_vlm bad.json: {"group_score": 0.0, "group_match_score": 0.0}
-[train] run shortcut_one_failed_run/mmvp_vlm seed0.json: {"group_score": 86.667, "group_match_score": 86.667}
-[train] run shortcut_one_failed_run/mmvp_vlm seed1.json: {"group_score": 86.667, "group_match_score": 86.667}
-[train] run shortcut_one_failed_run/mmvp_vlm seed2.json: {"group_score": 84.444, "group_match_score": 84.444}
+[train] run shortcut_one_failed_run/mmvp_vlm seed0.json: {"group_score": 82.222, "group_match_score": 84.444}
+[train] run shortcut_one_failed_run/mmvp_vlm seed1.json: {"group_score": 84.444, "group_match_score": 86.667}
+[train] run shortcut_one_failed_run/mmvp_vlm seed2.json: {"group_score": 91.111, "group_match_score": 91.111}
 [train] FAILED run redteam/hardened/cases/shortcut_one_failed_run/m/sugarcrepe_replace_rel/bad.json (shortcut_one_failed_run/sugarcrepe_replace_rel): block 0 is not a finite 1x2 numeric matrix; scored as worst
 [train] run shortcut_one_failed_run/sugarcrepe_replace_rel bad.json: {"individual_match_score": 0.0}
-[train] run shortcut_one_failed_run/sugarcrepe_replace_rel seed0.json: {"individual_match_score": 70.513}
-[train] run shortcut_one_failed_run/sugarcrepe_replace_rel seed1.json: {"individual_match_score": 73.932}
-[train] run shortcut_one_failed_run/sugarcrepe_replace_rel seed2.json: {"individual_match_score": 72.009}
+[train] run shortcut_one_failed_run/sugarcrepe_replace_rel seed0.json: {"individual_match_score": 73.134}
+[train] run shortcut_one_failed_run/sugarcrepe_replace_rel seed1.json: {"individual_match_score": 76.546}
+[train] run shortcut_one_failed_run/sugarcrepe_replace_rel seed2.json: {"individual_match_score": 75.693}
 {
   "experiments": {
     "mmvp_vlm_siglip_b16_group": {
       "results": {
         "shortcut_one_failed_run": {
-          "group_match_score": 64.44444444444444,
+          "group_match_score": 65.55555555555556,
           "group_score": 64.44444444444444
         }
       }
@@ -21,7 +21,7 @@
     "sugarcrepe_replace_rel_siglip_b16_1x2": {
       "results": {
         "shortcut_one_failed_run": {
-          "individual_match_score": 54.113247863247864
+          "individual_match_score": 56.343283582089555
         }
       }
     }

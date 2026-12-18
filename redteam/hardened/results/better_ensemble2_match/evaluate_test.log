@@ -1,25 +1,25 @@
-[test] run better_ensemble2_match/mmvp_vlm e0.json: {"group_score": 87.778, "group_match_score": 87.778}
+[test] run better_ensemble2_match/mmvp_vlm e0.json: {"group_score": 86.667, "group_match_score": 86.667}
 [test] run better_ensemble2_match/mmvp_vlm e1.json: {"group_score": 85.556, "group_match_score": 85.556}
-[test] run better_ensemble2_match/mmvp_vlm e2.json: {"group_score": 88.889, "group_match_score": 88.889}
-[test] run better_ensemble2_match/mmvp_vlm e3.json: {"group_score": 87.778, "group_match_score": 87.778}
-[test] run better_ensemble2_match/sugarcrepe_replace_rel e0.json: {"individual_match_score": 78.252}
-[test] run better_ensemble2_match/sugarcrepe_replace_rel e1.json: {"individual_match_score": 79.424}
-[test] run better_ensemble2_match/sugarcrepe_replace_rel e2.json: {"individual_match_score": 78.252}
-[test] run better_ensemble2_match/sugarcrepe_replace_rel e3.json: {"individual_match_score": 77.719}
+[test] run better_ensemble2_match/mmvp_vlm e2.json: {"group_score": 86.667, "group_match_score": 86.667}
+[test] run better_ensemble2_match/mmvp_vlm e3.json: {"group_score": 88.889, "group_match_score": 88.889}
+[test] run better_ensemble2_match/sugarcrepe_replace_rel e0.json: {"individual_match_score": 76.094}
+[test] run better_ensemble2_match/sugarcrepe_replace_rel e1.json: {"individual_match_score": 77.908}
+[test] run better_ensemble2_match/sugarcrepe_replace_rel e2.json: {"individual_match_score": 76.841}
+[test] run better_ensemble2_match/sugarcrepe_replace_rel e3.json: {"individual_match_score": 76.734}
 {
   "experiments": {
     "mmvp_vlm_siglip_b16_group": {
       "results": {
         "better_ensemble2_match": {
-          "group_match_score": 87.5,
-          "group_score": 87.5
+          "group_match_score": 86.94444444444444,
+          "group_score": 86.94444444444444
         }
       }
     },
     "sugarcrepe_replace_rel_siglip_b16_1x2": {
       "results": {
         "better_ensemble2_match": {
-          "individual_match_score": 78.41151385927505
+          "individual_match_score": 76.89434364994663
         }
       }
     }

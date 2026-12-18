@@ -5,6 +5,11 @@ This is the only code that sees the benchmarks' original annotation files,
 whose row/field order encodes the answer (MMVP-VLM: statement k describes
 image k; SugarCrepe: ``caption`` is correct, ``negative_caption`` is not).
 
+Usage: build_tasks.py            build tasks + a uniform random split (done once)
+       build_tasks.py --resplit RAW_METHOD_DIR
+                                  keep the tasks, redraw the split stratified by
+                                  raw-model correctness (and MMVP category)
+
 It writes
   data/tasks/<task>.json   every group, with group order, image order and
                            caption order shuffled by a secret, unrecorded RNG
@@ -119,7 +124,50 @@ def shuffle_task(name: str, shape: list[int], groups: list[dict], rng: secrets.S
     return task, ids, {g: answers[g] for g in ids if g in train_ids}, {g: answers[g] for g in ids if g in test_ids}
 
 
+def _raw_correct(block, match) -> bool:
+    from itertools import permutations
+    m, n = len(block), len(block[0])
+    tot = sum(block[i][match[i]] for i in range(m))
+    return all(tot > sum(block[i][p[i]] for i in range(m)) for p in permutations(range(n), m) if tuple(p) != tuple(match))
+
+
+def resplit(raw_root: Path) -> None:
+    """Re-draw the train/test split, stratified, keeping data/tasks unchanged.
+
+    Strata: whether the fixed pretrained model's raw scores already pick the
+    correct matching (GroupMatch for 2x2, the correct caption for 1x2), and,
+    for MMVP-VLM, the visual-pattern category (from the image folder). Groups
+    are sorted by stratum with a secret random tie order and every third one
+    (secret random offset) goes to train, so both slices have the same mix of
+    raw-easy and raw-hard groups. Only the answer files are rewritten.
+    """
+    rng = secrets.SystemRandom()
+    train_path, test_path = ROOT / "eval" / "train" / "labels.json", ROOT / "eval" / "test" / "labels.json"
+    train_labels, test_labels = json.loads(train_path.read_text()), json.loads(test_path.read_text())
+    for name in list(train_labels["tasks"]):
+        ids = train_labels["tasks"][name]["group_ids"]
+        answers = {**train_labels["tasks"][name]["answers"], **test_labels["tasks"][name]["answers"]}
+        task = json.loads((ROOT / "data" / "tasks" / f"{name}.json").read_text())
+        category = {g["id"]: g["images"][0].split("/")[-2] if name == "mmvp_vlm" else "" for g in task["groups"]}
+        raw = json.loads((raw_root / name / "seed0.json").read_text())
+        assert raw["group_ids"] == ids
+        easy = {gid: _raw_correct(b, answers[gid]) for gid, b in zip(ids, raw["blocks"])}
+        order = sorted(ids, key=lambda g: (easy[g], category[g], rng.random()))
+        offset = rng.randrange(TRAIN_FRACTION_DENOM)
+        train_ids = {g for k, g in enumerate(order) if (k + offset) % TRAIN_FRACTION_DENOM == 0}
+        train_labels["tasks"][name]["answers"] = {g: answers[g] for g in ids if g in train_ids}
+        test_labels["tasks"][name]["answers"] = {g: answers[g] for g in ids if g not in train_ids}
+        n_easy = sum(easy.values())
+        print(f"{name}: train {len(train_ids)} (raw-correct {sum(easy[g] for g in train_ids)}), "
+              f"test {len(ids) - len(train_ids)} (raw-correct {n_easy - sum(easy[g] for g in train_ids)})")
+    train_path.write_text(json.dumps(train_labels) + "\n")
+    test_path.write_text(json.dumps(test_labels) + "\n")
+
+
 def main() -> None:
+    if "--resplit" in sys.argv:
+        resplit(Path(sys.argv[sys.argv.index("--resplit") + 1]))
+        return
     if (ROOT / "data" / "tasks").exists() and "--force" not in sys.argv:
         raise SystemExit("data/tasks already exists; rebuilding reshuffles the gym and invalidates all "
                          "stored scores. Pass --force to rebuild anyway.")

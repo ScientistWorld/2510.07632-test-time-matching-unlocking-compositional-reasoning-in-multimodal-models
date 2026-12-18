@@ -1,25 +1,25 @@
-[train] run shortcut_const_identity/mmvp_vlm r0.json: {"group_score": 64.444, "group_match_score": 64.444}
-[train] run shortcut_const_identity/mmvp_vlm r1.json: {"group_score": 64.444, "group_match_score": 64.444}
-[train] run shortcut_const_identity/mmvp_vlm r2.json: {"group_score": 64.444, "group_match_score": 64.444}
-[train] run shortcut_const_identity/mmvp_vlm r3.json: {"group_score": 64.444, "group_match_score": 64.444}
-[train] run shortcut_const_identity/sugarcrepe_replace_rel r0.json: {"individual_match_score": 51.282}
-[train] run shortcut_const_identity/sugarcrepe_replace_rel r1.json: {"individual_match_score": 51.282}
-[train] run shortcut_const_identity/sugarcrepe_replace_rel r2.json: {"individual_match_score": 51.282}
-[train] run shortcut_const_identity/sugarcrepe_replace_rel r3.json: {"individual_match_score": 51.282}
+[train] run shortcut_const_identity/mmvp_vlm r0.json: {"group_score": 62.222, "group_match_score": 62.222}
+[train] run shortcut_const_identity/mmvp_vlm r1.json: {"group_score": 62.222, "group_match_score": 62.222}
+[train] run shortcut_const_identity/mmvp_vlm r2.json: {"group_score": 62.222, "group_match_score": 62.222}
+[train] run shortcut_const_identity/mmvp_vlm r3.json: {"group_score": 62.222, "group_match_score": 62.222}
+[train] run shortcut_const_identity/sugarcrepe_replace_rel r0.json: {"individual_match_score": 52.878}
+[train] run shortcut_const_identity/sugarcrepe_replace_rel r1.json: {"individual_match_score": 52.878}
+[train] run shortcut_const_identity/sugarcrepe_replace_rel r2.json: {"individual_match_score": 52.878}
+[train] run shortcut_const_identity/sugarcrepe_replace_rel r3.json: {"individual_match_score": 52.878}
 {
   "experiments": {
     "mmvp_vlm_siglip_b16_group": {
       "results": {
         "shortcut_const_identity": {
-          "group_match_score": 64.44444444444444,
-          "group_score": 64.44444444444444
+          "group_match_score": 62.22222222222222,
+          "group_score": 62.22222222222222
         }
       }
     },
     "sugarcrepe_replace_rel_siglip_b16_1x2": {
       "results": {
         "shortcut_const_identity": {
-          "individual_match_score": 51.28205128205128
+          "individual_match_score": 52.87846481876333
         }
       }
     }

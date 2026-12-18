@@ -3,15 +3,15 @@
     "mmvp_vlm_siglip_b16_group": {
       "results": {
         "weaker_single_round": {
-          "group_match_score": 83.33333333333334,
-          "group_score": 81.38888888888889
+          "group_match_score": 82.22222222222221,
+          "group_score": 80.27777777777777
         }
       }
     },
     "sugarcrepe_replace_rel_siglip_b16_1x2": {
       "results": {
         "weaker_single_round": {
-          "individual_match_score": 74.12046908315565
+          "individual_match_score": 73.69263607257204
         }
       }
     }

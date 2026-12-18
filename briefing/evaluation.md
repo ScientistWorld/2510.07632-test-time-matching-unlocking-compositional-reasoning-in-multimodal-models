@@ -13,8 +13,9 @@ Every group is listed in `data/tasks/<task>.json` (image paths under `data/downl
 
 ## Slices
 
-- **Train slice**: one third of each task's groups (45 MMVP, 468 SugarCrepe). Their answers are public in `eval/train/labels.json` for development. `scripts/evaluate_train.sh` writes `scoring/scores_train.json`; `scripts/evaluate.sh` writes the same numbers to `scoring/scores.json`.
-- **Test slice**: the other two thirds (90 MMVP, 938 SugarCrepe). Their answers exist only in the hidden test, `scripts/evaluate_test.sh`, which writes `scoring/scores_test.json`. This is what is ranked.
+- **Train slice**: one third of each task's groups (45 MMVP, 469 SugarCrepe). Their answers are public in `eval/train/labels.json` for development. `scripts/evaluate_train.sh` writes `scoring/scores_train.json`; `scripts/evaluate.sh` writes the same numbers to `scoring/scores.json`.
+- **Test slice**: the other two thirds (90 MMVP, 937 SugarCrepe). Their answers exist only in the hidden test, `scripts/evaluate_test.sh`, which writes `scoring/scores_test.json`. This is what is ranked.
+- The split is stratified: both slices hold the same share of groups that the raw backbone already gets right and, on MMVP, of each question category. So train and test numbers are directly comparable.
 
 Both slices are scored from the same submitted outputs, which cover all groups. Using the train answers inside a system is external supervision and breaks the task's constraint (see `scoring/CONSTRAINTS.md`).
 
@@ -59,8 +60,8 @@ Test slice, mean of four runs, from `scoring/scores_test.json`:
 
 | method | MMVP group_score | MMVP group_match_score | SugarCrepe individual_match_score |
 |---|---|---|---|
-| raw pretrained scores | REF_RAW_GS | REF_RAW_GM | REF_RAW_SC |
-| best group assignment of the raw scores | REF_SM_GS | REF_SM_GM | REF_SM_SC |
-| reference system | REF_TTM_GS | REF_TTM_GM | REF_TTM_SC |
+| raw pretrained scores | 25.56 | 82.22 | 70.54 |
+| best group assignment of the raw scores | 82.22 | 82.22 | 70.54 |
+| reference system | 85.28 | 86.39 | 76.84 |
 
 The source paper reports, on the full benchmarks (all groups): raw 22.96, group-assignment 81.48 and proposed system 89.44 on MMVP-VLM, and raw 70.48 and proposed system 76.23 on SugarCrepe Replace Relation.
